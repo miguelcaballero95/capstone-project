@@ -8,6 +8,6 @@ class EventController extends Controller
 {
     public function index(): Response
     {
-        return inertia('Events/Index');
+        return inertia('events/index');
     }
 }

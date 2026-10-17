@@ -16,7 +16,7 @@ class NewPasswordController extends Controller
 {
     public function create(string $token): Response
     {
-        return inertia('Auth/ResetPassword', [
+        return inertia('auth/reset-password', [
             'token' => $token,
             'email' => request()->query('email'),
         ]);

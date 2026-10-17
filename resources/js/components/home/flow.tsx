@@ -1,5 +1,5 @@
 import { CalendarDays, CheckCircle2, LucideIcon, Store } from 'lucide-react';
-import { FlowCard } from './FlowCard';
+import { FlowCard } from './flow-card';
 
 export interface FlowItem {
     icon: LucideIcon;

@@ -1,5 +1,5 @@
 import { createInertiaApp } from '@inertiajs/react';
-import AuthLayout from './layouts/AuthLayout';
+import AuthLayout from './layouts/auth-layout';
 
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 
@@ -9,7 +9,7 @@ void createInertiaApp({
         color: '#4B5563',
     },
     layout: (name) => {
-        if (name.startsWith('Auth/')) {
+        if (name.startsWith('auth/')) {
             return AuthLayout;
         }
     },

@@ -1,5 +1,5 @@
 import { Sparkles, Store } from 'lucide-react';
-import { BenefitCard } from './BenefitCard';
+import { BenefitCard } from './benefit-card';
 
 export const Benefits = () => {
     return (

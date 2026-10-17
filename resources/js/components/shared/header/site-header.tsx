@@ -2,7 +2,7 @@ import { Link, usePage } from '@inertiajs/react';
 import clsx from 'clsx';
 import { CircleUser, Menu, X } from 'lucide-react';
 import { useState } from 'react';
-import { MobileMenu } from './MobileMenu';
+import { MobileMenu } from './mobile-menu';
 
 export const SiteHeader = () => {
     const { auth } = usePage().props;

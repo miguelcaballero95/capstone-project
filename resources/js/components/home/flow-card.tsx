@@ -1,4 +1,4 @@
-import { FlowItem } from './Flow';
+import { FlowItem } from './flow';
 
 interface Props {
     item: FlowItem;

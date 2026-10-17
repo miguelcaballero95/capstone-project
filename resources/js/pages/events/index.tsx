@@ -1,4 +1,4 @@
-import { SiteHeader } from '@/components/shared/header/SiteHeader';
+import { SiteHeader } from '@/components/shared/header/site-header';
 import { Link, usePage } from '@inertiajs/react';
 
 export default function EventsPage() {
