@@ -21,7 +21,6 @@ export const SiteHeader = () => {
         },
     ];
 
-    const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
     return (
