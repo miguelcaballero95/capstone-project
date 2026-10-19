@@ -16,7 +16,7 @@ import {
 import { Separator } from '@/components/ui/separator';
 import { Textarea } from '@/components/ui/textarea';
 import { Head } from '@inertiajs/react';
-import { Building2, Lock, UserRound } from 'lucide-react';
+import { Building2, UserRound } from 'lucide-react';
 import type { ReactNode } from 'react';
 
 const categories = [
@@ -170,26 +170,6 @@ export default function EditProfilePage() {
                             <FieldDescription>
                                 A short summary shown on your vendor profile.
                             </FieldDescription>
-                        </Field>
-                    </Section>
-
-                    <Separator />
-
-                    <Section
-                        icon={<Lock size={20} />}
-                        title="Security"
-                        description="Leave blank to keep your current password."
-                    >
-                        <Field>
-                            <FieldLabel htmlFor="password">Password</FieldLabel>
-                            <Input
-                                id="password"
-                                name="password"
-                                type="password"
-                                placeholder="••••••••"
-                                autoComplete="new-password"
-                                className={inputClass}
-                            />
                         </Field>
                     </Section>
 
