@@ -1,6 +1,8 @@
+import { Button } from '@/components/ui/button';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Link, usePage } from '@inertiajs/react';
 import clsx from 'clsx';
-import { CircleUser, Menu, X } from 'lucide-react';
+import { CircleUser, LogOutIcon, Menu, SettingsIcon, X } from 'lucide-react';
 import { useState } from 'react';
 import { MobileMenu } from './mobile-menu';
 
@@ -54,45 +56,40 @@ export const SiteHeader = () => {
                         >
                             {path.label}
                         </Link>
+
                     ))}
                     <div className="relative">
-                        <button
-                            type="button"
-                            aria-label="Account"
-                            className="flex cursor-pointer rounded-full p-2 transition-colors hover:bg-slate-100"
-                            onClick={() =>
-                                setIsProfileMenuOpen(!isProfileMenuOpen)
+                        <DropdownMenu>
+                            <DropdownMenuTrigger render={
+                                <Button variant="ghost" size="icon-lg" className="rounded-full">
+                                    <CircleUser className="size-7" />
+                                </Button>
                             }
-                        >
-                            <CircleUser size={28} className="text-slate-500" />
-                        </button>
-                        <div
-                            className="absolute right-0 z-10 mt-3 w-56 rounded-xl border border-slate-200 bg-white p-4 shadow-lg"
-                            style={{
-                                display: isProfileMenuOpen ? 'block' : 'none',
-                            }}
-                        >
-                            <p className="text-sm font-semibold text-slate-700">
-                                {auth.user.first_name} {auth.user.last_name}
-                            </p>
-                            <p className="mt-1 border-b border-slate-200 pb-2 text-xs text-slate-400">
-                                {auth.user.email}
-                            </p>
-                            <Link
-                                href="/profile"
-                                className="hover:text-primary mt-2 block rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100"
-                            >
-                                Edit Profile
-                            </Link>
-                            <Link
-                                href="/logout"
-                                method="post"
-                                as="button"
-                                className="mt-2 block w-full cursor-pointer rounded-lg bg-red-500 px-4 py-2 text-center text-sm font-semibold text-white transition-colors hover:bg-red-600"
-                            >
-                                Logout
-                            </Link>
-                        </div>
+                            />
+                            <DropdownMenuContent align="end" className="w-56">
+                                <DropdownMenuGroup className="my-1">
+                                    <DropdownMenuItem
+                                        inset
+                                        className="text-base cursor-pointer"
+                                        render={<Link href="/profile" />}
+                                    >
+                                        <SettingsIcon />
+                                        Profile
+                                    </DropdownMenuItem>
+                                </DropdownMenuGroup>
+                                <DropdownMenuSeparator />
+                                <DropdownMenuItem
+                                    variant="destructive"
+                                    inset
+                                    className="my-1 w-full cursor-pointer text-base"
+                                    nativeButton
+                                    render={<Link href="/logout" method="post" as="button" />}
+                                >
+                                    <LogOutIcon />
+                                    Sign Out
+                                </DropdownMenuItem>
+                            </DropdownMenuContent>
+                        </DropdownMenu>
                     </div>
                 </div>
             </header>
