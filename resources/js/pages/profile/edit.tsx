@@ -1,11 +1,11 @@
+import { FormSection } from '@/components/profile/form-section';
+import { FormField } from '@/components/shared/form-field';
 import { Button } from '@/components/ui/button';
 import {
     Field,
     FieldDescription,
-    FieldGroup,
-    FieldLabel,
+    FieldLabel
 } from '@/components/ui/field';
-import { Input } from '@/components/ui/input';
 import {
     Select,
     SelectContent,
@@ -17,7 +17,6 @@ import { Separator } from '@/components/ui/separator';
 import { Textarea } from '@/components/ui/textarea';
 import { Head } from '@inertiajs/react';
 import { Building2, UserRound } from 'lucide-react';
-import type { ReactNode } from 'react';
 
 const categories = [
     { value: 'food', label: 'Food & Beverage' },
@@ -27,37 +26,6 @@ const categories = [
     { value: 'health', label: 'Health & Beauty' },
     { value: 'other', label: 'Other' },
 ];
-
-const inputClass = 'h-10 rounded-xl bg-white px-3.5';
-
-function Section({
-    icon,
-    title,
-    description,
-    children,
-}: {
-    icon: ReactNode;
-    title: string;
-    description: string;
-    children: ReactNode;
-}) {
-    return (
-        <section className="grid gap-6 p-6 md:grid-cols-[220px_1fr] md:gap-10 md:p-8">
-            <div className="flex gap-3 md:flex-col">
-                <span className="text-primary flex size-10 shrink-0 items-center justify-center rounded-lg bg-blue-50">
-                    {icon}
-                </span>
-                <div>
-                    <h2 className="text-sm font-bold">{title}</h2>
-                    <p className="mt-1 text-sm leading-6 text-slate-500">
-                        {description}
-                    </p>
-                </div>
-            </div>
-            <FieldGroup>{children}</FieldGroup>
-        </section>
-    );
-}
 
 export default function EditProfilePage() {
     return (
@@ -74,75 +42,50 @@ export default function EditProfilePage() {
                 </div>
 
                 <form className="overflow-hidden rounded-xl bg-white shadow-md">
-                    <Section
+                    <FormSection
                         icon={<UserRound size={20} />}
                         title="Personal information"
                         description="Your name and the email you use to sign in."
                     >
                         <div className="grid gap-5 sm:grid-cols-2">
-                            <Field>
-                                <FieldLabel htmlFor="firstName">
-                                    First name
-                                </FieldLabel>
-                                <Input
-                                    id="firstName"
-                                    name="firstName"
-                                    placeholder="John"
-                                    autoComplete="given-name"
-                                    className={inputClass}
-                                />
-                            </Field>
-                            <Field>
-                                <FieldLabel htmlFor="lastName">
-                                    Last name
-                                </FieldLabel>
-                                <Input
-                                    id="lastName"
-                                    name="lastName"
-                                    placeholder="Doe"
-                                    autoComplete="family-name"
-                                    className={inputClass}
-                                />
-                            </Field>
-                        </div>
-                        <Field>
-                            <FieldLabel htmlFor="email">Email address</FieldLabel>
-                            <Input
-                                id="email"
-                                name="email"
-                                type="email"
-                                placeholder="you@example.com"
-                                autoComplete="email"
-                                className={inputClass}
+                            <FormField
+                                label="First name"
+                                name="firstName"
+                                placeholder="John"
+                                autoComplete="given-name"
                             />
-                        </Field>
-                    </Section>
+                            <FormField
+                                label="Last name"
+                                name="lastName"
+                                placeholder="Doe"
+                                autoComplete="family-name"
+                            />
+                        </div>
+                        <FormField
+                            label="Email address"
+                            name="email"
+                            type="email"
+                            placeholder="you@example.com"
+                            autoComplete="email"
+                        />
+                    </FormSection>
 
                     <Separator />
 
-                    <Section
+                    <FormSection
                         icon={<Building2 size={20} />}
                         title="Business"
                         description="How your business appears to organizers and visitors."
                     >
-                        <Field>
-                            <FieldLabel htmlFor="businessName">
-                                Business name
-                            </FieldLabel>
-                            <Input
-                                id="businessName"
-                                name="businessName"
-                                placeholder="eg., John's Bakery"
-                                className={inputClass}
-                            />
-                        </Field>
+                        <FormField
+                            label="Business name"
+                            name="businessName"
+                            placeholder="eg., John's Bakery"
+                        />
                         <Field>
                             <FieldLabel htmlFor="category">Category</FieldLabel>
                             <Select name="category" items={categories}>
-                                <SelectTrigger
-                                    id="category"
-                                    className="h-10! w-full rounded-xl bg-white px-3.5"
-                                >
+                                <SelectTrigger id="category">
                                     <SelectValue placeholder="Select a category" />
                                 </SelectTrigger>
                                 <SelectContent>
@@ -165,26 +108,18 @@ export default function EditProfilePage() {
                                 id="description"
                                 name="description"
                                 placeholder="Tell organizers what you sell and what makes your stall special..."
-                                className="min-h-32 rounded-xl bg-white px-3.5 py-3"
                             />
                             <FieldDescription>
                                 A short summary shown on your vendor profile.
                             </FieldDescription>
                         </Field>
-                    </Section>
+                    </FormSection>
 
                     <div className="flex flex-col-reverse gap-3 border-t border-slate-200 bg-slate-50 px-6 py-4 sm:flex-row sm:justify-end md:px-8">
-                        <Button
-                            type="button"
-                            variant="outline"
-                            className="h-10 rounded-xl px-5"
-                        >
+                        <Button type="button" variant="outline">
                             Cancel
                         </Button>
-                        <Button
-                            type="submit"
-                            className="h-10 rounded-xl px-5 font-bold"
-                        >
+                        <Button type="submit">
                             Save changes
                         </Button>
                     </div>
