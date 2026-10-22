@@ -24,7 +24,6 @@ export const FormField = (props: Props) => {
         <Field>
             <FieldLabel
                 htmlFor={name}
-                className=""
             >
                 {label}
             </FieldLabel>
