@@ -1,3 +1,6 @@
+import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+
 interface Props {
     label: string;
     name: string;
@@ -18,22 +21,21 @@ export const FormField = (props: Props) => {
     } = props;
 
     return (
-        <div>
-            <label
+        <Field>
+            <FieldLabel
                 htmlFor={name}
-                className="mb-2 block text-sm font-semibold text-slate-700"
+                className=""
             >
                 {label}
-            </label>
-            <input
+            </FieldLabel>
+            <Input
                 id={name}
                 name={name}
                 type={type}
                 autoComplete={autoComplete}
-                className="w-full rounded-xl bg-slate-100 px-4 py-3.5 text-sm transition outline-none placeholder:text-slate-400 focus:ring-2 focus:ring-blue-200"
                 placeholder={placeholder}
             />
-            {errors && <p className="text-red-500">{errors}</p>}
-        </div>
+            {errors && <FieldDescription className="text-destructive">{errors}</FieldDescription>}
+        </Field>
     );
 };
