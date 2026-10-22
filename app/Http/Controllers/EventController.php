@@ -10,4 +10,9 @@ class EventController extends Controller
     {
         return inertia('events/index');
     }
+
+    public function create(): Response
+    {
+        return inertia('events/create');
+    }
 }
