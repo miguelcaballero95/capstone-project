@@ -20,3 +20,33 @@ it('updates the user profile', function () {
         ->assertPathIs('/profile')
         ->assertSee('Profile updated successfully.');
 });
+
+it('shows validation errors when required fields are missing', function () {
+
+    $user = User::factory()->create();
+    Auth::login($user);
+
+    visit('/profile')
+        ->fill('firstName', '')
+        ->fill('lastName', '')
+        ->fill('email', '')
+        ->fill('businessName', '')
+        ->press('Save Changes')
+        ->assertSee('The first name field is required.')
+        ->assertSee('The last name field is required.')
+        ->assertSee('The email field is required.')
+        ->assertSee('The business name field is required.');
+});
+
+it('shows validation error when email is already taken', function () {
+
+    $user1 = User::factory()->create(['email' => 'existing@example.com']);
+    $user2 = User::factory()->create();
+
+    Auth::login($user2);
+
+    visit('/profile')
+        ->fill('email', 'existing@example.com')
+        ->press('Save Changes')
+        ->assertSee('The email has already been taken.');
+});
