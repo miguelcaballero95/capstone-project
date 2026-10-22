@@ -1,0 +1,88 @@
+import { FieldDescription, FieldLabel } from '@/components/ui/field';
+import { ImagePlus, X } from 'lucide-react';
+import { ChangeEvent, useEffect, useRef, useState } from 'react';
+
+interface Props {
+    label: string;
+    name: string;
+    hint?: string;
+    errors?: string;
+}
+
+export const ImageUpload = ({ label, name, hint, errors }: Props) => {
+    const inputRef = useRef<HTMLInputElement>(null);
+    const [preview, setPreview] = useState<string>();
+
+    useEffect(() => {
+        return () => {
+            if (preview) URL.revokeObjectURL(preview);
+        };
+    }, [preview]);
+
+    const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
+        const file = event.target.files?.[0];
+        setPreview(file ? URL.createObjectURL(file) : undefined);
+    };
+
+    const clear = () => {
+        if (inputRef.current) inputRef.current.value = '';
+        setPreview(undefined);
+    };
+
+    return (
+        <div className="flex flex-col gap-2">
+            <FieldLabel htmlFor={name}>{label}</FieldLabel>
+            <div className="relative">
+                <label
+                    htmlFor={name}
+                    className="group flex aspect-square w-full cursor-pointer flex-col items-center justify-center gap-3 overflow-hidden rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 text-slate-500 transition hover:border-primary hover:bg-blue-50 hover:text-primary has-[:focus-visible]:border-primary has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50"
+                >
+                    {preview ? (
+                        <img
+                            src={preview}
+                            alt={`${label} preview`}
+                            className="size-full object-cover"
+                        />
+                    ) : (
+                        <>
+                            <span className="flex size-12 items-center justify-center rounded-full bg-white shadow-sm">
+                                <ImagePlus size={22} />
+                            </span>
+                            <span className="text-sm font-semibold">
+                                Click to upload
+                            </span>
+                            <span className="text-xs text-slate-400">
+                                PNG or JPG
+                            </span>
+                        </>
+                    )}
+                    <input
+                        ref={inputRef}
+                        id={name}
+                        name={name}
+                        type="file"
+                        accept="image/*"
+                        className="sr-only"
+                        onChange={handleChange}
+                    />
+                </label>
+                {preview && (
+                    <button
+                        type="button"
+                        onClick={clear}
+                        aria-label={`Remove ${label}`}
+                        className="absolute top-2 right-2 flex size-8 cursor-pointer items-center justify-center rounded-full bg-white/90 text-slate-700 shadow-md transition hover:bg-white hover:text-destructive"
+                    >
+                        <X size={16} />
+                    </button>
+                )}
+            </div>
+            {hint && !errors && <FieldDescription>{hint}</FieldDescription>}
+            {errors && (
+                <FieldDescription className="text-destructive">
+                    {errors}
+                </FieldDescription>
+            )}
+        </div>
+    );
+};
