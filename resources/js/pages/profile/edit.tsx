@@ -135,7 +135,7 @@ export default function EditProfilePage({ categories, success }: Props) {
                                         id="description"
                                         name="description"
                                         placeholder="Tell organizers what you sell and what makes your stall special..."
-                                        value={user.description}
+                                        defaultValue={user.description}
                                     />
                                     <FieldDescription>
                                         A short summary shown on your vendor profile.
