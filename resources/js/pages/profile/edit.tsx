@@ -15,7 +15,7 @@ import {
 } from '@/components/ui/select';
 import { Separator } from '@/components/ui/separator';
 import { Textarea } from '@/components/ui/textarea';
-import { Head, usePage } from '@inertiajs/react';
+import { Form, Head, usePage } from '@inertiajs/react';
 import { Building2, UserRound } from 'lucide-react';
 
 interface Props {
@@ -39,95 +39,99 @@ export default function EditProfilePage({ categories }: Props) {
                     </p>
                 </div>
 
-                <form className="overflow-hidden rounded-xl bg-white shadow-md">
-                    <FormSection
-                        icon={<UserRound size={20} />}
-                        title="Personal information"
-                        description="Your name and the email you use to sign in."
-                    >
-                        <div className="grid gap-5 sm:grid-cols-2">
-                            <FormField
-                                label="First name"
-                                name="firstName"
-                                placeholder="John"
-                                autoComplete="given-name"
-                                value={user.first_name}
-                            />
-                            <FormField
-                                label="Last name"
-                                name="lastName"
-                                placeholder="Doe"
-                                autoComplete="family-name"
-                                value={user.last_name}
-                            />
-                        </div>
-                        <FormField
-                            label="Email address"
-                            name="email"
-                            type="email"
-                            placeholder="you@example.com"
-                            autoComplete="email"
-                            value={user.email}
-                        />
-                    </FormSection>
+                <Form action="/profile" method="patch" className="overflow-hidden rounded-xl bg-white shadow-md">
+                    {({ errors, processing, submit }) => (
+                        <>
+                            <FormSection
+                                icon={<UserRound size={20} />}
+                                title="Personal information"
+                                description="Your name and the email you use to sign in."
+                            >
+                                <div className="grid gap-5 sm:grid-cols-2">
+                                    <FormField
+                                        label="First name"
+                                        name="firstName"
+                                        placeholder="John"
+                                        autoComplete="given-name"
+                                        value={user.first_name}
+                                    />
+                                    <FormField
+                                        label="Last name"
+                                        name="lastName"
+                                        placeholder="Doe"
+                                        autoComplete="family-name"
+                                        value={user.last_name}
+                                    />
+                                </div>
+                                <FormField
+                                    label="Email address"
+                                    name="email"
+                                    type="email"
+                                    placeholder="you@example.com"
+                                    autoComplete="email"
+                                    value={user.email}
+                                />
+                            </FormSection>
 
-                    <Separator />
+                            <Separator />
 
-                    <FormSection
-                        icon={<Building2 size={20} />}
-                        title="Business"
-                        description="How your business appears to organizers and visitors."
-                    >
-                        <FormField
-                            label="Business name"
-                            name="businessName"
-                            placeholder="eg., John's Bakery"
-                            value={user.business_name}
-                        />
-                        <Field>
-                            <FieldLabel htmlFor="category">Category</FieldLabel>
-                            <Select name="category" items={categories} defaultValue={user.category}>
-                                <SelectTrigger id="category">
-                                    <SelectValue placeholder="Select a category" />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    {categories.map((category) => (
-                                        <SelectItem
-                                            key={category.value}
-                                            value={category.value}
-                                        >
-                                            {category.label}
-                                        </SelectItem>
-                                    ))}
-                                </SelectContent>
-                            </Select>
-                        </Field>
-                        <Field>
-                            <FieldLabel htmlFor="description">
-                                Description
-                            </FieldLabel>
-                            <Textarea
-                                id="description"
-                                name="description"
-                                placeholder="Tell organizers what you sell and what makes your stall special..."
-                                value={user.description}
+                            <FormSection
+                                icon={<Building2 size={20} />}
+                                title="Business"
+                                description="How your business appears to organizers and visitors."
+                            >
+                                <FormField
+                                    label="Business name"
+                                    name="businessName"
+                                    placeholder="eg., John's Bakery"
+                                    value={user.business_name}
+                                />
+                                <Field>
+                                    <FieldLabel htmlFor="category">Category</FieldLabel>
+                                    <Select name="category" items={categories} defaultValue={user.category}>
+                                        <SelectTrigger id="category">
+                                            <SelectValue placeholder="Select a category" />
+                                        </SelectTrigger>
+                                        <SelectContent>
+                                            {categories.map((category) => (
+                                                <SelectItem
+                                                    key={category.value}
+                                                    value={category.value}
+                                                >
+                                                    {category.label}
+                                                </SelectItem>
+                                            ))}
+                                        </SelectContent>
+                                    </Select>
+                                </Field>
+                                <Field>
+                                    <FieldLabel htmlFor="description">
+                                        Description
+                                    </FieldLabel>
+                                    <Textarea
+                                        id="description"
+                                        name="description"
+                                        placeholder="Tell organizers what you sell and what makes your stall special..."
+                                        value={user.description}
 
-                            />
-                            <FieldDescription>
-                                A short summary shown on your vendor profile.
-                            </FieldDescription>
-                        </Field>
-                    </FormSection>
+                                    />
+                                    <FieldDescription>
+                                        A short summary shown on your vendor profile.
+                                    </FieldDescription>
+                                </Field>
+                            </FormSection>
 
-                    <div className="flex flex-col-reverse gap-3 border-t border-slate-200 bg-slate-50 px-6 py-4 sm:flex-row sm:justify-end md:px-8">
-                        <Button type="button" variant="outline">
-                            Cancel
-                        </Button>
-                        <Button type="submit">
-                            Save changes
-                        </Button>
-                    </div>
-                </form>
+                            <div className="flex flex-col-reverse gap-3 border-t border-slate-200 bg-slate-50 px-6 py-4 sm:flex-row sm:justify-end md:px-8">
+                                <Button type="button" variant="outline">
+                                    Cancel
+                                </Button>
+                                <Button type="submit">
+                                    Save changes
+                                </Button>
+                            </div>
+                        </>
+                    )}
+                </Form>
             </div>
         </>
     );
