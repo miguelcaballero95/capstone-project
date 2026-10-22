@@ -16,13 +16,14 @@ import {
 import { Separator } from '@/components/ui/separator';
 import { Textarea } from '@/components/ui/textarea';
 import { Form, Head, usePage } from '@inertiajs/react';
-import { Building2, UserRound } from 'lucide-react';
+import { Building2, CircleCheck, UserRound } from 'lucide-react';
 
 interface Props {
     categories: { value: string; label: string }[];
+    success?: string;
 }
 
-export default function EditProfilePage({ categories }: Props) {
+export default function EditProfilePage({ categories, success }: Props) {
 
     const { auth: { user } } = usePage().props;
 
@@ -37,6 +38,17 @@ export default function EditProfilePage({ categories }: Props) {
                     <p className="text-sm text-slate-500">
                         Keep your details up to date.
                     </p>
+                    {
+                        success && (
+                            <div
+                                role="status"
+                                className="mt-4 flex items-center gap-3 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm font-medium text-green-800 shadow-sm"
+                            >
+                                <CircleCheck size={18} className="shrink-0 text-green-600" />
+                                <p>{success}</p>
+                            </div>
+                        )
+                    }
                 </div>
 
                 <Form action="/profile" method="patch" className="overflow-hidden rounded-xl bg-white shadow-md">
