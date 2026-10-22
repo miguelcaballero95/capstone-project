@@ -1,3 +1,4 @@
+import { buttonVariants } from '@/components/ui/button';
 import { Link, usePage } from '@inertiajs/react';
 
 export default function EventsPage() {
@@ -13,7 +14,7 @@ export default function EventsPage() {
                 {isOrganizer && (
                     <Link
                         href="/events/create"
-                        className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-700 lg:text-base"
+                        className={buttonVariants()}
                     >
                         New Event
                     </Link>
