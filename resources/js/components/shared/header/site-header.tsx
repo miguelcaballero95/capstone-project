@@ -1,5 +1,12 @@
 import { Button } from '@/components/ui/button';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuGroup,
+    DropdownMenuItem,
+    DropdownMenuSeparator,
+    DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import { Link, usePage } from '@inertiajs/react';
 import clsx from 'clsx';
 import { CircleUser, LogOutIcon, Menu, SettingsIcon, X } from 'lucide-react';
@@ -55,21 +62,25 @@ export const SiteHeader = () => {
                         >
                             {path.label}
                         </Link>
-
                     ))}
                     <div className="relative">
                         <DropdownMenu>
-                            <DropdownMenuTrigger render={
-                                <Button variant="ghost" size="icon-lg" className="rounded-full">
-                                    <CircleUser className="size-7" />
-                                </Button>
-                            }
+                            <DropdownMenuTrigger
+                                render={
+                                    <Button
+                                        variant="ghost"
+                                        size="icon-lg"
+                                        className="rounded-full"
+                                    >
+                                        <CircleUser className="size-7" />
+                                    </Button>
+                                }
                             />
                             <DropdownMenuContent align="end" className="w-56">
                                 <DropdownMenuGroup className="my-1">
                                     <DropdownMenuItem
                                         inset
-                                        className="text-base cursor-pointer"
+                                        className="cursor-pointer text-base"
                                         render={<Link href="/profile" />}
                                     >
                                         <SettingsIcon />
@@ -82,7 +93,13 @@ export const SiteHeader = () => {
                                     inset
                                     className="my-1 w-full cursor-pointer text-base"
                                     nativeButton
-                                    render={<Link href="/logout" method="post" as="button" />}
+                                    render={
+                                        <Link
+                                            href="/logout"
+                                            method="post"
+                                            as="button"
+                                        />
+                                    }
                                 >
                                     <LogOutIcon />
                                     Sign Out

@@ -1,11 +1,7 @@
 import { FormSection } from '@/components/profile/form-section';
 import { FormField } from '@/components/shared/form-field';
 import { Button } from '@/components/ui/button';
-import {
-    Field,
-    FieldDescription,
-    FieldLabel
-} from '@/components/ui/field';
+import { Field, FieldDescription, FieldLabel } from '@/components/ui/field';
 import {
     Select,
     SelectContent,
@@ -24,8 +20,9 @@ interface Props {
 }
 
 export default function EditProfilePage({ categories, success }: Props) {
-
-    const { auth: { user } } = usePage().props;
+    const {
+        auth: { user },
+    } = usePage().props;
 
     return (
         <>
@@ -38,20 +35,25 @@ export default function EditProfilePage({ categories, success }: Props) {
                     <p className="text-sm text-slate-500">
                         Keep your details up to date.
                     </p>
-                    {
-                        success && (
-                            <div
-                                role="status"
-                                className="mt-4 flex items-center gap-3 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm font-medium text-green-800 shadow-sm"
-                            >
-                                <CircleCheck size={18} className="shrink-0 text-green-600" />
-                                <p>{success}</p>
-                            </div>
-                        )
-                    }
+                    {success && (
+                        <div
+                            role="status"
+                            className="mt-4 flex items-center gap-3 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm font-medium text-green-800 shadow-sm"
+                        >
+                            <CircleCheck
+                                size={18}
+                                className="shrink-0 text-green-600"
+                            />
+                            <p>{success}</p>
+                        </div>
+                    )}
                 </div>
 
-                <Form action="/profile" method="patch" className="overflow-hidden rounded-xl bg-white shadow-md">
+                <Form
+                    action="/profile"
+                    method="patch"
+                    className="overflow-hidden rounded-xl bg-white shadow-md"
+                >
                     {({ errors, processing, submit }) => (
                         <>
                             <FormSection
@@ -103,8 +105,14 @@ export default function EditProfilePage({ categories, success }: Props) {
                                     errors={errors.businessName}
                                 />
                                 <Field>
-                                    <FieldLabel htmlFor="category">Category</FieldLabel>
-                                    <Select name="category" items={categories} defaultValue={user.category}>
+                                    <FieldLabel htmlFor="category">
+                                        Category
+                                    </FieldLabel>
+                                    <Select
+                                        name="category"
+                                        items={categories}
+                                        defaultValue={user.category}
+                                    >
                                         <SelectTrigger id="category">
                                             <SelectValue placeholder="Select a category" />
                                         </SelectTrigger>
@@ -119,13 +127,11 @@ export default function EditProfilePage({ categories, success }: Props) {
                                             ))}
                                         </SelectContent>
                                     </Select>
-                                    {
-                                        errors.category && (
-                                            <FieldDescription className="text-destructive">
-                                                {errors.category}
-                                            </FieldDescription>
-                                        )
-                                    }
+                                    {errors.category && (
+                                        <FieldDescription className="text-destructive">
+                                            {errors.category}
+                                        </FieldDescription>
+                                    )}
                                 </Field>
                                 <Field>
                                     <FieldLabel htmlFor="description">
@@ -138,7 +144,8 @@ export default function EditProfilePage({ categories, success }: Props) {
                                         defaultValue={user.description}
                                     />
                                     <FieldDescription>
-                                        A short summary shown on your vendor profile.
+                                        A short summary shown on your vendor
+                                        profile.
                                     </FieldDescription>
                                 </Field>
                             </FormSection>
@@ -147,7 +154,11 @@ export default function EditProfilePage({ categories, success }: Props) {
                                 <Button type="button" variant="outline">
                                     Cancel
                                 </Button>
-                                <Button type="submit" disabled={processing} onClick={submit}>
+                                <Button
+                                    type="submit"
+                                    disabled={processing}
+                                    onClick={submit}
+                                >
                                     {processing ? 'Saving...' : 'Save Changes'}
                                 </Button>
                             </div>

@@ -10,7 +10,6 @@ void createInertiaApp({
         color: '#4B5563',
     },
     layout: (name) => {
-
         if (name === 'home') {
             return null;
         }

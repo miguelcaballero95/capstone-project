@@ -1,5 +1,5 @@
-import { FieldGroup } from "@/components/ui/field";
-import { ReactNode } from "react";
+import { FieldGroup } from '@/components/ui/field';
+import { ReactNode } from 'react';
 
 interface Props {
     icon: ReactNode;
@@ -24,5 +24,5 @@ export const FormSection = ({ icon, title, description, children }: Props) => {
             </div>
             <FieldGroup>{children}</FieldGroup>
         </section>
-    )
-}
+    );
+};

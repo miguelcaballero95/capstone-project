@@ -2,13 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
+use Inertia\Response;
 
 class ProfileController extends Controller
 {
-    public function edit()
+    public function edit(): Response
     {
         $categories = [
             ['value' => 'Food & Beverage', 'label' => 'Food & Beverage'],
@@ -25,7 +27,7 @@ class ProfileController extends Controller
         ]);
     }
 
-    public function update(Request $request)
+    public function update(Request $request): RedirectResponse
     {
         $user = Auth::user();
 

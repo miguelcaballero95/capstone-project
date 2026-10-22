@@ -1,5 +1,5 @@
-import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
+import { Field, FieldDescription, FieldLabel } from '@/components/ui/field';
+import { Input } from '@/components/ui/input';
 
 interface Props {
     label: string;
@@ -24,11 +24,7 @@ export const FormField = (props: Props) => {
 
     return (
         <Field>
-            <FieldLabel
-                htmlFor={name}
-            >
-                {label}
-            </FieldLabel>
+            <FieldLabel htmlFor={name}>{label}</FieldLabel>
             <Input
                 id={name}
                 name={name}
@@ -37,7 +33,11 @@ export const FormField = (props: Props) => {
                 placeholder={placeholder}
                 defaultValue={value}
             />
-            {errors && <FieldDescription className="text-destructive">{errors}</FieldDescription>}
+            {errors && (
+                <FieldDescription className="text-destructive">
+                    {errors}
+                </FieldDescription>
+            )}
         </Field>
     );
 };
