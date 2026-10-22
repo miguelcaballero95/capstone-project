@@ -15,19 +15,17 @@ import {
 } from '@/components/ui/select';
 import { Separator } from '@/components/ui/separator';
 import { Textarea } from '@/components/ui/textarea';
-import { Head } from '@inertiajs/react';
+import { Head, usePage } from '@inertiajs/react';
 import { Building2, UserRound } from 'lucide-react';
 
-const categories = [
-    { value: 'food', label: 'Food & Beverage' },
-    { value: 'crafts', label: 'Arts & Crafts' },
-    { value: 'clothing', label: 'Clothing & Accessories' },
-    { value: 'home', label: 'Home & Decor' },
-    { value: 'health', label: 'Health & Beauty' },
-    { value: 'other', label: 'Other' },
-];
+interface Props {
+    categories: { value: string; label: string }[];
+}
 
-export default function EditProfilePage() {
+export default function EditProfilePage({ categories }: Props) {
+
+    const { auth: { user } } = usePage().props;
+
     return (
         <>
             <Head title="Edit Profile" />
@@ -53,12 +51,14 @@ export default function EditProfilePage() {
                                 name="firstName"
                                 placeholder="John"
                                 autoComplete="given-name"
+                                value={user.first_name}
                             />
                             <FormField
                                 label="Last name"
                                 name="lastName"
                                 placeholder="Doe"
                                 autoComplete="family-name"
+                                value={user.last_name}
                             />
                         </div>
                         <FormField
@@ -67,6 +67,7 @@ export default function EditProfilePage() {
                             type="email"
                             placeholder="you@example.com"
                             autoComplete="email"
+                            value={user.email}
                         />
                     </FormSection>
 
@@ -81,10 +82,11 @@ export default function EditProfilePage() {
                             label="Business name"
                             name="businessName"
                             placeholder="eg., John's Bakery"
+                            value={user.business_name}
                         />
                         <Field>
                             <FieldLabel htmlFor="category">Category</FieldLabel>
-                            <Select name="category" items={categories}>
+                            <Select name="category" items={categories} defaultValue={user.category}>
                                 <SelectTrigger id="category">
                                     <SelectValue placeholder="Select a category" />
                                 </SelectTrigger>
@@ -108,6 +110,8 @@ export default function EditProfilePage() {
                                 id="description"
                                 name="description"
                                 placeholder="Tell organizers what you sell and what makes your stall special..."
+                                value={user.description}
+
                             />
                             <FieldDescription>
                                 A short summary shown on your vendor profile.

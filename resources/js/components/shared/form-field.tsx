@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input";
 interface Props {
     label: string;
     name: string;
+    value?: string;
     errors?: string;
     type?: string;
     placeholder?: string;
@@ -15,6 +16,7 @@ export const FormField = (props: Props) => {
         label,
         name,
         errors,
+        value,
         type = 'text',
         placeholder = '',
         autoComplete = '',
@@ -33,6 +35,7 @@ export const FormField = (props: Props) => {
                 type={type}
                 autoComplete={autoComplete}
                 placeholder={placeholder}
+                defaultValue={value}
             />
             {errors && <FieldDescription className="text-destructive">{errors}</FieldDescription>}
         </Field>

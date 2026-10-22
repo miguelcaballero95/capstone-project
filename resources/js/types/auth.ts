@@ -8,6 +8,7 @@ export type User = {
     created_at: string;
     updated_at: string;
     business_name: string;
+    description: string;
     role: 'organizer' | 'vendor';
     [key: string]: unknown; // This allows for additional properties...
 };

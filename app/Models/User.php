@@ -3,7 +3,6 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -21,7 +20,7 @@ use Illuminate\Support\Carbon;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-#[Fillable(['first_name', 'last_name', 'role', 'business_name', 'category', 'email', 'password'])]
+#[Fillable(['first_name', 'last_name', 'role', 'business_name', 'category', 'email', 'password', 'description'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
