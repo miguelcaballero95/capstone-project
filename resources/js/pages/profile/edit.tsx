@@ -125,8 +125,8 @@ export default function EditProfilePage({ categories }: Props) {
                                 <Button type="button" variant="outline">
                                     Cancel
                                 </Button>
-                                <Button type="submit">
-                                    Save changes
+                                <Button type="submit" disabled={processing} onClick={submit}>
+                                    {processing ? 'Saving...' : 'Save Changes'}
                                 </Button>
                             </div>
                         </>
