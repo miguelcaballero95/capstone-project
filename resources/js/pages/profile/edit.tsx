@@ -54,6 +54,7 @@ export default function EditProfilePage({ categories }: Props) {
                                         placeholder="John"
                                         autoComplete="given-name"
                                         value={user.first_name}
+                                        errors={errors.firstName}
                                     />
                                     <FormField
                                         label="Last name"
@@ -61,6 +62,7 @@ export default function EditProfilePage({ categories }: Props) {
                                         placeholder="Doe"
                                         autoComplete="family-name"
                                         value={user.last_name}
+                                        errors={errors.lastName}
                                     />
                                 </div>
                                 <FormField
@@ -70,6 +72,7 @@ export default function EditProfilePage({ categories }: Props) {
                                     placeholder="you@example.com"
                                     autoComplete="email"
                                     value={user.email}
+                                    errors={errors.email}
                                 />
                             </FormSection>
 
@@ -85,6 +88,7 @@ export default function EditProfilePage({ categories }: Props) {
                                     name="businessName"
                                     placeholder="eg., John's Bakery"
                                     value={user.business_name}
+                                    errors={errors.businessName}
                                 />
                                 <Field>
                                     <FieldLabel htmlFor="category">Category</FieldLabel>
@@ -103,6 +107,13 @@ export default function EditProfilePage({ categories }: Props) {
                                             ))}
                                         </SelectContent>
                                     </Select>
+                                    {
+                                        errors.category && (
+                                            <FieldDescription className="text-destructive">
+                                                {errors.category}
+                                            </FieldDescription>
+                                        )
+                                    }
                                 </Field>
                                 <Field>
                                     <FieldLabel htmlFor="description">
@@ -113,7 +124,6 @@ export default function EditProfilePage({ categories }: Props) {
                                         name="description"
                                         placeholder="Tell organizers what you sell and what makes your stall special..."
                                         value={user.description}
-
                                     />
                                     <FieldDescription>
                                         A short summary shown on your vendor profile.
