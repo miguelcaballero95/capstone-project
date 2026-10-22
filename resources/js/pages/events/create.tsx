@@ -127,7 +127,7 @@ export default function CreateEventPage() {
                                                         id="date"
                                                         variant="outline"
                                                         data-empty={!date}
-                                                        className="w-full justify-between text-left font-normal data-[empty=true]:text-muted-foreground"
+                                                        className="data-[empty=true]:text-muted-foreground w-full justify-between text-left font-normal"
                                                     >
                                                         {date ? (
                                                             format(date, 'PPP')

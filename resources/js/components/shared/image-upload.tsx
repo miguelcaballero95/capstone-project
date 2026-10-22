@@ -35,7 +35,7 @@ export const ImageUpload = ({ label, name, hint, errors }: Props) => {
             <div className="relative">
                 <label
                     htmlFor={name}
-                    className="group flex aspect-square w-full cursor-pointer flex-col items-center justify-center gap-3 overflow-hidden rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 text-slate-500 transition hover:border-primary hover:bg-blue-50 hover:text-primary has-[:focus-visible]:border-primary has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50"
+                    className="group hover:border-primary hover:text-primary has-[:focus-visible]:border-primary has-[:focus-visible]:ring-ring/50 flex aspect-square w-full cursor-pointer flex-col items-center justify-center gap-3 overflow-hidden rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 text-slate-500 transition hover:bg-blue-50 has-[:focus-visible]:ring-3"
                 >
                     {preview ? (
                         <img
@@ -71,7 +71,7 @@ export const ImageUpload = ({ label, name, hint, errors }: Props) => {
                         type="button"
                         onClick={clear}
                         aria-label={`Remove ${label}`}
-                        className="absolute top-2 right-2 flex size-8 cursor-pointer items-center justify-center rounded-full bg-white/90 text-slate-700 shadow-md transition hover:bg-white hover:text-destructive"
+                        className="hover:text-destructive absolute top-2 right-2 flex size-8 cursor-pointer items-center justify-center rounded-full bg-white/90 text-slate-700 shadow-md transition hover:bg-white"
                     >
                         <X size={16} />
                     </button>

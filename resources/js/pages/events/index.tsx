@@ -12,10 +12,7 @@ export default function EventsPage() {
                     {isOrganizer ? 'My Events' : 'Upcoming Events'}
                 </h1>
                 {isOrganizer && (
-                    <Link
-                        href="/events/create"
-                        className={buttonVariants()}
-                    >
+                    <Link href="/events/create" className={buttonVariants()}>
                         New Event
                     </Link>
                 )}
