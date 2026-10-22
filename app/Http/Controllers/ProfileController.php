@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use Auth;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
 
 class ProfileController extends Controller
@@ -11,12 +11,12 @@ class ProfileController extends Controller
     public function edit()
     {
         $categories = [
-            ['value' => 'food', 'label' => 'Food & Beverage'],
-            ['value' => 'crafts', 'label' => 'Arts & Crafts'],
-            ['value' => 'clothing', 'label' => 'Clothing & Accessories'],
-            ['value' => 'home', 'label' => 'Home & Decor'],
-            ['value' => 'health', 'label' => 'Health & Beauty'],
-            ['value' => 'other', 'label' => 'Other'],
+            ['value' => 'Food & Beverage', 'label' => 'Food & Beverage'],
+            ['value' => 'Arts & Crafts', 'label' => 'Arts & Crafts'],
+            ['value' => 'Clothing & Accessories', 'label' => 'Clothing & Accessories'],
+            ['value' => 'Home & Decor', 'label' => 'Home & Decor'],
+            ['value' => 'Health & Beauty', 'label' => 'Health & Beauty'],
+            ['value' => 'Other', 'label' => 'Other'],
         ];
 
         return inertia('profile/edit', [
