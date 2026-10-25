@@ -41,10 +41,10 @@ class ProfileController extends Controller
         ]);
 
         $user->update([
-            'firstName' => $request->firstName,
-            'lastName' => $request->lastName,
+            'first_name' => $request->firstName,
+            'last_name' => $request->lastName,
             'email' => $request->email,
-            'businessName' => $request->businessName,
+            'business_name' => $request->businessName,
             'category' => $request->category,
             'description' => $request->description,
         ]);
