@@ -1,5 +1,5 @@
-import { FormSection } from '@/components/profile/form-section';
 import { FormField } from '@/components/shared/form-field';
+import { FormSection } from '@/components/shared/form-section';
 import { Button } from '@/components/ui/button';
 import { Field, FieldDescription, FieldLabel } from '@/components/ui/field';
 import {

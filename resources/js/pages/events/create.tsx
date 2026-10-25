@@ -1,15 +1,15 @@
-import { FormSection } from '@/components/profile/form-section';
 import { FormField } from '@/components/shared/form-field';
+import { FormSection } from '@/components/shared/form-section';
 import { ImageUpload } from '@/components/shared/image-upload';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Calendar } from '@/components/ui/calendar';
 import { Field, FieldDescription, FieldLabel } from '@/components/ui/field';
+import { Input } from '@/components/ui/input';
 import {
     Popover,
     PopoverContent,
     PopoverTrigger,
 } from '@/components/ui/popover';
-import { Input } from '@/components/ui/input';
 import { Separator } from '@/components/ui/separator';
 import { Textarea } from '@/components/ui/textarea';
 import { Form, Head, Link } from '@inertiajs/react';
