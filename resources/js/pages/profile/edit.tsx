@@ -151,9 +151,6 @@ export default function EditProfilePage({ categories, success }: Props) {
                             </FormSection>
 
                             <div className="flex flex-col-reverse gap-3 border-t border-slate-200 bg-slate-50 px-6 py-4 sm:flex-row sm:justify-end md:px-8">
-                                <Button type="button" variant="outline">
-                                    Cancel
-                                </Button>
                                 <Button
                                     type="submit"
                                     disabled={processing}
