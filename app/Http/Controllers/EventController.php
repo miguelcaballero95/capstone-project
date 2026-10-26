@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Event;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Inertia\Response;
 
 class EventController extends Controller
@@ -30,7 +30,13 @@ class EventController extends Controller
             'description' => ['nullable', 'string'],
         ]);
 
-        Event::create($validatedData);
+        Auth::user()->events()->create([
+            'name' => $validatedData['name'],
+            'location' => $validatedData['location'],
+            'start_date' => $validatedData['startDate'],
+            'end_date' => $validatedData['endDate'],
+            'description' => $validatedData['description'] ?? null,
+        ]);
 
         return redirect()->route('events.index')->with('success', 'Event created successfully.');
     }
