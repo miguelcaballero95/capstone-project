@@ -49,16 +49,16 @@ export const EventDetails = ({ errors }: Props) => {
                                     id="date"
                                     variant="outline"
                                     data-empty={!dateRange}
-                                    className="data-[empty=true]:text-muted-foreground w-full justify-between text-left font-normal"
+                                    className="data-[empty=true]:text-muted-foreground w-full min-w-0 justify-between text-left font-normal"
                                 >
-                                    {dateRange?.from && dateRange?.to ? (
-                                        format(dateRange.from, 'PPP') + ' - ' + format(dateRange.to, 'PPP')
-                                    ) : (
-                                        <span>
-                                            Pick a date
-                                        </span>
-                                    )}
-                                    <ChevronDownIcon data-icon="inline-end" />
+                                    <span className="min-w-0 truncate">
+                                        {dateRange?.from && dateRange?.to ? (
+                                            format(dateRange.from, 'PPP') + ' - ' + format(dateRange.to, 'PPP')
+                                        ) : (
+                                            'Pick a date'
+                                        )}
+                                    </span>
+                                    <ChevronDownIcon className="ml-2 shrink-0" data-icon="inline-end" />
                                 </Button>
                             }
                         />
