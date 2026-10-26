@@ -2,8 +2,13 @@ import { FormField } from '@/components/shared/form-field';
 import { FormSection } from '@/components/shared/form-section';
 import { Button } from '@/components/ui/button';
 import { Calendar } from '@/components/ui/calendar';
-import { Field, FieldDescription, FieldGroup, FieldLabel } from '@/components/ui/field';
-import { Input } from '@/components/ui/input';
+import { Checkbox } from '@/components/ui/checkbox';
+import {
+    Field,
+    FieldDescription,
+    FieldGroup,
+    FieldLabel,
+} from '@/components/ui/field';
 import {
     Popover,
     PopoverContent,
@@ -24,9 +29,11 @@ interface Props {
     };
 }
 export const EventDetails = ({ errors }: Props) => {
-
     const [startDate, setStartDate] = useState<Date>();
     const [endDate, setEndDate] = useState<Date>();
+    const [isDateRange, setIsDateRange] = useState(false);
+
+    const submittedEndDate = isDateRange ? endDate : startDate;
 
     return (
         <FormSection
@@ -40,9 +47,23 @@ export const EventDetails = ({ errors }: Props) => {
                 placeholder="Hamilton Summer Festival"
                 errors={errors.name}
             />
+            <Field orientation="horizontal" className="items-center">
+                <Checkbox
+                    id="dateRange"
+                    checked={isDateRange}
+                    onCheckedChange={(checked) =>
+                        setIsDateRange(checked === true)
+                    }
+                />
+                <FieldLabel htmlFor="dateRange">
+                    Select a range of dates
+                </FieldLabel>
+            </Field>
             <FieldGroup className="grid gap-5 sm:grid-cols-2">
                 <Field>
-                    <FieldLabel htmlFor="startDate">Start Date</FieldLabel>
+                    <FieldLabel htmlFor="startDate">
+                        {isDateRange ? 'Start date' : 'Date'}
+                    </FieldLabel>
                     <Popover>
                         <PopoverTrigger
                             render={
@@ -53,11 +74,9 @@ export const EventDetails = ({ errors }: Props) => {
                                     className="data-[empty=true]:text-muted-foreground w-full min-w-0 justify-between text-left font-normal"
                                 >
                                     <span className="min-w-0 truncate">
-                                        {
-                                            startDate
-                                                ? format(startDate, 'PPP')
-                                                : 'Pick a date'
-                                        }
+                                        {startDate
+                                            ? format(startDate, 'PPP')
+                                            : 'Pick a date'}
                                     </span>
                                     <ChevronDownIcon
                                         className="ml-2 shrink-0"
@@ -78,11 +97,7 @@ export const EventDetails = ({ errors }: Props) => {
                     <input
                         type="hidden"
                         name="startDate"
-                        value={
-                            startDate
-                                ? format(startDate, 'yyyy-MM-dd')
-                                : ''
-                        }
+                        value={startDate ? format(startDate, 'yyyy-MM-dd') : ''}
                     />
                     {errors.startDate && (
                         <FieldDescription className="text-destructive">
@@ -90,78 +105,60 @@ export const EventDetails = ({ errors }: Props) => {
                         </FieldDescription>
                     )}
                 </Field>
-                <Field className="">
-                    <FieldLabel htmlFor="time-picker-optional">Time</FieldLabel>
-                    <Input
-                        type="time"
-                        id="time-picker-optional"
-                        step="1"
-                        defaultValue="10:30:00"
-                        className="appearance-none bg-background [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none"
-                    />
-                </Field>
-            </FieldGroup>
-            <FieldGroup className="grid gap-5 sm:grid-cols-2">
-                <Field>
-                    <FieldLabel htmlFor="endDate">End Date</FieldLabel>
-                    <Popover>
-                        <PopoverTrigger
-                            render={
-                                <Button
-                                    id="endDate"
-                                    variant="outline"
-                                    data-empty={!endDate}
-                                    className="data-[empty=true]:text-muted-foreground w-full min-w-0 justify-between text-left font-normal"
-                                >
-                                    <span className="min-w-0 truncate">
-                                        {endDate
-                                            ? format(endDate, 'PPP')
-                                            : 'Pick a date'}
-                                    </span>
-                                    <ChevronDownIcon
-                                        className="ml-2 shrink-0"
-                                        data-icon="inline-end"
-                                    />
-                                </Button>
-                            }
-                        />
-                        <PopoverContent className="w-auto p-0" align="start">
-                            <Calendar
-                                mode="single"
-                                selected={endDate}
-                                onSelect={setEndDate}
-                                defaultMonth={endDate}
+                {isDateRange && (
+                    <Field>
+                        <FieldLabel htmlFor="endDate">End date</FieldLabel>
+                        <Popover>
+                            <PopoverTrigger
+                                render={
+                                    <Button
+                                        id="endDate"
+                                        variant="outline"
+                                        data-empty={!endDate}
+                                        className="data-[empty=true]:text-muted-foreground w-full min-w-0 justify-between text-left font-normal"
+                                    >
+                                        <span className="min-w-0 truncate">
+                                            {endDate
+                                                ? format(endDate, 'PPP')
+                                                : 'Pick a date'}
+                                        </span>
+                                        <ChevronDownIcon
+                                            className="ml-2 shrink-0"
+                                            data-icon="inline-end"
+                                        />
+                                    </Button>
+                                }
                             />
-                        </PopoverContent>
-                    </Popover>
-                    <input
-                        type="hidden"
-                        name="endDate"
-                        value={
-                            endDate
-                                ? format(endDate, 'yyyy-MM-dd')
-                                : ''
-                        }
-                    />
-                    {
-                        errors.endDate &&
-                        (
-                            <FieldDescription className="text-destructive">
-                                {errors.endDate}
-                            </FieldDescription>
-                        )}
-                </Field>
-                <Field className="">
-                    <FieldLabel htmlFor="time-picker-optional">Time</FieldLabel>
-                    <Input
-                        type="time"
-                        id="time-picker-optional"
-                        step="1"
-                        defaultValue="10:30:00"
-                        className="appearance-none bg-background [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none"
-                    />
-                </Field>
+                            <PopoverContent
+                                className="w-auto p-0"
+                                align="start"
+                            >
+                                <Calendar
+                                    mode="single"
+                                    selected={endDate}
+                                    onSelect={setEndDate}
+                                    defaultMonth={endDate}
+                                />
+                            </PopoverContent>
+                        </Popover>
+                    </Field>
+                )}
+                <input
+                    type="hidden"
+                    name="endDate"
+                    value={
+                        submittedEndDate
+                            ? format(submittedEndDate, 'yyyy-MM-dd')
+                            : ''
+                    }
+                />
             </FieldGroup>
+            {errors.endDate && (
+                <FieldDescription className="text-destructive">
+                    {errors.endDate}
+                </FieldDescription>
+            )}
+
             <FormField
                 label="Location"
                 name="location"
