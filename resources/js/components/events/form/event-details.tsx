@@ -94,11 +94,6 @@ export const EventDetails = ({ errors }: Props) => {
                             />
                         </PopoverContent>
                     </Popover>
-                    <input
-                        type="hidden"
-                        name="startDate"
-                        value={startDate ? format(startDate, 'yyyy-MM-dd') : ''}
-                    />
                     {errors.startDate && (
                         <FieldDescription className="text-destructive">
                             {errors.startDate}
@@ -141,24 +136,28 @@ export const EventDetails = ({ errors }: Props) => {
                                 />
                             </PopoverContent>
                         </Popover>
+                        {errors.endDate && (
+                            <FieldDescription className="text-destructive">
+                                {errors.endDate}
+                            </FieldDescription>
+                        )}
                     </Field>
                 )}
-                <input
-                    type="hidden"
-                    name="endDate"
-                    value={
-                        submittedEndDate
-                            ? format(submittedEndDate, 'yyyy-MM-dd')
-                            : ''
-                    }
-                />
             </FieldGroup>
-            {errors.endDate && (
-                <FieldDescription className="text-destructive">
-                    {errors.endDate}
-                </FieldDescription>
-            )}
-
+            <input
+                type="hidden"
+                name="startDate"
+                value={startDate ? format(startDate, 'yyyy-MM-dd') : ''}
+            />
+            <input
+                type="hidden"
+                name="endDate"
+                value={
+                    submittedEndDate
+                        ? format(submittedEndDate, 'yyyy-MM-dd')
+                        : ''
+                }
+            />
             <FormField
                 label="Location"
                 name="location"
