@@ -6,14 +6,7 @@ import { Field, FieldDescription, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { Separator } from '@/components/ui/separator';
 import { Form, Head, Link } from '@inertiajs/react';
-import {
-    Images,
-    LayoutGrid,
-    Pencil,
-    Plus,
-    Store,
-    Trash2
-} from 'lucide-react';
+import { Images, LayoutGrid, Pencil, Plus, Store, Trash2 } from 'lucide-react';
 import { KeyboardEvent, useState } from 'react';
 
 interface Stand {
@@ -26,7 +19,6 @@ interface Stand {
 const emptyStand = { label: '', size: '', description: '' };
 
 export default function CreateEventPage() {
-    const [date, setDate] = useState<Date>();
     const [stands, setStands] = useState<Stand[]>([]);
     const [draft, setDraft] = useState(emptyStand);
     const [editingId, setEditingId] = useState<number | null>(null);

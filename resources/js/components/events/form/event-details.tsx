@@ -1,14 +1,18 @@
-import { FormField } from "@/components/shared/form-field"
-import { FormSection } from "@/components/shared/form-section"
-import { Button } from "@/components/ui/button"
-import { Calendar } from "@/components/ui/calendar"
-import { Field, FieldDescription, FieldLabel } from "@/components/ui/field"
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
-import { Textarea } from "@/components/ui/textarea"
-import { format } from "date-fns"
-import { CalendarDays, ChevronDownIcon } from "lucide-react"
-import { useState } from "react"
-import type { DateRange } from "react-day-picker"
+import { FormField } from '@/components/shared/form-field';
+import { FormSection } from '@/components/shared/form-section';
+import { Button } from '@/components/ui/button';
+import { Calendar } from '@/components/ui/calendar';
+import { Field, FieldDescription, FieldLabel } from '@/components/ui/field';
+import {
+    Popover,
+    PopoverContent,
+    PopoverTrigger,
+} from '@/components/ui/popover';
+import { Textarea } from '@/components/ui/textarea';
+import { format } from 'date-fns';
+import { CalendarDays, ChevronDownIcon } from 'lucide-react';
+import { useState } from 'react';
+import type { DateRange } from 'react-day-picker';
 
 interface Props {
     errors: {
@@ -16,10 +20,9 @@ interface Props {
         date?: string;
         location?: string;
         description?: string;
-    }
+    };
 }
 export const EventDetails = ({ errors }: Props) => {
-
     const [dateRange, setDateRange] = useState<DateRange | undefined>({
         from: new Date(),
         to: new Date(new Date().setDate(new Date().getDate() + 30)),
@@ -39,9 +42,7 @@ export const EventDetails = ({ errors }: Props) => {
             />
             <div className="grid gap-5 sm:grid-cols-2">
                 <Field>
-                    <FieldLabel htmlFor="date">
-                        Date
-                    </FieldLabel>
+                    <FieldLabel htmlFor="date">Date</FieldLabel>
                     <Popover>
                         <PopoverTrigger
                             render={
@@ -52,20 +53,20 @@ export const EventDetails = ({ errors }: Props) => {
                                     className="data-[empty=true]:text-muted-foreground w-full min-w-0 justify-between text-left font-normal"
                                 >
                                     <span className="min-w-0 truncate">
-                                        {dateRange?.from && dateRange?.to ? (
-                                            format(dateRange.from, 'PPP') + ' - ' + format(dateRange.to, 'PPP')
-                                        ) : (
-                                            'Pick a date'
-                                        )}
+                                        {dateRange?.from && dateRange?.to
+                                            ? format(dateRange.from, 'PPP') +
+                                              ' - ' +
+                                              format(dateRange.to, 'PPP')
+                                            : 'Pick a date'}
                                     </span>
-                                    <ChevronDownIcon className="ml-2 shrink-0" data-icon="inline-end" />
+                                    <ChevronDownIcon
+                                        className="ml-2 shrink-0"
+                                        data-icon="inline-end"
+                                    />
                                 </Button>
                             }
                         />
-                        <PopoverContent
-                            className="w-auto p-0"
-                            align="start"
-                        >
+                        <PopoverContent className="w-auto p-0" align="start">
                             <Calendar
                                 mode="range"
                                 selected={dateRange}
@@ -107,9 +108,7 @@ export const EventDetails = ({ errors }: Props) => {
                 />
             </div>
             <Field>
-                <FieldLabel htmlFor="description">
-                    Description
-                </FieldLabel>
+                <FieldLabel htmlFor="description">Description</FieldLabel>
                 <Textarea
                     id="description"
                     name="description"
@@ -123,5 +122,5 @@ export const EventDetails = ({ errors }: Props) => {
                 )}
             </Field>
         </FormSection>
-    )
-}
+    );
+};
