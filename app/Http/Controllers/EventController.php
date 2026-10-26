@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Inertia\Response;
 
 class EventController extends Controller
@@ -36,15 +37,25 @@ class EventController extends Controller
             'stands.*.description' => ['nullable', 'string'],
         ]);
 
-        Auth::user()->events()->create([
-            'name' => $validatedData['name'],
-            'location' => $validatedData['location'],
-            'start_date' => $validatedData['startDate'],
-            'end_date' => $validatedData['endDate'],
-            'description' => $validatedData['description'] ?? null,
-            'image_path' => $validatedData['featuredImage'] ? $validatedData['featuredImage']->store('events', 'public') : null,
-            'map_path' => $validatedData['mapImage'] ? $validatedData['mapImage']->store('events', 'public') : null,
-        ]);
+        DB::transaction(function () use ($validatedData) {
+            $event = Auth::user()->events()->create([
+                'name' => $validatedData['name'],
+                'location' => $validatedData['location'],
+                'start_date' => $validatedData['startDate'],
+                'end_date' => $validatedData['endDate'],
+                'description' => $validatedData['description'] ?? null,
+                'image_path' => $validatedData['featuredImage'] ? $validatedData['featuredImage']->store('events', 'public') : null,
+                'map_path' => $validatedData['mapImage'] ? $validatedData['mapImage']->store('events', 'public') : null,
+            ]);
+
+            $event->stands()->createMany(array_map(function ($stand) {
+                return [
+                    'label' => $stand['label'],
+                    'size' => $stand['size'] ?? null,
+                    'description' => $stand['description'] ?? null,
+                ];
+            }, $validatedData['stands'] ?? []));
+        });
 
         return redirect()->route('events.index')->with('success', 'Event created successfully.');
     }
