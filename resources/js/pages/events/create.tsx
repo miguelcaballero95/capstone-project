@@ -1,28 +1,18 @@
-import { FormField } from '@/components/shared/form-field';
+import { EventDetails } from '@/components/events/form/event-details';
 import { FormSection } from '@/components/shared/form-section';
 import { ImageUpload } from '@/components/shared/image-upload';
 import { Button, buttonVariants } from '@/components/ui/button';
-import { Calendar } from '@/components/ui/calendar';
 import { Field, FieldDescription, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
-import {
-    Popover,
-    PopoverContent,
-    PopoverTrigger,
-} from '@/components/ui/popover';
 import { Separator } from '@/components/ui/separator';
-import { Textarea } from '@/components/ui/textarea';
 import { Form, Head, Link } from '@inertiajs/react';
-import { format } from 'date-fns/format';
 import {
-    CalendarDays,
-    ChevronDownIcon,
     Images,
     LayoutGrid,
     Pencil,
     Plus,
     Store,
-    Trash2,
+    Trash2
 } from 'lucide-react';
 import { KeyboardEvent, useState } from 'react';
 
@@ -104,93 +94,7 @@ export default function CreateEventPage() {
                 >
                     {({ errors, processing, submit }) => (
                         <>
-                            <FormSection
-                                icon={<CalendarDays size={20} />}
-                                title="Event details"
-                                description="The basics: what it is, when it happens and where."
-                            >
-                                <FormField
-                                    label="Event name"
-                                    name="name"
-                                    placeholder="Hamilton Summer Festival"
-                                    errors={errors.name}
-                                />
-                                <div className="grid gap-5 sm:grid-cols-2">
-                                    <Field>
-                                        <FieldLabel htmlFor="date">
-                                            Date
-                                        </FieldLabel>
-                                        <Popover>
-                                            <PopoverTrigger
-                                                render={
-                                                    <Button
-                                                        id="date"
-                                                        variant="outline"
-                                                        data-empty={!date}
-                                                        className="data-[empty=true]:text-muted-foreground w-full justify-between text-left font-normal"
-                                                    >
-                                                        {date ? (
-                                                            format(date, 'PPP')
-                                                        ) : (
-                                                            <span>
-                                                                Pick a date
-                                                            </span>
-                                                        )}
-                                                        <ChevronDownIcon data-icon="inline-end" />
-                                                    </Button>
-                                                }
-                                            />
-                                            <PopoverContent
-                                                className="w-auto p-0"
-                                                align="start"
-                                            >
-                                                <Calendar
-                                                    mode="single"
-                                                    selected={date}
-                                                    onSelect={setDate}
-                                                    defaultMonth={date}
-                                                />
-                                            </PopoverContent>
-                                        </Popover>
-                                        <input
-                                            type="hidden"
-                                            name="date"
-                                            value={
-                                                date
-                                                    ? format(date, 'yyyy-MM-dd')
-                                                    : ''
-                                            }
-                                        />
-                                        {errors.date && (
-                                            <FieldDescription className="text-destructive">
-                                                {errors.date}
-                                            </FieldDescription>
-                                        )}
-                                    </Field>
-                                    <FormField
-                                        label="Location"
-                                        name="location"
-                                        placeholder="Bayfront Park, Hamilton"
-                                        errors={errors.location}
-                                    />
-                                </div>
-                                <Field>
-                                    <FieldLabel htmlFor="description">
-                                        Description
-                                    </FieldLabel>
-                                    <Textarea
-                                        id="description"
-                                        name="description"
-                                        placeholder="Tell us about your event..."
-                                        className="min-h-32"
-                                    />
-                                    {errors.description && (
-                                        <FieldDescription className="text-destructive">
-                                            {errors.description}
-                                        </FieldDescription>
-                                    )}
-                                </Field>
-                            </FormSection>
+                            <EventDetails errors={errors} />
 
                             <Separator />
 
