@@ -24,6 +24,7 @@ export default function CreateEventPage() {
                     action={store()}
                     method="post"
                     className="overflow-hidden rounded-xl bg-white shadow-md"
+                    encType="multipart/form-data"
                 >
                     {({ errors, processing, submit }) => (
                         <>

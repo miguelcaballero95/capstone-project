@@ -28,6 +28,8 @@ class EventController extends Controller
             'startDate' => ['required', 'date'],
             'endDate' => ['required', 'date', 'after_or_equal:startDate'],
             'description' => ['nullable', 'string'],
+            'featuredImage' => ['nullable', 'image', 'max:2048'],
+            'mapImage' => ['nullable', 'image', 'max:2048'],
         ]);
 
         Auth::user()->events()->create([
@@ -36,6 +38,8 @@ class EventController extends Controller
             'start_date' => $validatedData['startDate'],
             'end_date' => $validatedData['endDate'],
             'description' => $validatedData['description'] ?? null,
+            'image_path' => $validatedData['featuredImage'] ? $validatedData['featuredImage']->store('events', 'public') : null,
+            'map_path' => $validatedData['mapImage'] ? $validatedData['mapImage']->store('events', 'public') : null,
         ]);
 
         return redirect()->route('events.index')->with('success', 'Event created successfully.');
