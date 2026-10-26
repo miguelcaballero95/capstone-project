@@ -1,9 +1,9 @@
-import { FormSection } from "@/components/shared/form-section";
-import { Button } from "@/components/ui/button";
-import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
-import { LayoutGrid, Pencil, Plus, Store, Trash2 } from "lucide-react";
-import { useState, type KeyboardEvent } from "react";
+import { FormSection } from '@/components/shared/form-section';
+import { Button } from '@/components/ui/button';
+import { Field, FieldDescription, FieldLabel } from '@/components/ui/field';
+import { Input } from '@/components/ui/input';
+import { LayoutGrid, Pencil, Plus, Store, Trash2 } from 'lucide-react';
+import { useState, type KeyboardEvent } from 'react';
 
 interface Stand {
     id: number;
@@ -21,7 +21,6 @@ interface Props {
 }
 
 export const EventStands = ({ errors }: Props) => {
-
     const [stands, setStands] = useState<Stand[]>([]);
     const [draft, setDraft] = useState(emptyStand);
     const [editingId, setEditingId] = useState<number | null>(null);
@@ -95,9 +94,7 @@ export const EventStands = ({ errors }: Props) => {
                         />
                     </Field>
                     <Field>
-                        <FieldLabel htmlFor="standSize">
-                            Stand size
-                        </FieldLabel>
+                        <FieldLabel htmlFor="standSize">Stand size</FieldLabel>
                         <Input
                             id="standSize"
                             placeholder="10 x 10 ft"
@@ -161,9 +158,7 @@ export const EventStands = ({ errors }: Props) => {
             {stands.length === 0 ? (
                 <div className="flex flex-col items-center gap-2 rounded-xl border-2 border-dashed border-slate-200 px-6 py-10 text-center text-slate-500">
                     <Store size={24} />
-                    <p className="text-sm font-semibold">
-                        No stands yet
-                    </p>
+                    <p className="text-sm font-semibold">No stands yet</p>
                     <p className="text-xs text-slate-400">
                         Stands you add will appear here.
                     </p>
@@ -173,19 +168,11 @@ export const EventStands = ({ errors }: Props) => {
                     <table className="w-full text-left text-sm">
                         <thead className="bg-slate-50 text-xs font-semibold tracking-wide text-slate-500 uppercase">
                             <tr>
-                                <th className="px-4 py-3">
-                                    Label
-                                </th>
-                                <th className="px-4 py-3">
-                                    Size
-                                </th>
-                                <th className="px-4 py-3">
-                                    Description
-                                </th>
+                                <th className="px-4 py-3">Label</th>
+                                <th className="px-4 py-3">Size</th>
+                                <th className="px-4 py-3">Description</th>
                                 <th className="px-4 py-3 text-right">
-                                    <span className="sr-only">
-                                        Actions
-                                    </span>
+                                    <span className="sr-only">Actions</span>
                                 </th>
                             </tr>
                         </thead>
@@ -193,10 +180,7 @@ export const EventStands = ({ errors }: Props) => {
                             {stands.map((stand, index) => (
                                 <tr
                                     key={stand.id}
-                                    data-editing={
-                                        stand.id ===
-                                        editingId
-                                    }
+                                    data-editing={stand.id === editingId}
                                     className="data-[editing=true]:bg-blue-50"
                                 >
                                     <td className="px-4 py-3 font-semibold whitespace-nowrap">
@@ -206,8 +190,7 @@ export const EventStands = ({ errors }: Props) => {
                                         {stand.size || '—'}
                                     </td>
                                     <td className="px-4 py-3 text-slate-600">
-                                        {stand.description ||
-                                            '—'}
+                                        {stand.description || '—'}
                                     </td>
                                     <td className="px-4 py-3">
                                         <div className="flex justify-end gap-1">
@@ -216,11 +199,7 @@ export const EventStands = ({ errors }: Props) => {
                                                 variant="ghost"
                                                 size="icon-sm"
                                                 aria-label={`Edit stand ${stand.label}`}
-                                                onClick={() =>
-                                                    editStand(
-                                                        stand,
-                                                    )
-                                                }
+                                                onClick={() => editStand(stand)}
                                             >
                                                 <Pencil />
                                             </Button>
@@ -231,9 +210,7 @@ export const EventStands = ({ errors }: Props) => {
                                                 aria-label={`Delete stand ${stand.label}`}
                                                 className="hover:bg-destructive/10 hover:text-destructive"
                                                 onClick={() =>
-                                                    removeStand(
-                                                        stand.id,
-                                                    )
+                                                    removeStand(stand.id)
                                                 }
                                             >
                                                 <Trash2 />
@@ -242,23 +219,17 @@ export const EventStands = ({ errors }: Props) => {
                                         <input
                                             type="hidden"
                                             name={`stands[${index}][label]`}
-                                            value={
-                                                stand.label
-                                            }
+                                            value={stand.label}
                                         />
                                         <input
                                             type="hidden"
                                             name={`stands[${index}][size]`}
-                                            value={
-                                                stand.size
-                                            }
+                                            value={stand.size}
                                         />
                                         <input
                                             type="hidden"
                                             name={`stands[${index}][description]`}
-                                            value={
-                                                stand.description
-                                            }
+                                            value={stand.description}
                                         />
                                     </td>
                                 </tr>
@@ -273,5 +244,5 @@ export const EventStands = ({ errors }: Props) => {
                 </FieldDescription>
             )}
         </FormSection>
-    )
-}
+    );
+};

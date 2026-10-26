@@ -7,7 +7,6 @@ import { Separator } from '@/components/ui/separator';
 import { Form, Head, Link } from '@inertiajs/react';
 
 export default function CreateEventPage() {
-
     return (
         <>
             <Head title="Create Event" />

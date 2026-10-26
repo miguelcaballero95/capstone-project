@@ -1,12 +1,12 @@
-import { FormSection } from "@/components/shared/form-section"
-import { ImageUpload } from "@/components/shared/image-upload"
-import { Images } from "lucide-react"
+import { FormSection } from '@/components/shared/form-section';
+import { ImageUpload } from '@/components/shared/image-upload';
+import { Images } from 'lucide-react';
 
 interface Props {
     errors: {
-        featuredImage?: string
-        mapImage?: string
-    }
+        featuredImage?: string;
+        mapImage?: string;
+    };
 }
 
 export const EventMedia = ({ errors }: Props) => {
@@ -31,5 +31,5 @@ export const EventMedia = ({ errors }: Props) => {
                 />
             </div>
         </FormSection>
-    )
-}
+    );
+};
