@@ -13,6 +13,11 @@ return new class extends Migration
     {
         Schema::create('events', function (Blueprint $table) {
             $table->id();
+            $table->string('name');
+            $table->string('location');
+            $table->date('start_date');
+            $table->date('end_date');
+            $table->text('description')->nullable();
             $table->timestamps();
         });
     }
