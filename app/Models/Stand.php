@@ -2,11 +2,25 @@
 
 namespace App\Models;
 
+use Database\Factories\StandFactory;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+#[Fillable(['label', 'size', 'description'])]
 class Stand extends Model
 {
-    /** @use HasFactory<\Database\Factories\StandFactory> */
+    /** @use HasFactory<StandFactory> */
     use HasFactory;
+
+    /**
+     * Summary of event
+     *
+     * @return BelongsTo<Event, $this>
+     */
+    public function event(): BelongsTo
+    {
+        return $this->belongsTo(Event::class);
+    }
 }
