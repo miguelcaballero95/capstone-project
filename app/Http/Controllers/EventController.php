@@ -30,6 +30,10 @@ class EventController extends Controller
             'description' => ['nullable', 'string'],
             'featuredImage' => ['nullable', 'image', 'max:2048'],
             'mapImage' => ['nullable', 'image', 'max:2048'],
+            'stands' => ['nullable', 'array'],
+            'stands.*.label' => ['required_with:stands', 'string', 'max:255'],
+            'stands.*.size' => ['nullable', 'string', 'max:255'],
+            'stands.*.description' => ['nullable', 'string'],
         ]);
 
         Auth::user()->events()->create([
