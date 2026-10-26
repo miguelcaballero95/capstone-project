@@ -90,27 +90,6 @@ export default function CreateEventPage() {
 
                             <Separator />
 
-                            <FormSection
-                                icon={<Images size={20} />}
-                                title="Images"
-                                description="A cover image for your listing and a map of the venue layout."
-                            >
-                                <div className="grid gap-5 sm:grid-cols-2">
-                                    <ImageUpload
-                                        label="Featured event image"
-                                        name="featuredImage"
-                                        hint="Shown on the event card."
-                                        errors={errors.featuredImage}
-                                    />
-                                    <ImageUpload
-                                        label="Event map image"
-                                        name="mapImage"
-                                        hint="Helps vendors find their stall."
-                                        errors={errors.mapImage}
-                                    />
-                                </div>
-                            </FormSection>
-
                             <Separator />
 
                             <FormSection
