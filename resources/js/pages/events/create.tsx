@@ -1,6 +1,7 @@
 import { index, store } from '@/actions/App/Http/Controllers/EventController';
 import { EventDetails } from '@/components/events/form/event-details';
 import { EventMedia } from '@/components/events/form/event-media';
+import { EventStands } from '@/components/events/form/event-stands';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { Form, Head, Link } from '@inertiajs/react';
@@ -31,6 +32,8 @@ export default function CreateEventPage() {
                             <EventDetails errors={errors} />
                             <Separator />
                             <EventMedia errors={errors} />
+                            <Separator />
+                            <EventStands errors={errors} />
 
                             <div className="flex flex-col-reverse gap-3 border-t border-slate-200 bg-slate-50 px-6 py-4 sm:flex-row sm:justify-end md:px-8">
                                 <Link
