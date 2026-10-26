@@ -1,3 +1,4 @@
+import { index, store } from '@/actions/App/Http/Controllers/EventController';
 import { EventDetails } from '@/components/events/form/event-details';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Form, Head, Link } from '@inertiajs/react';
@@ -18,7 +19,7 @@ export default function CreateEventPage() {
                 </div>
 
                 <Form
-                    action="/events"
+                    action={store()}
                     method="post"
                     className="overflow-hidden rounded-xl bg-white shadow-md"
                 >
@@ -28,7 +29,7 @@ export default function CreateEventPage() {
 
                             <div className="flex flex-col-reverse gap-3 border-t border-slate-200 bg-slate-50 px-6 py-4 sm:flex-row sm:justify-end md:px-8">
                                 <Link
-                                    href="/events"
+                                    href={index()}
                                     className={buttonVariants({
                                         variant: 'outline',
                                     })}
