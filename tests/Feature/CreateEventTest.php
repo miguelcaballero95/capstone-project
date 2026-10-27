@@ -27,6 +27,39 @@ it('creates an event with the required information', function () {
     ]);
 });
 
+it('does not create an event when the user is not authenticated', function () {
+    $response = $this->post('/events', [
+        'name' => 'Hamilton Summer Festival',
+        'location' => 'Bayfront Park, Hamilton',
+        'startDate' => '2026-07-18',
+        'endDate' => '2026-07-18',
+    ]);
+
+    $response->assertRedirect(route('login'));
+
+    $this->assertDatabaseCount('events', 0);
+});
+
+it('rejects an event when required fields are empty', function () {
+    $user = User::factory()->create();
+
+    $response = $this->actingAs($user)->post('/events', [
+        'name' => '',
+        'location' => '',
+        'startDate' => '',
+        'endDate' => '',
+    ]);
+
+    $response->assertSessionHasErrors([
+        'name',
+        'location',
+        'startDate',
+        'endDate',
+    ]);
+
+    $this->assertDatabaseCount('events', 0);
+});
+
 it('creates an event with a featured image and map image', function () {
     Storage::fake('public');
 
@@ -54,6 +87,26 @@ it('creates an event with a featured image and map image', function () {
 
     Storage::disk('public')->assertExists($event->image_path);
     Storage::disk('public')->assertExists($event->map_path);
+});
+
+it('rejects non-image files when creating an event', function () {
+    $user = User::factory()->create();
+
+    $response = $this->actingAs($user)->post('/events', [
+        'name' => 'Hamilton Summer Festival',
+        'location' => 'Bayfront Park, Hamilton',
+        'startDate' => '2026-07-18',
+        'endDate' => '2026-07-18',
+        'featuredImage' => UploadedFile::fake()->create('featured-image.txt', 100, 'text/plain'),
+        'mapImage' => UploadedFile::fake()->create('map-image.txt', 100, 'text/plain'),
+    ]);
+
+    $response->assertSessionHasErrors([
+        'featuredImage',
+        'mapImage',
+    ]);
+
+    $this->assertDatabaseCount('events', 0);
 });
 
 it('creates an event with all fields and two related stands in order', function () {
