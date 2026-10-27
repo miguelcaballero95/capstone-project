@@ -127,3 +127,21 @@ it('does not add a stand when its label is missing', function () {
         ->assertDisabled('button:has-text("Add stand")')
         ->assertSee('No stands yet');
 });
+
+it('shows validation errors for invalid stand information', function () {
+    $user = User::factory()->create(['role' => 'organizer']);
+    Auth::login($user);
+    $eventDate = now()->format('n/j/Y');
+
+    visit('/events/create')
+        ->fill('name', 'Hamilton Summer Festival')
+        ->click('#startDate')
+        ->click("[data-day=\"{$eventDate}\"]")
+        ->fill('location', 'Bayfront Park, Hamilton')
+        ->fill('#standLabel', 'A1')
+        ->fill('#standSize', str_repeat('S', 101))
+        ->press('Add stand')
+        ->click('button[type="submit"]')
+        ->assertPathIs('/events/create')
+        ->assertSee('The stand size field must not be greater than 100 characters.');
+});
