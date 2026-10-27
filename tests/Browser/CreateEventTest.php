@@ -116,3 +116,14 @@ it('allows an organizer to create an event with two stands', function () {
         'description' => 'Large stand near the main stage',
     ]);
 });
+
+it('does not add a stand when its label is missing', function () {
+    $user = User::factory()->create(['role' => 'organizer']);
+    Auth::login($user);
+
+    visit('/events/create')
+        ->fill('#standSize', '10 x 10 ft')
+        ->fill('#standDescription', 'A stand without a label')
+        ->assertDisabled('button:has-text("Add stand")')
+        ->assertSee('No stands yet');
+});
