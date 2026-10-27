@@ -228,15 +228,14 @@ export const EventStands = ({ errors }: Props) => {
                                         errors && (
                                             <tr>
                                                 <td colSpan={5} className="px-4 py-3 text-sm text-destructive">
-                                                    {errors[`stands.${index}.label`]}
-                                                    {errors[`stands.${index}.size`]}
-                                                    {errors[`stands.${index}.description`]}
+                                                    <p>{errors[`stands.${index}.label`]}</p>
+                                                    <p>{errors[`stands.${index}.size`]}</p>
+                                                    <p>{errors[`stands.${index}.description`]}</p>
                                                 </td>
                                             </tr>
                                         )
                                     }
                                 </>
-
                             ))}
                         </tbody>
                     </table>

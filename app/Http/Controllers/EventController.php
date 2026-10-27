@@ -28,19 +28,27 @@ class EventController extends Controller
     {
         Gate::authorize('create', Event::class);
 
-        $validatedData = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'location' => ['required', 'string', 'max:255'],
-            'startDate' => ['required', 'date'],
-            'endDate' => ['required', 'date', 'after_or_equal:startDate'],
-            'description' => ['nullable', 'string'],
-            'featuredImage' => ['nullable', 'image', 'max:2048'],
-            'mapImage' => ['nullable', 'image', 'max:2048'],
-            'stands' => ['nullable', 'array'],
-            'stands.*.label' => ['required_with:stands', 'string', 'max:100'],
-            'stands.*.size' => ['nullable', 'string', 'max:100'],
-            'stands.*.description' => ['nullable', 'string'],
-        ]);
+        $validatedData = $request->validate(
+            [
+                'name' => ['required', 'string', 'max:255'],
+                'location' => ['required', 'string', 'max:255'],
+                'startDate' => ['required', 'date'],
+                'endDate' => ['required', 'date', 'after_or_equal:startDate'],
+                'description' => ['nullable', 'string'],
+                'featuredImage' => ['nullable', 'image', 'max:2048'],
+                'mapImage' => ['nullable', 'image', 'max:2048'],
+                'stands' => ['nullable', 'array'],
+                'stands.*.label' => ['required_with:stands', 'string', 'max:100'],
+                'stands.*.size' => ['nullable', 'string', 'max:100'],
+                'stands.*.description' => ['nullable', 'string'],
+            ],
+            [],
+            [
+                'stands.*.label' => 'stand label',
+                'stands.*.size' => 'stand size',
+                'stands.*.description' => 'stand description',
+            ]
+        );
 
         DB::transaction(function () use ($validatedData) {
             $event = Auth::user()->events()->create([
