@@ -19,3 +19,42 @@ it('forbids a vendor from visiting the event creation page', function () {
     visit('/events/create')
         ->assertSee('403');
 });
+
+it('allows an organizer to create an event with required information', function () {
+    $user = User::factory()->create(['role' => 'organizer']);
+    Auth::login($user);
+    $eventDate = now()->format('n/j/Y');
+
+    $page = visit('/events/create')
+        ->fill('name', 'Hamilton Summer Festival')
+        ->click('#startDate')
+        ->click("[data-day=\"{$eventDate}\"]");
+
+    expect($page->value('input[name="startDate"]'))->not->toBe('');
+    expect($page->value('input[name="endDate"]'))->not->toBe('');
+
+    $page
+        ->fill('location', 'Bayfront Park, Hamilton')
+        ->click('button[type="submit"]')
+        ->assertPathIs('/events');
+
+    $this->assertDatabaseHas('events', [
+        'user_id' => $user->id,
+        'name' => 'Hamilton Summer Festival',
+        'location' => 'Bayfront Park, Hamilton',
+        'start_date' => now()->toDateString(),
+        'end_date' => now()->toDateString(),
+    ]);
+});
+
+it('shows validation errors when required event information is missing', function () {
+    $user = User::factory()->create(['role' => 'organizer']);
+    Auth::login($user);
+
+    visit('/events/create')
+        ->click('button[type="submit"]')
+        ->assertPathIs('/events/create')
+        ->assertSee('The name field is required.')
+        ->assertSee('The location field is required.')
+        ->assertSee('The start date field is required.');
+});
