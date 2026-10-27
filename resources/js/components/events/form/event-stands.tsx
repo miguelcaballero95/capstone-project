@@ -1,7 +1,8 @@
 import { FormSection } from '@/components/shared/form-section';
 import { Button } from '@/components/ui/button';
-import { Field, FieldDescription, FieldLabel } from '@/components/ui/field';
+import { Field, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
 import { LayoutGrid, Pencil, Plus, Store, Trash2 } from 'lucide-react';
 import { useState, type KeyboardEvent } from 'react';
 
@@ -15,12 +16,11 @@ interface Stand {
 const emptyStand = { label: '', size: '', description: '' };
 
 interface Props {
-    errors: {
-        stands?: string;
-    };
+    errors: any;
 }
 
 export const EventStands = ({ errors }: Props) => {
+
     const [stands, setStands] = useState<Stand[]>([]);
     const [draft, setDraft] = useState(emptyStand);
     const [editingId, setEditingId] = useState<number | null>(null);
@@ -60,13 +60,13 @@ export const EventStands = ({ errors }: Props) => {
         if (editingId === id) resetDraft();
     };
 
-    // Enter in a stand input should add the stand, not submit the event form
     const handleStandKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
         if (event.key === 'Enter') {
             event.preventDefault();
             saveStand();
         }
     };
+
     return (
         <FormSection
             icon={<LayoutGrid size={20} />}
@@ -114,7 +114,7 @@ export const EventStands = ({ errors }: Props) => {
                     <FieldLabel htmlFor="standDescription">
                         Stand description
                     </FieldLabel>
-                    <Input
+                    <Textarea
                         id="standDescription"
                         placeholder="Corner spot near the main entrance, power available"
                         className="bg-white"
@@ -125,19 +125,9 @@ export const EventStands = ({ errors }: Props) => {
                                 description: e.target.value,
                             })
                         }
-                        onKeyDown={handleStandKeyDown}
                     />
                 </Field>
                 <div className="flex justify-end gap-2">
-                    {editingId !== null && (
-                        <Button
-                            type="button"
-                            variant="outline"
-                            onClick={resetDraft}
-                        >
-                            Cancel
-                        </Button>
-                    )}
                     <Button
                         type="button"
                         onClick={saveStand}
@@ -178,70 +168,79 @@ export const EventStands = ({ errors }: Props) => {
                         </thead>
                         <tbody className="divide-y divide-slate-200">
                             {stands.map((stand, index) => (
-                                <tr
-                                    key={stand.id}
-                                    data-editing={stand.id === editingId}
-                                    className="data-[editing=true]:bg-blue-50"
-                                >
-                                    <td className="px-4 py-3 font-semibold whitespace-nowrap">
-                                        {stand.label}
-                                    </td>
-                                    <td className="px-4 py-3 whitespace-nowrap text-slate-600">
-                                        {stand.size || '—'}
-                                    </td>
-                                    <td className="px-4 py-3 text-slate-600">
-                                        {stand.description || '—'}
-                                    </td>
-                                    <td className="px-4 py-3">
-                                        <div className="flex justify-end gap-1">
-                                            <Button
-                                                type="button"
-                                                variant="ghost"
-                                                size="icon-sm"
-                                                aria-label={`Edit stand ${stand.label}`}
-                                                onClick={() => editStand(stand)}
-                                            >
-                                                <Pencil />
-                                            </Button>
-                                            <Button
-                                                type="button"
-                                                variant="ghost"
-                                                size="icon-sm"
-                                                aria-label={`Delete stand ${stand.label}`}
-                                                className="hover:bg-destructive/10 hover:text-destructive"
-                                                onClick={() =>
-                                                    removeStand(stand.id)
-                                                }
-                                            >
-                                                <Trash2 />
-                                            </Button>
-                                        </div>
-                                        <input
-                                            type="hidden"
-                                            name={`stands[${index}][label]`}
-                                            value={stand.label}
-                                        />
-                                        <input
-                                            type="hidden"
-                                            name={`stands[${index}][size]`}
-                                            value={stand.size}
-                                        />
-                                        <input
-                                            type="hidden"
-                                            name={`stands[${index}][description]`}
-                                            value={stand.description}
-                                        />
-                                    </td>
-                                </tr>
+                                <>
+                                    <tr
+                                        key={stand.id}
+                                        data-editing={stand.id === editingId}
+                                        className="data-[editing=true]:bg-blue-50"
+                                    >
+                                        <td className="px-4 py-3 font-semibold">
+                                            {stand.label}
+                                        </td>
+                                        <td className="px-4 py-3 text-slate-600">
+                                            {stand.size || '—'}
+                                        </td>
+                                        <td className="px-4 py-3 text-slate-600">
+                                            {stand.description || '—'}
+                                        </td>
+                                        <td className="px-4 py-3">
+                                            <div className="flex justify-end gap-1">
+                                                <Button
+                                                    type="button"
+                                                    variant="ghost"
+                                                    size="icon-sm"
+                                                    aria-label={`Edit stand ${stand.label}`}
+                                                    onClick={() => editStand(stand)}
+                                                >
+                                                    <Pencil />
+                                                </Button>
+                                                <Button
+                                                    type="button"
+                                                    variant="ghost"
+                                                    size="icon-sm"
+                                                    aria-label={`Delete stand ${stand.label}`}
+                                                    className="hover:bg-destructive/10 hover:text-destructive"
+                                                    onClick={() =>
+                                                        removeStand(stand.id)
+                                                    }
+                                                >
+                                                    <Trash2 />
+                                                </Button>
+                                            </div>
+                                            <input
+                                                type="hidden"
+                                                name={`stands[${index}][label]`}
+                                                value={stand.label}
+                                            />
+                                            <input
+                                                type="hidden"
+                                                name={`stands[${index}][size]`}
+                                                value={stand.size}
+                                            />
+                                            <input
+                                                type="hidden"
+                                                name={`stands[${index}][description]`}
+                                                value={stand.description}
+                                            />
+                                        </td>
+                                    </tr>
+                                    {
+                                        errors && (
+                                            <tr>
+                                                <td colSpan={5} className="px-4 py-3 text-sm text-destructive">
+                                                    {errors[`stands.${index}.label`]}
+                                                    {errors[`stands.${index}.size`]}
+                                                    {errors[`stands.${index}.description`]}
+                                                </td>
+                                            </tr>
+                                        )
+                                    }
+                                </>
+
                             ))}
                         </tbody>
                     </table>
                 </div>
-            )}
-            {errors.stands && (
-                <FieldDescription className="text-destructive">
-                    {errors.stands}
-                </FieldDescription>
             )}
         </FormSection>
     );
