@@ -20,7 +20,6 @@ interface Props {
 }
 
 export const EventStands = ({ errors }: Props) => {
-
     const [stands, setStands] = useState<Stand[]>([]);
     const [draft, setDraft] = useState(emptyStand);
     const [editingId, setEditingId] = useState<number | null>(null);
@@ -190,7 +189,9 @@ export const EventStands = ({ errors }: Props) => {
                                                     variant="ghost"
                                                     size="icon-sm"
                                                     aria-label={`Edit stand ${stand.label}`}
-                                                    onClick={() => editStand(stand)}
+                                                    onClick={() =>
+                                                        editStand(stand)
+                                                    }
                                                 >
                                                     <Pencil />
                                                 </Button>
@@ -224,17 +225,36 @@ export const EventStands = ({ errors }: Props) => {
                                             />
                                         </td>
                                     </tr>
-                                    {
-                                        errors && (
-                                            <tr>
-                                                <td colSpan={5} className="px-4 py-3 text-sm text-destructive">
-                                                    <p>{errors[`stands.${index}.label`]}</p>
-                                                    <p>{errors[`stands.${index}.size`]}</p>
-                                                    <p>{errors[`stands.${index}.description`]}</p>
-                                                </td>
-                                            </tr>
-                                        )
-                                    }
+                                    {errors && (
+                                        <tr>
+                                            <td
+                                                colSpan={5}
+                                                className="text-destructive px-4 py-3 text-sm"
+                                            >
+                                                <p>
+                                                    {
+                                                        errors[
+                                                            `stands.${index}.label`
+                                                        ]
+                                                    }
+                                                </p>
+                                                <p>
+                                                    {
+                                                        errors[
+                                                            `stands.${index}.size`
+                                                        ]
+                                                    }
+                                                </p>
+                                                <p>
+                                                    {
+                                                        errors[
+                                                            `stands.${index}.description`
+                                                        ]
+                                                    }
+                                                </p>
+                                            </td>
+                                        </tr>
+                                    )}
                                 </>
                             ))}
                         </tbody>
