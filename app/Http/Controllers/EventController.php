@@ -44,8 +44,12 @@ class EventController extends Controller
                 'start_date' => $validatedData['startDate'],
                 'end_date' => $validatedData['endDate'],
                 'description' => $validatedData['description'] ?? null,
-                'image_path' => $validatedData['featuredImage'] ? $validatedData['featuredImage']->store('events', 'public') : null,
-                'map_path' => $validatedData['mapImage'] ? $validatedData['mapImage']->store('events', 'public') : null,
+                'image_path' => $validatedData['featuredImage'] ?? null
+                    ? $validatedData['featuredImage']->store('events', 'public')
+                    : null,
+                'map_path' => $validatedData['mapImage'] ?? null
+                    ? $validatedData['mapImage']->store('events', 'public')
+                    : null,
             ]);
 
             $event->stands()->createMany(array_map(function ($stand) {
