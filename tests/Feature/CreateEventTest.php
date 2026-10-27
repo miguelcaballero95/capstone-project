@@ -1,6 +1,8 @@
 <?php
 
 use App\Models\User;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 
 it('creates an event with the required information', function () {
     $user = User::factory()->create();
@@ -22,5 +24,106 @@ it('creates an event with the required information', function () {
         'location' => 'Bayfront Park, Hamilton',
         'start_date' => '2026-07-18',
         'end_date' => '2026-07-18',
+    ]);
+});
+
+it('creates an event with a featured image and map image', function () {
+    Storage::fake('public');
+
+    $user = User::factory()->create();
+    $featuredImage = UploadedFile::fake()->image('featured-image.jpg');
+    $mapImage = UploadedFile::fake()->image('map-image.jpg');
+
+    $response = $this->actingAs($user)->post('/events', [
+        'name' => 'Hamilton Summer Festival',
+        'location' => 'Bayfront Park, Hamilton',
+        'startDate' => '2026-07-18',
+        'endDate' => '2026-07-18',
+        'featuredImage' => $featuredImage,
+        'mapImage' => $mapImage,
+    ]);
+
+    $response
+        ->assertRedirect(route('events.index'))
+        ->assertSessionHas('success', 'Event created successfully.');
+
+    $event = $user->events()->latest()->firstOrFail();
+
+    expect($event->image_path)->toStartWith('events/')
+        ->and($event->map_path)->toStartWith('events/');
+
+    Storage::disk('public')->assertExists($event->image_path);
+    Storage::disk('public')->assertExists($event->map_path);
+});
+
+it('creates an event with all fields and two related stands in order', function () {
+    Storage::fake('public');
+
+    $user = User::factory()->create();
+    $featuredImage = UploadedFile::fake()->image('featured-image.jpg');
+    $mapImage = UploadedFile::fake()->image('map-image.jpg');
+
+    $response = $this->actingAs($user)->post('/events', [
+        'name' => 'Hamilton Summer Festival',
+        'location' => 'Bayfront Park, Hamilton',
+        'startDate' => '2026-07-18',
+        'endDate' => '2026-07-19',
+        'description' => 'A summer festival featuring local vendors and live music.',
+        'featuredImage' => $featuredImage,
+        'mapImage' => $mapImage,
+        'stands' => [
+            [
+                'label' => 'A1',
+                'size' => '10 x 10 ft',
+                'description' => 'Corner stand near the entrance.',
+            ],
+            [
+                'label' => 'B2',
+                'size' => '10 x 20 ft',
+                'description' => 'Large stand near the main stage.',
+            ],
+        ],
+    ]);
+
+    $response
+        ->assertRedirect(route('events.index'))
+        ->assertSessionHas('success', 'Event created successfully.');
+
+    $event = $user->events()->latest()->firstOrFail();
+
+    $this->assertDatabaseHas('events', [
+        'id' => $event->id,
+        'user_id' => $user->id,
+        'name' => 'Hamilton Summer Festival',
+        'location' => 'Bayfront Park, Hamilton',
+        'start_date' => '2026-07-18',
+        'end_date' => '2026-07-19',
+        'description' => 'A summer festival featuring local vendors and live music.',
+    ]);
+
+    expect($event->image_path)->toStartWith('events/')
+        ->and($event->map_path)->toStartWith('events/');
+
+    Storage::disk('public')->assertExists($event->image_path);
+    Storage::disk('public')->assertExists($event->map_path);
+
+    $stands = $event->stands()->get();
+
+    expect($stands)->toHaveCount(2)
+        ->and($stands->pluck('label')->all())->toBe(['A1', 'B2'])
+        ->and($stands->pluck('event_id')->unique()->all())->toBe([$event->id]);
+
+    $this->assertDatabaseHas('stands', [
+        'event_id' => $event->id,
+        'label' => 'A1',
+        'size' => '10 x 10 ft',
+        'description' => 'Corner stand near the entrance.',
+    ]);
+
+    $this->assertDatabaseHas('stands', [
+        'event_id' => $event->id,
+        'label' => 'B2',
+        'size' => '10 x 20 ft',
+        'description' => 'Large stand near the main stage.',
     ]);
 });
