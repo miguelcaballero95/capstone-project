@@ -74,3 +74,45 @@ it('allows an organizer to create an event with valid images', function () {
         ->assertVisible('img[alt="Featured event image preview"]')
         ->assertVisible('img[alt="Event map image preview"]');
 });
+
+it('allows an organizer to create an event with two stands', function () {
+    $user = User::factory()->create(['role' => 'organizer']);
+    Auth::login($user);
+    $eventDate = now()->format('n/j/Y');
+
+    $page = visit('/events/create')
+        ->fill('name', 'Hamilton Summer Festival')
+        ->click('#startDate')
+        ->click("[data-day=\"{$eventDate}\"]")
+        ->fill('location', 'Bayfront Park, Hamilton')
+        ->fill('#standLabel', 'A1')
+        ->fill('#standSize', '10 x 10 ft')
+        ->fill('#standDescription', 'Corner spot near the entrance')
+        ->press('Add stand')
+        ->fill('#standLabel', 'B2')
+        ->fill('#standSize', '10 x 20 ft')
+        ->fill('#standDescription', 'Large stand near the main stage')
+        ->press('Add stand');
+
+    $page
+        ->assertSee('A1')
+        ->assertSee('B2')
+        ->click('button[type="submit"]')
+        ->assertPathIs('/events');
+
+    $event = $user->events()->latest()->firstOrFail();
+
+    $this->assertDatabaseHas('stands', [
+        'event_id' => $event->id,
+        'label' => 'A1',
+        'size' => '10 x 10 ft',
+        'description' => 'Corner spot near the entrance',
+    ]);
+
+    $this->assertDatabaseHas('stands', [
+        'event_id' => $event->id,
+        'label' => 'B2',
+        'size' => '10 x 20 ft',
+        'description' => 'Large stand near the main stage',
+    ]);
+});
