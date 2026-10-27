@@ -5,7 +5,7 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 
 it('creates an event with the required information', function () {
-    $user = User::factory()->create();
+    $user = User::factory()->create(['role' => 'organizer']);
 
     $response = $this->actingAs($user)->post('/events', [
         'name' => 'Hamilton Summer Festival',
@@ -40,8 +40,38 @@ it('does not create an event when the user is not authenticated', function () {
     $this->assertDatabaseCount('events', 0);
 });
 
+it('allows organizers to visit the event creation page', function () {
+    $user = User::factory()->create(['role' => 'organizer']);
+
+    $this->actingAs($user)
+        ->get(route('events.create'))
+        ->assertOk();
+});
+
+it('forbids vendors from visiting the event creation page', function () {
+    $user = User::factory()->create(['role' => 'vendor']);
+
+    $this->actingAs($user)
+        ->get(route('events.create'))
+        ->assertForbidden();
+});
+
+it('forbids vendors from creating an event', function () {
+    $user = User::factory()->create(['role' => 'vendor']);
+
+    $response = $this->actingAs($user)->post(route('events.store'), [
+        'name' => 'Hamilton Summer Festival',
+        'location' => 'Bayfront Park, Hamilton',
+        'startDate' => '2026-07-18',
+        'endDate' => '2026-07-18',
+    ]);
+
+    $response->assertForbidden();
+    $this->assertDatabaseCount('events', 0);
+});
+
 it('rejects an event when required fields are empty', function () {
-    $user = User::factory()->create();
+    $user = User::factory()->create(['role' => 'organizer']);
 
     $response = $this->actingAs($user)->post('/events', [
         'name' => '',
@@ -61,7 +91,7 @@ it('rejects an event when required fields are empty', function () {
 });
 
 it('rejects invalid empty and oversized non-file fields', function () {
-    $user = User::factory()->create();
+    $user = User::factory()->create(['role' => 'organizer']);
 
     $response = $this->actingAs($user)->post('/events', [
         'name' => str_repeat('N', 256),
@@ -95,7 +125,7 @@ it('rejects invalid empty and oversized non-file fields', function () {
 it('creates an event with a featured image and map image', function () {
     Storage::fake('public');
 
-    $user = User::factory()->create();
+    $user = User::factory()->create(['role' => 'organizer']);
     $featuredImage = UploadedFile::fake()->image('featured-image.jpg');
     $mapImage = UploadedFile::fake()->image('map-image.jpg');
 
@@ -122,7 +152,7 @@ it('creates an event with a featured image and map image', function () {
 });
 
 it('rejects non-image files when creating an event', function () {
-    $user = User::factory()->create();
+    $user = User::factory()->create(['role' => 'organizer']);
 
     $response = $this->actingAs($user)->post('/events', [
         'name' => 'Hamilton Summer Festival',
@@ -144,7 +174,7 @@ it('rejects non-image files when creating an event', function () {
 it('creates an event with all fields and two related stands in order', function () {
     Storage::fake('public');
 
-    $user = User::factory()->create();
+    $user = User::factory()->create(['role' => 'organizer']);
     $featuredImage = UploadedFile::fake()->image('featured-image.jpg');
     $mapImage = UploadedFile::fake()->image('map-image.jpg');
 

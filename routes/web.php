@@ -6,6 +6,7 @@ use App\Http\Controllers\PasswordResetLinkController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RegisterUserController;
 use App\Http\Controllers\SessionController;
+use App\Models\Event;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'home');
@@ -26,6 +27,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::get('/events', [EventController::class, 'index'])->name('events.index');
-    Route::get('/events/create', [EventController::class, 'create'])->name('events.create');
-    Route::post('/events', [EventController::class, 'store'])->name('events.store');
+    Route::get('/events/create', [EventController::class, 'create'])
+        ->can('create', Event::class)
+        ->name('events.create');
+    Route::post('/events', [EventController::class, 'store'])
+        ->can('create', Event::class)
+        ->name('events.store');
 });

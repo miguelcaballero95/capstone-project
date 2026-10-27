@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Event;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
 use Inertia\Response;
 
 class EventController extends Controller
@@ -17,11 +19,14 @@ class EventController extends Controller
 
     public function create(): Response
     {
+        Gate::authorize('create', Event::class);
+
         return inertia('events/create');
     }
 
     public function store(Request $request): RedirectResponse
     {
+        Gate::authorize('create', Event::class);
 
         $validatedData = $request->validate([
             'name' => ['required', 'string', 'max:255'],
