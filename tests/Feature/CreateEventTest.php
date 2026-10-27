@@ -60,6 +60,38 @@ it('rejects an event when required fields are empty', function () {
     $this->assertDatabaseCount('events', 0);
 });
 
+it('rejects invalid empty and oversized non-file fields', function () {
+    $user = User::factory()->create();
+
+    $response = $this->actingAs($user)->post('/events', [
+        'name' => str_repeat('N', 256),
+        'location' => ['invalid' => 'type'],
+        'startDate' => 'not-a-date',
+        'endDate' => '',
+        'description' => ['invalid' => 'type'],
+        'stands' => [
+            [
+                'label' => '',
+                'size' => str_repeat('S', 256),
+                'description' => ['invalid' => 'type'],
+            ],
+        ],
+    ]);
+
+    $response->assertSessionHasErrors([
+        'name',
+        'location',
+        'startDate',
+        'endDate',
+        'description',
+        'stands.*.label',
+        'stands.*.size',
+        'stands.*.description',
+    ]);
+
+    $this->assertDatabaseCount('events', 0);
+});
+
 it('creates an event with a featured image and map image', function () {
     Storage::fake('public');
 
