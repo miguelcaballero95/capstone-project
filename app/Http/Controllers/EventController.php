@@ -37,8 +37,8 @@ class EventController extends Controller
             'featuredImage' => ['nullable', 'image', 'max:2048'],
             'mapImage' => ['nullable', 'image', 'max:2048'],
             'stands' => ['nullable', 'array'],
-            'stands.*.label' => ['required_with:stands', 'string', 'max:255'],
-            'stands.*.size' => ['nullable', 'string', 'max:255'],
+            'stands.*.label' => ['required_with:stands', 'string', 'max:100'],
+            'stands.*.size' => ['nullable', 'string', 'max:100'],
             'stands.*.description' => ['nullable', 'string'],
         ]);
 
