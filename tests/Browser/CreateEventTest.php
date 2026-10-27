@@ -58,3 +58,19 @@ it('shows validation errors when required event information is missing', functio
         ->assertSee('The location field is required.')
         ->assertSee('The start date field is required.');
 });
+
+it('allows an organizer to create an event with valid images', function () {
+    $user = User::factory()->create(['role' => 'organizer']);
+    Auth::login($user);
+    $eventDate = now()->format('n/j/Y');
+
+    visit('/events/create')
+        ->fill('name', 'Hamilton Summer Festival')
+        ->click('#startDate')
+        ->click("[data-day=\"{$eventDate}\"]")
+        ->fill('location', 'Bayfront Park, Hamilton')
+        ->attach('featuredImage', public_path('android-chrome-192x192.png'))
+        ->attach('mapImage', public_path('android-chrome-512x512.png'))
+        ->assertVisible('img[alt="Featured event image preview"]')
+        ->assertVisible('img[alt="Event map image preview"]');
+});
