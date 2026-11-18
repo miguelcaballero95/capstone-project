@@ -1,4 +1,4 @@
-import { index, store } from '@/actions/App/Http/Controllers/EventController';
+import { edit, index } from '@/actions/App/Http/Controllers/EventController';
 import { EventDetails } from '@/components/events/form/event-details';
 import { EventMedia } from '@/components/events/form/event-media';
 import { EventStands } from '@/components/events/form/event-stands';
@@ -27,14 +27,14 @@ export default function EditEventPage({ event }: Props) {
                 </div>
 
                 <Form
-                    action={store()}
+                    action={edit(event.id)}
                     method="post"
                     className="overflow-hidden rounded-xl bg-white shadow-md"
                     encType="multipart/form-data"
                 >
                     {({ errors, processing, submit }) => (
                         <>
-                            <EventDetails errors={errors} />
+                            <EventDetails errors={errors} event={event} />
                             <Separator />
                             <EventMedia errors={errors} />
                             <Separator />
@@ -55,8 +55,8 @@ export default function EditEventPage({ event }: Props) {
                                     onClick={submit}
                                 >
                                     {processing
-                                        ? 'Creating...'
-                                        : 'Create Event'}
+                                        ? 'Saving...'
+                                        : 'Edit Event'}
                                 </Button>
                             </div>
                         </>

@@ -15,11 +15,13 @@ import {
     PopoverTrigger,
 } from '@/components/ui/popover';
 import { Textarea } from '@/components/ui/textarea';
+import { EventType } from '@/types/event';
 import { format } from 'date-fns';
 import { CalendarDays, ChevronDownIcon } from 'lucide-react';
 import { useState } from 'react';
 
 interface Props {
+    event?: EventType;
     errors: {
         name?: string;
         startDate?: string;
@@ -28,10 +30,11 @@ interface Props {
         description?: string;
     };
 }
-export const EventDetails = ({ errors }: Props) => {
+export const EventDetails = ({ event, errors }: Props) => {
     const [startDate, setStartDate] = useState<Date>();
     const [endDate, setEndDate] = useState<Date>();
-    const [isDateRange, setIsDateRange] = useState(false);
+    const dateFlag = (event?.start_date && event?.end_date) && (event?.start_date !== event?.end_date) ? true : false;
+    const [isDateRange, setIsDateRange] = useState(dateFlag);
 
     const submittedEndDate = isDateRange ? endDate : startDate;
 
@@ -46,6 +49,7 @@ export const EventDetails = ({ errors }: Props) => {
                 name="name"
                 placeholder="Hamilton Summer Festival"
                 errors={errors.name}
+                value={event?.name || ''}
             />
             <Field orientation="horizontal" className="items-center">
                 <Checkbox
@@ -163,6 +167,7 @@ export const EventDetails = ({ errors }: Props) => {
                 name="location"
                 placeholder="Bayfront Park, Hamilton"
                 errors={errors.location}
+                value={event?.location || ''}
             />
             <Field>
                 <FieldLabel htmlFor="description">Description</FieldLabel>
@@ -171,6 +176,7 @@ export const EventDetails = ({ errors }: Props) => {
                     name="description"
                     placeholder="Tell us about your event..."
                     className="min-h-32"
+                    defaultValue={event?.description || ''}
                 />
                 {errors.description && (
                     <FieldDescription className="text-destructive">
