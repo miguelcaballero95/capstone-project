@@ -1,11 +1,8 @@
-import { Link } from '@inertiajs/react';
 import { format, isValid, parseISO } from 'date-fns';
 import {
     CalendarDays,
     ImageOff,
-    MapPin,
-    Pencil,
-    Sparkles,
+    MapPin
 } from 'lucide-react';
 
 type Props = {
@@ -18,10 +15,9 @@ type Props = {
         location?: string;
         image_path?: string;
     };
-    isOrganizer: boolean;
 };
 
-export const EventCard = ({ event, isOrganizer }: Props) => {
+export const EventCard = ({ event }: Props) => {
     const startDate = event.start_date ? parseISO(event.start_date) : null;
     const endDate = event.end_date ? parseISO(event.end_date) : null;
     const hasValidStartDate = startDate && isValid(startDate);
@@ -68,12 +64,6 @@ export const EventCard = ({ event, isOrganizer }: Props) => {
                 )}
             </div>
             <div className="flex flex-1 flex-col p-6">
-                {isOrganizer && missingDetails.length > 0 && (
-                    <div className="mb-4 flex items-start gap-2 rounded-xl bg-amber-50 px-3 py-2.5 text-xs font-semibold text-amber-800">
-                        <Sparkles className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-                        <span>Complete your event: add {missingDetails.join(', ')}.</span>
-                    </div>
-                )}
                 <h2 className="text-xl font-extrabold tracking-tight text-slate-950">
                     {event.name}
                 </h2>
@@ -92,17 +82,6 @@ export const EventCard = ({ event, isOrganizer }: Props) => {
                         <span>{event.location || 'Location to be announced'}</span>
                     </div>
                 </div>
-                {isOrganizer && (
-                    <div className="mt-auto flex justify-end border-t border-slate-200 pt-5">
-                        <Link
-                            href={`/events/${event.id}/edit`}
-                            className="inline-flex items-center gap-2 rounded-xl bg-blue-50 px-3.5 py-2 text-sm font-bold text-blue-700 transition hover:bg-blue-100"
-                        >
-                            <Pencil className="size-4" aria-hidden="true" />
-                            Edit event
-                        </Link>
-                    </div>
-                )}
             </div>
         </article>
     );

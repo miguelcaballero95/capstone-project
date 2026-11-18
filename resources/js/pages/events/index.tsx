@@ -1,24 +1,17 @@
 import { EmptyEvents } from '@/components/events/empty-events';
-import { EventCard } from '@/components/events/event-card';
+import { OrganizerTable } from '@/components/events/organizer-table';
+import { VendorGrid } from '@/components/events/vendor-grid';
 import { buttonVariants } from '@/components/ui/button';
+import { EventSummary } from '@/types/event';
 import { Link, usePage } from '@inertiajs/react';
 
 type Props = {
-    events: {
-        id: number;
-        name: string;
-        description?: string;
-        start_date: string;
-        end_date?: string;
-        location?: string;
-        image_path?: string;
-    }[];
+    events: EventSummary[];
 }
 
 export default function EventsPage({ events }: Props) {
     const { auth } = usePage().props;
     const isOrganizer = auth.user.role === 'organizer';
-
     return (
         <div className="mx-auto max-w-7xl space-y-8">
             <div className="flex items-end justify-between">
@@ -35,9 +28,7 @@ export default function EventsPage({ events }: Props) {
                 events.length === 0
                     ? (<EmptyEvents isOrganizer={isOrganizer} />)
                     : (
-                        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-                            {events.map(event => (<EventCard key={event.id} event={event} isOrganizer={isOrganizer} />))}
-                        </div>
+                        isOrganizer ? <OrganizerTable /> : <VendorGrid events={events} />
                     )
             }
         </div>
