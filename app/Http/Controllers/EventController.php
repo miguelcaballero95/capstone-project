@@ -14,7 +14,23 @@ class EventController extends Controller
 {
     public function index(): Response
     {
-        return inertia('events/index');
+        $user = Auth::user();
+
+        $events = array_map(function ($event) {
+            return [
+                'id' => $event['id'],
+                'name' => $event['name'],
+                'location' => $event['location'],
+                'start_date' => $event['start_date'],
+                'end_date' => $event['end_date'],
+                'description' => $event['description'],
+                'image_path' => $event['image_path'],
+            ];
+        }, $user->events()->get()->toArray());
+
+        return inertia('events/index', [
+            'events' => $events,
+        ]);
     }
 
     public function create(): Response

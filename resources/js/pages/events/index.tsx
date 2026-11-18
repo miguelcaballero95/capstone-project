@@ -1,9 +1,17 @@
 import { buttonVariants } from '@/components/ui/button';
 import { Link, usePage } from '@inertiajs/react';
 
-export default function EventsPage() {
+type Props = {
+    events: {
+        id: number;
+    }
+}
+
+export default function EventsPage({ events }: Props) {
     const { auth } = usePage().props;
     const isOrganizer = auth.user.role === 'organizer';
+
+    console.log(events);
 
     return (
         <div className="mx-auto max-w-7xl space-y-8">
