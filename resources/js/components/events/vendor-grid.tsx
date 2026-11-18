@@ -1,8 +1,8 @@
-import { EventSummary } from "@/types/event";
+import { EventType } from "@/types/event";
 import { EventCard } from "./event-card";
 
 type Props = {
-    events: EventSummary[];
+    events: EventType[];
 }
 export const VendorGrid = ({ events }: Props) => {
     return (

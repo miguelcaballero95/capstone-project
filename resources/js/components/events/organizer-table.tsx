@@ -1,11 +1,11 @@
 import { Button, buttonVariants } from '@/components/ui/button';
-import { EventSummary } from '@/types/event';
+import { EventType } from '@/types/event';
 import { Link } from '@inertiajs/react';
 import { format, isValid, parseISO } from 'date-fns';
 import { CalendarDays, ImageOff, MapPin, Pencil, Trash2 } from 'lucide-react';
 
 type Props = {
-    events: EventSummary[];
+    events: EventType[];
 }
 
 export const OrganizerTable = ({ events }: Props) => {

@@ -1,4 +1,4 @@
-export type EventSummary = {
+export type EventType = {
     id: number;
     name: string;
     description?: string;
@@ -6,4 +6,11 @@ export type EventSummary = {
     end_date?: string;
     location?: string;
     image_path?: string;
+    map_path?: string;
+    stands?: {
+        id: number;
+        label: string;
+        description?: string;
+        size?: string;
+    }[]
 }

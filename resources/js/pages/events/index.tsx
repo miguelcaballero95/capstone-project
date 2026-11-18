@@ -2,11 +2,11 @@ import { EmptyEvents } from '@/components/events/empty-events';
 import { OrganizerTable } from '@/components/events/organizer-table';
 import { VendorGrid } from '@/components/events/vendor-grid';
 import { buttonVariants } from '@/components/ui/button';
-import { EventSummary } from '@/types/event';
+import { EventType } from '@/types/event';
 import { Link, usePage } from '@inertiajs/react';
 
 type Props = {
-    events: EventSummary[];
+    events: EventType[];
 }
 
 export default function EventsPage({ events }: Props) {

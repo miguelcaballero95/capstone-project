@@ -92,4 +92,32 @@ class EventController extends Controller
 
         return redirect()->route('events.index')->with('success', 'Event created successfully.');
     }
+
+    public function edit(Event $event): Response
+    {
+        Gate::authorize('create', Event::class);
+
+        $eventMapped = [
+            'id' => $event->id,
+            'name' => $event->name,
+            'location' => $event->location,
+            'start_date' => $event->start_date,
+            'end_date' => $event->end_date,
+            'description' => $event->description,
+            'image_path' => $event->image_path,
+            'map_path' => $event->map_path,
+            'stands' => $event->stands->map(function ($stand) {
+                return [
+                    'id' => $stand->id,
+                    'label' => $stand->label,
+                    'size' => $stand->size,
+                    'description' => $stand->description,
+                ];
+            })->toArray(),
+        ];
+
+        return inertia('events/edit', [
+            'event' => $eventMapped,
+        ]);
+    }
 }

@@ -30,6 +30,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/events/create', [EventController::class, 'create'])
         ->can('create', Event::class)
         ->name('events.create');
+    Route::get('/events/{event}/edit', [EventController::class, 'edit'])
+        ->can('create', Event::class)
+        ->name('events.edit');
     Route::post('/events', [EventController::class, 'store'])
         ->can('create', Event::class)
         ->name('events.store');
