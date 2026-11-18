@@ -16,7 +16,7 @@ import {
 } from '@/components/ui/popover';
 import { Textarea } from '@/components/ui/textarea';
 import { EventType } from '@/types/event';
-import { format } from 'date-fns';
+import { format, isValid, parseISO } from 'date-fns';
 import { CalendarDays, ChevronDownIcon } from 'lucide-react';
 import { useState } from 'react';
 
@@ -31,8 +31,18 @@ interface Props {
     };
 }
 export const EventDetails = ({ event, errors }: Props) => {
-    const [startDate, setStartDate] = useState<Date>();
-    const [endDate, setEndDate] = useState<Date>();
+    const [startDate, setStartDate] = useState<Date | undefined>(() => {
+        if (!event?.start_date) return undefined;
+
+        const date = parseISO(event.start_date);
+        return isValid(date) ? date : undefined;
+    });
+    const [endDate, setEndDate] = useState<Date | undefined>(() => {
+        if (!event?.end_date) return undefined;
+
+        const date = parseISO(event.end_date);
+        return isValid(date) ? date : undefined;
+    });
     const dateFlag = (event?.start_date && event?.end_date) && (event?.start_date !== event?.end_date) ? true : false;
     const [isDateRange, setIsDateRange] = useState(dateFlag);
 
