@@ -28,7 +28,7 @@ export default function EventsPage({ events }: Props) {
                 events.length === 0
                     ? (<EmptyEvents isOrganizer={isOrganizer} />)
                     : (
-                        isOrganizer ? <OrganizerTable /> : <VendorGrid events={events} />
+                        isOrganizer ? <OrganizerTable events={events} /> : <VendorGrid events={events} />
                     )
             }
         </div>
