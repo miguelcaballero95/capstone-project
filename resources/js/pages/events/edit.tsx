@@ -36,7 +36,7 @@ export default function EditEventPage({ event }: Props) {
                         <>
                             <EventDetails errors={errors} event={event} />
                             <Separator />
-                            <EventMedia errors={errors} />
+                            <EventMedia errors={errors} event={event} />
                             <Separator />
                             <EventStands errors={errors} />
 

@@ -7,9 +7,10 @@ interface Props {
     name: string;
     hint?: string;
     errors?: string;
+    value?: string;
 }
 
-export const ImageUpload = ({ label, name, hint, errors }: Props) => {
+export const ImageUpload = ({ label, name, hint, errors, value }: Props) => {
     const inputRef = useRef<HTMLInputElement>(null);
     const [preview, setPreview] = useState<string>();
 
@@ -18,6 +19,12 @@ export const ImageUpload = ({ label, name, hint, errors }: Props) => {
             if (preview) URL.revokeObjectURL(preview);
         };
     }, [preview]);
+
+    useEffect(() => {
+        if (value) {
+            setPreview(value);
+        }
+    }, [value]);
 
     const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
         const file = event.target.files?.[0];

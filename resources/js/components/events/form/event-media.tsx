@@ -1,15 +1,18 @@
 import { FormSection } from '@/components/shared/form-section';
 import { ImageUpload } from '@/components/shared/image-upload';
+import type { EventType } from '@/types/event';
 import { Images } from 'lucide-react';
 
 interface Props {
+    event?: EventType;
     errors: {
         featuredImage?: string;
         mapImage?: string;
     };
 }
 
-export const EventMedia = ({ errors }: Props) => {
+export const EventMedia = ({ event, errors }: Props) => {
+    console.log(event)
     return (
         <FormSection
             icon={<Images size={20} />}
@@ -22,12 +25,14 @@ export const EventMedia = ({ errors }: Props) => {
                     name="featuredImage"
                     hint="Shown on the event card."
                     errors={errors.featuredImage}
+                    value={event?.image_path || ''}
                 />
                 <ImageUpload
                     label="Event map image"
                     name="mapImage"
                     hint="Helps vendors find their stall."
                     errors={errors.mapImage}
+                    value={event?.map_path || ''}
                 />
             </div>
         </FormSection>
