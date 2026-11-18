@@ -10,6 +10,10 @@ interface Props {
     value?: string;
 }
 
+const toPreviewUrl = (value: string): string => {
+    return `/storage/${value}`;
+};
+
 export const ImageUpload = ({ label, name, hint, errors, value }: Props) => {
     const inputRef = useRef<HTMLInputElement>(null);
     const [preview, setPreview] = useState<string>();
@@ -22,7 +26,9 @@ export const ImageUpload = ({ label, name, hint, errors, value }: Props) => {
 
     useEffect(() => {
         if (value) {
-            setPreview(value);
+            setPreview(toPreviewUrl(value));
+        } else {
+            setPreview(undefined);
         }
     }, [value]);
 

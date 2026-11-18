@@ -12,7 +12,6 @@ interface Props {
 }
 
 export const EventMedia = ({ event, errors }: Props) => {
-    console.log(event)
     return (
         <FormSection
             icon={<Images size={20} />}
