@@ -1,4 +1,4 @@
-import { edit, index } from '@/actions/App/Http/Controllers/EventController';
+import { index, update } from '@/actions/App/Http/Controllers/EventController';
 import { EventDetails } from '@/components/events/form/event-details';
 import { EventMedia } from '@/components/events/form/event-media';
 import { EventStands } from '@/components/events/form/event-stands';
@@ -27,7 +27,7 @@ export default function EditEventPage({ event }: Props) {
                 </div>
 
                 <Form
-                    action={edit(event.id)}
+                    action={update(event.id)}
                     method="post"
                     className="overflow-hidden rounded-xl bg-white shadow-md"
                     encType="multipart/form-data"
