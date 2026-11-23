@@ -6,21 +6,22 @@ import { Textarea } from '@/components/ui/textarea';
 import { LayoutGrid, Pencil, Plus, Store, Trash2 } from 'lucide-react';
 import { useState, type KeyboardEvent } from 'react';
 
-interface Stand {
+type Stand = {
     id: number;
     label: string;
-    size: string;
-    description: string;
+    size?: string;
+    description?: string;
 }
 
 const emptyStand = { label: '', size: '', description: '' };
 
 interface Props {
+    initialStands?: Stand[];
     errors: any;
 }
 
-export const EventStands = ({ errors }: Props) => {
-    const [stands, setStands] = useState<Stand[]>([]);
+export const EventStands = ({ errors, initialStands = [] }: Props) => {
+    const [stands, setStands] = useState<Stand[]>(initialStands);
     const [draft, setDraft] = useState(emptyStand);
     const [editingId, setEditingId] = useState<number | null>(null);
 
@@ -48,8 +49,8 @@ export const EventStands = ({ errors }: Props) => {
     const editStand = (stand: Stand) => {
         setDraft({
             label: stand.label,
-            size: stand.size,
-            description: stand.description,
+            size: stand.size ?? '',
+            description: stand.description ?? '',
         });
         setEditingId(stand.id);
     };
@@ -234,21 +235,21 @@ export const EventStands = ({ errors }: Props) => {
                                                 <p>
                                                     {
                                                         errors[
-                                                            `stands.${index}.label`
+                                                        `stands.${index}.label`
                                                         ]
                                                     }
                                                 </p>
                                                 <p>
                                                     {
                                                         errors[
-                                                            `stands.${index}.size`
+                                                        `stands.${index}.size`
                                                         ]
                                                     }
                                                 </p>
                                                 <p>
                                                     {
                                                         errors[
-                                                            `stands.${index}.description`
+                                                        `stands.${index}.description`
                                                         ]
                                                     }
                                                 </p>

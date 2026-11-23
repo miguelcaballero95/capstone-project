@@ -36,7 +36,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/events/{event}/edit', [EventController::class, 'edit'])
         ->can('create', Event::class)
         ->name('events.edit');
-    Route::get('/events/{event}', [EventController::class, 'update'])
+    Route::patch('/events/{event}', [EventController::class, 'update'])
         ->can('create', Event::class)
         ->name('events.update');
 });

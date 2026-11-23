@@ -42,6 +42,7 @@ class EventController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
+
         Gate::authorize('create', Event::class);
 
         $validatedData = $request->validate(

@@ -38,7 +38,7 @@ export default function EditEventPage({ event }: Props) {
                             <Separator />
                             <EventMedia errors={errors} event={event} />
                             <Separator />
-                            <EventStands errors={errors} />
+                            <EventStands errors={errors} initialStands={event.stands} />
 
                             <div className="flex flex-col-reverse gap-3 border-t border-slate-200 bg-slate-50 px-6 py-4 sm:flex-row sm:justify-end md:px-8">
                                 <Link
