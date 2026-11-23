@@ -177,7 +177,27 @@ class EventController extends Controller
                 ),
             ]);
 
-            $this->syncStands($event, $validatedData['stands'] ?? []);
+            $stands = $validatedData['stands'] ?? [];
+            $keptIds = array_filter(array_column($stands, 'id'));
+
+            $event->stands()->whereNotIn('id', $keptIds)->delete();
+
+            foreach ($stands as $stand) {
+                $attributes = [
+                    'label' => $stand['label'],
+                    'size' => $stand['size'] ?? null,
+                    'description' => $stand['description'] ?? null,
+                ];
+
+                if (! empty($stand['id'])) {
+                    $event->stands()->whereKey($stand['id'])->update($attributes);
+
+                    continue;
+                }
+
+                $event->stands()->create($attributes);
+            }
+
         });
 
         $this->deleteReplacedImage($prevFeaturedImagePath, $event->image_path);
@@ -187,36 +207,7 @@ class EventController extends Controller
 
     }
 
-    /**
-     * Removed stands are deleted, ones with an id are updated, the rest are created.
-     *
-     * @param  array<int, array{id?: int|null, label: string, size?: string|null, description?: string|null}>  $stands
-     */
-    private function syncStands(Event $event, array $stands): void
-    {
-        $keptIds = array_filter(array_column($stands, 'id'));
-
-        $event->stands()->whereNotIn('id', $keptIds)->delete();
-
-        foreach ($stands as $stand) {
-            $attributes = [
-                'label' => $stand['label'],
-                'size' => $stand['size'] ?? null,
-                'description' => $stand['description'] ?? null,
-            ];
-
-            if (! empty($stand['id'])) {
-                $event->stands()->whereKey($stand['id'])->update($attributes);
-
-                continue;
-            }
-
-            $event->stands()->create($attributes);
-        }
-    }
-
-    /** A new upload wins, then an explicit removal, otherwise the current path is kept. */
-    private function resolveImagePath(?UploadedFile $file, bool $remove, ?string $currentPath): ?string
+    private function resolveImagePath(?UploadedFile $file, bool $remove, ?string $currentPath): string|null|false
     {
         if ($file) {
             return $file->store('events', 'public');
