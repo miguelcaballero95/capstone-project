@@ -99,7 +99,7 @@ class EventController extends Controller
 
     public function edit(Event $event): Response
     {
-        Gate::authorize('create', Event::class);
+        Gate::authorize('update', $event);
 
         $eventMapped = [
             'id' => $event->id,
@@ -128,7 +128,7 @@ class EventController extends Controller
 
     public function update(Request $request, Event $event): RedirectResponse
     {
-        Gate::authorize('create', Event::class);
+        Gate::authorize('update', $event);
 
         $validatedData = $request->validate(
             [
