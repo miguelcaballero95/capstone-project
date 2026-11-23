@@ -1,8 +1,8 @@
-import { Button, buttonVariants } from '@/components/ui/button';
+import { buttonVariants } from '@/components/ui/button';
 import { EventType } from '@/types/event';
 import { Link } from '@inertiajs/react';
 import { format, isValid, parseISO } from 'date-fns';
-import { CalendarDays, ImageOff, MapPin, Pencil, Trash2 } from 'lucide-react';
+import { CalendarDays, ImageOff, MapPin, Pencil } from 'lucide-react';
 
 type Props = {
     events: EventType[];
@@ -113,16 +113,6 @@ export const OrganizerTable = ({ events }: Props) => {
                                                 title={`Edit ${event.name}`}>
                                                 <Pencil />
                                             </Link>
-                                            <Button
-                                                type="button"
-                                                variant="ghost"
-                                                size="icon-sm"
-                                                aria-label={`Delete ${event.name}`}
-                                                title={`Delete ${event.name}`}
-                                                className="hover:bg-destructive/10 hover:text-destructive"
-                                            >
-                                                <Trash2 />
-                                            </Button>
                                         </div>
                                     </td>
                                 </tr>

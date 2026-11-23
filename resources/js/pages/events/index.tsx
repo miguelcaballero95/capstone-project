@@ -4,12 +4,14 @@ import { VendorGrid } from '@/components/events/vendor-grid';
 import { buttonVariants } from '@/components/ui/button';
 import { EventType } from '@/types/event';
 import { Link, usePage } from '@inertiajs/react';
+import { Check } from 'lucide-react';
 
 type Props = {
     events: EventType[];
+    success?: string;
 }
 
-export default function EventsPage({ events }: Props) {
+export default function EventsPage({ events, success }: Props) {
     const { auth } = usePage().props;
     const isOrganizer = auth.user.role === 'organizer';
     return (
@@ -24,6 +26,17 @@ export default function EventsPage({ events }: Props) {
                     </Link>
                 )}
             </div>
+            {success && (
+                <div className="flex gap-4 p-4 justify-start items-center rounded-2xl border border-emerald-100 bg-emerald-50">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-100">
+                        <Check className="text-emerald-700" size={18} />
+                    </div>
+                    <p className="text-sm font-bold text-emerald-700 uppercase">
+                        {success}
+                    </p>
+
+                </div>
+            )}
             {
                 events.length === 0
                     ? (<EmptyEvents isOrganizer={isOrganizer} />)

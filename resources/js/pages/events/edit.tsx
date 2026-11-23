@@ -1,4 +1,4 @@
-import { index, update } from '@/actions/App/Http/Controllers/EventController';
+import { destroy, index, update } from '@/actions/App/Http/Controllers/EventController';
 import { EventDetails } from '@/components/events/form/event-details';
 import { EventMedia } from '@/components/events/form/event-media';
 import { EventStands } from '@/components/events/form/event-stands';
@@ -6,7 +6,7 @@ import { Button, buttonVariants } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import type { EventType } from '@/types/event';
 import { Form, Head, Link } from '@inertiajs/react';
-import { Check } from 'lucide-react';
+import { Check, Trash } from 'lucide-react';
 
 type Props = {
     event: EventType;
@@ -19,13 +19,21 @@ export default function EditEventPage({ event, success }: Props) {
         <>
             <Head title="Edit Event" />
             <div className="mx-auto max-w-4xl space-y-4">
-                <div>
-                    <h1 className="text-2xl font-bold tracking-tight">
-                        Edit Event
-                    </h1>
-                    <p className="text-sm text-slate-500">
-                        Share the details vendors and visitors need to know.
-                    </p>
+                <div className="flex justify-between items-center">
+                    <div>
+                        <h1 className="text-2xl font-bold tracking-tight">
+                            Edit Event
+                        </h1>
+                        <p className="text-sm text-slate-500">
+                            Share the details vendors and visitors need to know.
+                        </p>
+                    </div>
+                    <Form action={destroy(event.id)} method="delete">
+                        <Button type="submit" variant="destructive">
+                            <Trash />
+                            Delete Event
+                        </Button>
+                    </Form>
                 </div>
                 {success && (
                     <div className="flex gap-4 p-4 justify-start items-center rounded-2xl border border-emerald-100 bg-emerald-50">

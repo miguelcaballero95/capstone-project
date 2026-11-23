@@ -33,6 +33,7 @@ class EventController extends Controller
 
         return inertia('events/index', [
             'events' => $events,
+            'success' => session('success'),
         ]);
     }
 
@@ -205,6 +206,15 @@ class EventController extends Controller
 
         return redirect()->route('events.edit', ['event' => $event->id])->with('success', 'Event updated successfully.');
 
+    }
+
+    public function destroy(Event $event): RedirectResponse
+    {
+        Gate::authorize('update', $event);
+
+        $event->delete();
+
+        return redirect()->route('events.index')->with('success', 'Event deleted successfully.');
     }
 
     private function resolveImagePath(?UploadedFile $file, bool $remove, ?string $currentPath): string|null|false
