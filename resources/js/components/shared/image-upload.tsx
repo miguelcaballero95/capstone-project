@@ -8,15 +8,24 @@ interface Props {
     hint?: string;
     errors?: string;
     value?: string;
+    removeName?: string;
 }
 
 const toPreviewUrl = (value: string): string => {
     return `/storage/${value}`;
 };
 
-export const ImageUpload = ({ label, name, hint, errors, value }: Props) => {
+export const ImageUpload = ({
+    label,
+    name,
+    hint,
+    errors,
+    value,
+    removeName,
+}: Props) => {
     const inputRef = useRef<HTMLInputElement>(null);
     const [preview, setPreview] = useState<string>();
+    const [removed, setRemoved] = useState(false);
 
     useEffect(() => {
         return () => {
@@ -25,6 +34,7 @@ export const ImageUpload = ({ label, name, hint, errors, value }: Props) => {
     }, [preview]);
 
     useEffect(() => {
+        setRemoved(false);
         if (value) {
             setPreview(toPreviewUrl(value));
         } else {
@@ -35,11 +45,14 @@ export const ImageUpload = ({ label, name, hint, errors, value }: Props) => {
     const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
         const file = event.target.files?.[0];
         setPreview(file ? URL.createObjectURL(file) : undefined);
+        if (file) setRemoved(false);
     };
 
     const clear = () => {
         if (inputRef.current) inputRef.current.value = '';
         setPreview(undefined);
+        // A stored image can't be detected as removed by the server from a missing file alone.
+        if (value) setRemoved(true);
     };
 
     return (
@@ -79,6 +92,9 @@ export const ImageUpload = ({ label, name, hint, errors, value }: Props) => {
                         onChange={handleChange}
                     />
                 </label>
+                {removed && removeName && (
+                    <input type="hidden" name={removeName} value="1" />
+                )}
                 {preview && (
                     <button
                         type="button"

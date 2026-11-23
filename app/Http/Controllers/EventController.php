@@ -5,9 +5,11 @@ namespace App\Http\Controllers;
 use App\Models\Event;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Response;
 
 class EventController extends Controller
@@ -136,6 +138,8 @@ class EventController extends Controller
                 'description' => ['nullable', 'string'],
                 'featuredImage' => ['nullable', 'image', 'max:2048'],
                 'mapImage' => ['nullable', 'image', 'max:2048'],
+                'removeFeaturedImage' => ['nullable', 'boolean'],
+                'removeMapImage' => ['nullable', 'boolean'],
                 'stands' => ['nullable', 'array'],
                 'stands.*.label' => ['required_with:stands', 'string', 'max:100'],
                 'stands.*.size' => ['nullable', 'string', 'max:100'],
@@ -149,21 +153,48 @@ class EventController extends Controller
             ]
         );
 
+        $prevFeaturedImagePath = $event->image_path;
+        $prevMapImagePath = $event->map_path;
+
         $event->update([
             'name' => $validatedData['name'],
             'location' => $validatedData['location'],
             'start_date' => $validatedData['startDate'],
             'end_date' => $validatedData['endDate'],
             'description' => $validatedData['description'] ?? null,
-            'image_path' => $validatedData['featuredImage'] ?? null
-                ? $validatedData['featuredImage']->store('events', 'public')
-                : $event->image_path,
-            'map_path' => $validatedData['mapImage'] ?? null
-                ? $validatedData['mapImage']->store('events', 'public')
-                : $event->map_path,
+            'image_path' => $this->resolveImagePath(
+                $request->file('featuredImage'),
+                $request->boolean('removeFeaturedImage'),
+                $prevFeaturedImagePath,
+            ),
+            'map_path' => $this->resolveImagePath(
+                $request->file('mapImage'),
+                $request->boolean('removeMapImage'),
+                $prevMapImagePath,
+            ),
         ]);
+
+        $this->deleteReplacedImage($prevFeaturedImagePath, $event->image_path);
+        $this->deleteReplacedImage($prevMapImagePath, $event->map_path);
 
         return redirect()->route('events.edit', ['event' => $event->id])->with('success', 'Event updated successfully.');
 
+    }
+
+    /** A new upload wins, then an explicit removal, otherwise the current path is kept. */
+    private function resolveImagePath(?UploadedFile $file, bool $remove, ?string $currentPath): ?string
+    {
+        if ($file) {
+            return $file->store('events', 'public');
+        }
+
+        return $remove ? null : $currentPath;
+    }
+
+    private function deleteReplacedImage(?string $previousPath, ?string $newPath): void
+    {
+        if ($previousPath && $previousPath !== $newPath) {
+            Storage::disk('public')->delete($previousPath);
+        }
     }
 }
