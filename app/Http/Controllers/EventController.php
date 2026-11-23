@@ -119,37 +119,51 @@ class EventController extends Controller
 
         return inertia('events/edit', [
             'event' => $eventMapped,
+            'success' => session('success'),
         ]);
     }
 
-    public function update(Request $request, Event $event): void
+    public function update(Request $request, Event $event): RedirectResponse
     {
-        // Gate::authorize('create', Event::class);
-        dd($request->all());
+        Gate::authorize('create', Event::class);
 
-        // $validatedData = $request->validate(
-        //     [
-        //         'name' => ['required', 'string', 'max:255'],
-        //         'location' => ['required', 'string', 'max:255'],
-        //         'startDate' => ['required', 'date'],
-        //         'endDate' => ['required', 'date', 'after_or_equal:startDate'],
-        //         'description' => ['nullable', 'string'],
-        //         'featuredImage' => ['nullable', 'image', 'max:2048'],
-        //         'mapImage' => ['nullable', 'image', 'max:2048'],
-        //         'stands' => ['nullable', 'array'],
-        //         'stands.*.label' => ['required_with:stands', 'string', 'max:100'],
-        //         'stands.*.size' => ['nullable', 'string', 'max:100'],
-        //         'stands.*.description' => ['nullable', 'string'],
-        //     ],
-        //     [],
-        //     [
-        //         'stands.*.label' => 'stand label',
-        //         'stands.*.size' => 'stand size',
-        //         'stands.*.description' => 'stand description',
-        //     ]
-        // );
+        $validatedData = $request->validate(
+            [
+                'name' => ['required', 'string', 'max:255'],
+                'location' => ['required', 'string', 'max:255'],
+                'startDate' => ['required', 'date'],
+                'endDate' => ['required', 'date', 'after_or_equal:startDate'],
+                'description' => ['nullable', 'string'],
+                'featuredImage' => ['nullable', 'image', 'max:2048'],
+                'mapImage' => ['nullable', 'image', 'max:2048'],
+                'stands' => ['nullable', 'array'],
+                'stands.*.label' => ['required_with:stands', 'string', 'max:100'],
+                'stands.*.size' => ['nullable', 'string', 'max:100'],
+                'stands.*.description' => ['nullable', 'string'],
+            ],
+            [],
+            [
+                'stands.*.label' => 'stand label',
+                'stands.*.size' => 'stand size',
+                'stands.*.description' => 'stand description',
+            ]
+        );
 
-        // dd($request->all());
+        $event->update([
+            'name' => $validatedData['name'],
+            'location' => $validatedData['location'],
+            'start_date' => $validatedData['startDate'],
+            'end_date' => $validatedData['endDate'],
+            'description' => $validatedData['description'] ?? null,
+            'image_path' => $validatedData['featuredImage'] ?? null
+                ? $validatedData['featuredImage']->store('events', 'public')
+                : $event->image_path,
+            'map_path' => $validatedData['mapImage'] ?? null
+                ? $validatedData['mapImage']->store('events', 'public')
+                : $event->map_path,
+        ]);
+
+        return redirect()->route('events.edit', ['event' => $event->id])->with('success', 'Event updated successfully.');
 
     }
 }

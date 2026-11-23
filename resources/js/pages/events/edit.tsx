@@ -6,12 +6,14 @@ import { Button, buttonVariants } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import type { EventType } from '@/types/event';
 import { Form, Head, Link } from '@inertiajs/react';
+import { Check } from 'lucide-react';
 
 type Props = {
     event: EventType;
+    success?: string;
 }
 
-export default function EditEventPage({ event }: Props) {
+export default function EditEventPage({ event, success }: Props) {
 
     return (
         <>
@@ -25,10 +27,21 @@ export default function EditEventPage({ event }: Props) {
                         Share the details vendors and visitors need to know.
                     </p>
                 </div>
+                {success && (
+                    <div className="flex gap-4 p-4 justify-start items-center rounded-2xl border border-emerald-100 bg-emerald-50">
+                        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-100">
+                            <Check className="text-emerald-700" size={18} />
+                        </div>
+                        <p className="text-sm font-bold text-emerald-700 uppercase">
+                            {success}
+                        </p>
+
+                    </div>
+                )}
 
                 <Form
                     action={update(event.id)}
-                    method="post"
+                    method="patch"
                     className="overflow-hidden rounded-xl bg-white shadow-md"
                     encType="multipart/form-data"
                 >
