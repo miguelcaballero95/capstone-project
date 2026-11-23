@@ -4,24 +4,29 @@ import { Field, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { LayoutGrid, Pencil, Plus, Store, Trash2 } from 'lucide-react';
-import { useState, type KeyboardEvent } from 'react';
+import { Fragment, useState, type KeyboardEvent } from 'react';
 
-type Stand = {
+type PersistedStand = {
     id: number;
     label: string;
     size?: string;
     description?: string;
-}
+};
+
+// `key` is a client-only identifier; `id` exists only for stands already saved in the DB.
+type Stand = Omit<PersistedStand, 'id'> & { key: number; id?: number };
 
 const emptyStand = { label: '', size: '', description: '' };
 
 interface Props {
-    initialStands?: Stand[];
+    initialStands?: PersistedStand[];
     errors: any;
 }
 
 export const EventStands = ({ errors, initialStands = [] }: Props) => {
-    const [stands, setStands] = useState<Stand[]>(initialStands);
+    const [stands, setStands] = useState<Stand[]>(
+        initialStands.map((stand) => ({ ...stand, key: stand.id })),
+    );
     const [draft, setDraft] = useState(emptyStand);
     const [editingId, setEditingId] = useState<number | null>(null);
 
@@ -34,11 +39,11 @@ export const EventStands = ({ errors, initialStands = [] }: Props) => {
         if (!draft.label.trim()) return;
 
         if (editingId === null) {
-            setStands([...stands, { id: Date.now(), ...draft }]);
+            setStands([...stands, { key: Date.now(), ...draft }]);
         } else {
             setStands(
                 stands.map((stand) =>
-                    stand.id === editingId ? { ...stand, ...draft } : stand,
+                    stand.key === editingId ? { ...stand, ...draft } : stand,
                 ),
             );
         }
@@ -52,12 +57,12 @@ export const EventStands = ({ errors, initialStands = [] }: Props) => {
             size: stand.size ?? '',
             description: stand.description ?? '',
         });
-        setEditingId(stand.id);
+        setEditingId(stand.key);
     };
 
-    const removeStand = (id: number) => {
-        setStands(stands.filter((stand) => stand.id !== id));
-        if (editingId === id) resetDraft();
+    const removeStand = (key: number) => {
+        setStands(stands.filter((stand) => stand.key !== key));
+        if (editingId === key) resetDraft();
     };
 
     const handleStandKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
@@ -168,10 +173,9 @@ export const EventStands = ({ errors, initialStands = [] }: Props) => {
                         </thead>
                         <tbody className="divide-y divide-slate-200">
                             {stands.map((stand, index) => (
-                                <>
+                                <Fragment key={stand.key}>
                                     <tr
-                                        key={stand.id}
-                                        data-editing={stand.id === editingId}
+                                        data-editing={stand.key === editingId}
                                         className="data-[editing=true]:bg-blue-50"
                                     >
                                         <td className="px-4 py-3 font-semibold">
@@ -203,12 +207,19 @@ export const EventStands = ({ errors, initialStands = [] }: Props) => {
                                                     aria-label={`Delete stand ${stand.label}`}
                                                     className="hover:bg-destructive/10 hover:text-destructive"
                                                     onClick={() =>
-                                                        removeStand(stand.id)
+                                                        removeStand(stand.key)
                                                     }
                                                 >
                                                     <Trash2 />
                                                 </Button>
                                             </div>
+                                            {stand.id !== undefined && (
+                                                <input
+                                                    type="hidden"
+                                                    name={`stands[${index}][id]`}
+                                                    value={stand.id}
+                                                />
+                                            )}
                                             <input
                                                 type="hidden"
                                                 name={`stands[${index}][label]`}
@@ -256,7 +267,7 @@ export const EventStands = ({ errors, initialStands = [] }: Props) => {
                                             </td>
                                         </tr>
                                     )}
-                                </>
+                                </Fragment>
                             ))}
                         </tbody>
                     </table>
