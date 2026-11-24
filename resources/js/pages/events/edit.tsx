@@ -8,16 +8,17 @@ import { EventMedia } from '@/components/events/form/event-media';
 import { EventStands } from '@/components/events/form/event-stands';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
-import type { EventType } from '@/types/event';
+import type { EventCategoryType, EventType } from '@/types/event';
 import { Form, Head, Link } from '@inertiajs/react';
 import { Check, Trash } from 'lucide-react';
 
 type Props = {
     event: EventType;
+    categories: EventCategoryType[];
     success?: string;
 };
 
-export default function EditEventPage({ event, success }: Props) {
+export default function EditEventPage({ event, categories, success }: Props) {
     return (
         <>
             <Head title="Edit Event" />
@@ -57,7 +58,7 @@ export default function EditEventPage({ event, success }: Props) {
                 >
                     {({ errors, processing, submit }) => (
                         <>
-                            <EventDetails errors={errors} event={event} />
+                            <EventDetails errors={errors} event={event} categories={categories} />
                             <Separator />
                             <EventMedia errors={errors} event={event} />
                             <Separator />

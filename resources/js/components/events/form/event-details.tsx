@@ -20,6 +20,7 @@ interface Props {
     categories: EventCategoryType[];
 }
 export const EventDetails = ({ event, categories, errors }: Props) => {
+    console.log(event);
     return (
         <FormSection
             icon={<CalendarDays size={20} />}

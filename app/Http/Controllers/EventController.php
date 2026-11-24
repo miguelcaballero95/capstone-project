@@ -143,6 +143,11 @@ class EventController extends Controller
     {
         Gate::authorize('update', $event);
 
+        $categories = array_map(fn ($category) => [
+            'value' => $category->value,
+            'label' => $category->label()], EventCategory::cases()
+        );
+
         $eventMapped = [
             'id' => $event->id,
             'name' => $event->name,
@@ -152,6 +157,7 @@ class EventController extends Controller
             'description' => $event->description,
             'image_path' => $event->image_path,
             'map_path' => $event->map_path,
+            'category' => $event->category,
             'stands' => $event->stands->map(function ($stand) {
                 return [
                     'id' => $stand->id,
@@ -164,6 +170,7 @@ class EventController extends Controller
 
         return inertia('events/edit', [
             'event' => $eventMapped,
+            'categories' => $categories,
             'success' => session('success'),
         ]);
     }
