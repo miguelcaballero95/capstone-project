@@ -19,6 +19,11 @@ class EventController extends Controller
     {
         $user = Auth::user();
 
+        $upcomingEvents = $user->events()
+            ->where('end_date', '>=', now())
+            ->orderBy('start_date', 'asc')
+            ->get();
+
         $events = array_map(function ($event) {
             return [
                 'id' => $event['id'],
@@ -29,7 +34,7 @@ class EventController extends Controller
                 'description' => $event['description'],
                 'image_path' => $event['image_path'],
             ];
-        }, $user->events()->get()->toArray());
+        }, $upcomingEvents->toArray());
 
         return inertia('events/index', [
             'events' => $events,
