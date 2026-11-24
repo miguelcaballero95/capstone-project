@@ -2,13 +2,6 @@ import { FormField } from '@/components/shared/form-field';
 import { FormSection } from '@/components/shared/form-section';
 import { Button } from '@/components/ui/button';
 import { Field, FieldDescription, FieldLabel } from '@/components/ui/field';
-import {
-    Select,
-    SelectContent,
-    SelectItem,
-    SelectTrigger,
-    SelectValue,
-} from '@/components/ui/select';
 import { Separator } from '@/components/ui/separator';
 import { Textarea } from '@/components/ui/textarea';
 import { Form, Head, usePage } from '@inertiajs/react';
@@ -104,35 +97,6 @@ export default function EditProfilePage({ categories, success }: Props) {
                                     value={user.business_name}
                                     errors={errors.businessName}
                                 />
-                                <Field>
-                                    <FieldLabel htmlFor="category">
-                                        Category
-                                    </FieldLabel>
-                                    <Select
-                                        name="category"
-                                        items={categories}
-                                        defaultValue={user.category}
-                                    >
-                                        <SelectTrigger id="category">
-                                            <SelectValue placeholder="Select a category" />
-                                        </SelectTrigger>
-                                        <SelectContent>
-                                            {categories.map((category) => (
-                                                <SelectItem
-                                                    key={category.value}
-                                                    value={category.value}
-                                                >
-                                                    {category.label}
-                                                </SelectItem>
-                                            ))}
-                                        </SelectContent>
-                                    </Select>
-                                    {errors.category && (
-                                        <FieldDescription className="text-destructive">
-                                            {errors.category}
-                                        </FieldDescription>
-                                    )}
-                                </Field>
                                 <Field>
                                     <FieldLabel htmlFor="description">
                                         Description

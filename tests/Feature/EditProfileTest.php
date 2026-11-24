@@ -12,7 +12,6 @@ it('can edit profile', function () {
         'lastName' => 'Doe',
         'email' => 'john.doe@example.com',
         'businessName' => 'John Doe Inc.',
-        'category' => 'crafts',
         'description' => 'We make handcrafted items.',
     ]);
 
@@ -22,7 +21,6 @@ it('can edit profile', function () {
         'last_name' => 'Doe',
         'email' => 'john.doe@example.com',
         'business_name' => 'John Doe Inc.',
-        'category' => 'crafts',
         'description' => 'We make handcrafted items.',
     ]);
 

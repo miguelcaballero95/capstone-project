@@ -23,7 +23,7 @@ use Illuminate\Support\Carbon;
  * @property Carbon|null $updated_at
  * @property string|null $description
  */
-#[Fillable(['first_name', 'last_name', 'role', 'business_name', 'category', 'email', 'password', 'description'])]
+#[Fillable(['first_name', 'last_name', 'role', 'business_name', 'email', 'password', 'description'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
