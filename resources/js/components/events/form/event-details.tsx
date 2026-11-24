@@ -1,15 +1,10 @@
-import { FormField } from '@/components/shared/form-field';
 import { FormSection } from '@/components/shared/form-section';
-import {
-    Field,
-    FieldDescription,
-    FieldLabel
-} from '@/components/ui/field';
-import { Textarea } from '@/components/ui/textarea';
 import { EventCategoryType, EventType } from '@/types/event';
 import { CalendarDays } from 'lucide-react';
 import { EventCategory } from './fields/event-category';
 import { EventDates } from './fields/event-dates';
+import { EventDescription } from './fields/event-description';
+import { EventLocation } from './fields/event-location';
 import { EventName } from './fields/event-name';
 
 interface Props {
@@ -45,28 +40,14 @@ export const EventDetails = ({ event, categories, errors }: Props) => {
                 category={event?.category}
                 error={errors.category}
             />
-            <FormField
-                label="Location"
-                name="location"
-                placeholder="Bayfront Park, Hamilton"
-                errors={errors.location}
-                value={event?.location || ''}
+            <EventLocation
+                value={event?.location}
+                error={errors.location}
             />
-            <Field>
-                <FieldLabel htmlFor="description">Description</FieldLabel>
-                <Textarea
-                    id="description"
-                    name="description"
-                    placeholder="Tell us about your event..."
-                    className="min-h-32"
-                    defaultValue={event?.description || ''}
-                />
-                {errors.description && (
-                    <FieldDescription className="text-destructive">
-                        {errors.description}
-                    </FieldDescription>
-                )}
-            </Field>
+            <EventDescription
+                value={event?.description}
+                error={errors.description}
+            />
         </FormSection>
     );
 };
