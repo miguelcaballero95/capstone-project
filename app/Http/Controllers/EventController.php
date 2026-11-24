@@ -94,6 +94,7 @@ class EventController extends Controller
                 'location' => ['required', 'string', 'max:255'],
                 'startDate' => ['required', 'date'],
                 'endDate' => ['required', 'date', 'after_or_equal:startDate'],
+                'category' => ['required', Rule::enum(EventCategory::class)],
                 'description' => ['nullable', 'string'],
                 'featuredImage' => ['nullable', 'image', 'max:2048'],
                 'mapImage' => ['nullable', 'image', 'max:2048'],
