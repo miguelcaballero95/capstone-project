@@ -11,20 +11,15 @@ interface Props {
     removeName?: string;
 }
 
-const toPreviewUrl = (value: string): string => {
-    return `/storage/${value}`;
-};
+export const EventImage = (props: Props) => {
 
-export const EventImage = ({
-    label,
-    name,
-    hint,
-    errors,
-    value,
-    removeName,
-}: Props) => {
+    const { label, name, hint, errors, value = '', removeName } = props;
+
     const inputRef = useRef<HTMLInputElement>(null);
     const [preview, setPreview] = useState<string>();
+
+    // Track if the user has removed the image, so we can send a hidden input 
+    // to the server to indicate that the image should be removed.
     const [removed, setRemoved] = useState(false);
 
     useEffect(() => {
@@ -36,12 +31,13 @@ export const EventImage = ({
     useEffect(() => {
         setRemoved(false);
         if (value) {
-            setPreview(toPreviewUrl(value));
+            setPreview(`/storage/${value}`);
         } else {
             setPreview(undefined);
         }
     }, [value]);
 
+    // Handle file input changes
     const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
         const file = event.target.files?.[0];
         setPreview(file ? URL.createObjectURL(file) : undefined);
@@ -49,15 +45,20 @@ export const EventImage = ({
     };
 
     const clear = () => {
+
+        // Clear the file input and preview
         if (inputRef.current) inputRef.current.value = '';
         setPreview(undefined);
+
         // A stored image can't be detected as removed by the server from a missing file alone.
         if (value) setRemoved(true);
     };
 
     return (
         <div className="flex flex-col gap-2">
-            <FieldLabel htmlFor={name}>{label}</FieldLabel>
+            <FieldLabel htmlFor={name}>
+                {label}
+            </FieldLabel>
             <div className="relative">
                 <label
                     htmlFor={name}

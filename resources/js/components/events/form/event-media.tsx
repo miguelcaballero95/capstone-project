@@ -24,7 +24,7 @@ export const EventMedia = ({ event, errors }: Props) => {
                     name="featuredImage"
                     hint="Shown on the event card."
                     errors={errors.featuredImage}
-                    value={event?.image_path || ''}
+                    value={event?.image_path}
                     removeName="removeFeaturedImage"
                 />
                 <EventImage
@@ -32,7 +32,7 @@ export const EventMedia = ({ event, errors }: Props) => {
                     name="mapImage"
                     hint="Helps vendors find their stall."
                     errors={errors.mapImage}
-                    value={event?.map_path || ''}
+                    value={event?.map_path}
                     removeName="removeMapImage"
                 />
             </div>
