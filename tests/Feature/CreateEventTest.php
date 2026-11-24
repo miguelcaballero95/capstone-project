@@ -1,5 +1,6 @@
 <?php
 
+use App\EventCategory;
 use App\Models\User;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -12,6 +13,7 @@ it('creates an event with the required information', function () {
         'location' => 'Bayfront Park, Hamilton',
         'startDate' => '2026-07-18',
         'endDate' => '2026-07-18',
+        'category' => EventCategory::MUSIC_ENTERTAINMENT->value,
     ]);
 
     $response
@@ -24,6 +26,7 @@ it('creates an event with the required information', function () {
         'location' => 'Bayfront Park, Hamilton',
         'start_date' => '2026-07-18',
         'end_date' => '2026-07-18',
+        'category' => EventCategory::MUSIC_ENTERTAINMENT->value,
     ]);
 });
 
@@ -33,6 +36,7 @@ it('does not create an event when the user is not authenticated', function () {
         'location' => 'Bayfront Park, Hamilton',
         'startDate' => '2026-07-18',
         'endDate' => '2026-07-18',
+        'category' => EventCategory::MUSIC_ENTERTAINMENT->value,
     ]);
 
     $response->assertRedirect(route('login'));
@@ -134,6 +138,7 @@ it('creates an event with a featured image and map image', function () {
         'location' => 'Bayfront Park, Hamilton',
         'startDate' => '2026-07-18',
         'endDate' => '2026-07-18',
+        'category' => EventCategory::MUSIC_ENTERTAINMENT->value,
         'featuredImage' => $featuredImage,
         'mapImage' => $mapImage,
     ]);
@@ -159,6 +164,7 @@ it('rejects non-image files when creating an event', function () {
         'location' => 'Bayfront Park, Hamilton',
         'startDate' => '2026-07-18',
         'endDate' => '2026-07-18',
+        'category' => EventCategory::MUSIC_ENTERTAINMENT->value,
         'featuredImage' => UploadedFile::fake()->create('featured-image.txt', 100, 'text/plain'),
         'mapImage' => UploadedFile::fake()->create('map-image.txt', 100, 'text/plain'),
     ]);
@@ -183,6 +189,7 @@ it('creates an event with all fields and two related stands in order', function 
         'location' => 'Bayfront Park, Hamilton',
         'startDate' => '2026-07-18',
         'endDate' => '2026-07-19',
+        'category' => EventCategory::MUSIC_ENTERTAINMENT->value,
         'description' => 'A summer festival featuring local vendors and live music.',
         'featuredImage' => $featuredImage,
         'mapImage' => $mapImage,

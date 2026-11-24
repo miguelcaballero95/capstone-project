@@ -34,6 +34,8 @@ it('allows an organizer to create an event with required information', function 
     expect($page->value('input[name="endDate"]'))->not->toBe('');
 
     $page
+        ->click('#category')
+        ->click('[role="option"]:has-text("Arts & Crafts")')
         ->fill('location', 'Bayfront Park, Hamilton')
         ->click('button[type="submit"]')
         ->assertPathIs('/events');
@@ -84,6 +86,8 @@ it('allows an organizer to create an event with two stands', function () {
         ->fill('name', 'Hamilton Summer Festival')
         ->click('#startDate')
         ->click("[data-day=\"{$eventDate}\"]")
+        ->click('#category')
+        ->click('[role="option"]:has-text("Arts & Crafts")')
         ->fill('location', 'Bayfront Park, Hamilton')
         ->fill('#standLabel', 'A1')
         ->fill('#standSize', '10 x 10 ft')

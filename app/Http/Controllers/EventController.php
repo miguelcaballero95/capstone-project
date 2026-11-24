@@ -117,6 +117,7 @@ class EventController extends Controller
                 'location' => $validatedData['location'],
                 'start_date' => $validatedData['startDate'],
                 'end_date' => $validatedData['endDate'],
+                'category' => $validatedData['category'],
                 'description' => $validatedData['description'] ?? null,
                 'image_path' => $validatedData['featuredImage'] ?? null
                     ? $validatedData['featuredImage']->store('events', 'public')
