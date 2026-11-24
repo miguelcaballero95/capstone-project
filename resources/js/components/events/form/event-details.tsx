@@ -20,6 +20,7 @@ import { EventType } from '@/types/event';
 import { format, isValid, parseISO } from 'date-fns';
 import { CalendarDays, ChevronDownIcon } from 'lucide-react';
 import { useState } from 'react';
+import { EventName } from './fields/event-name';
 
 interface Props {
     event?: EventType;
@@ -65,12 +66,9 @@ export const EventDetails = ({ event, categories, errors }: Props) => {
             title="Event details"
             description="The basics: what it is, when it happens and where."
         >
-            <FormField
-                label="Event name"
-                name="name"
-                placeholder="Hamilton Summer Festival"
-                errors={errors.name}
-                value={event?.name || ''}
+            <EventName
+                value={event?.name}
+                error={errors.name}
             />
             <Field orientation="horizontal" className="items-center">
                 <Checkbox
