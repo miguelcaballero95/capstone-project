@@ -2,16 +2,17 @@ import { EmptyEvents } from '@/components/events/empty-events';
 import { OrganizerTable } from '@/components/events/organizer-table';
 import { VendorGrid } from '@/components/events/vendor-grid';
 import { buttonVariants } from '@/components/ui/button';
-import { EventType } from '@/types/event';
+import { EventCategoryType, EventType } from '@/types/event';
 import { Link, usePage } from '@inertiajs/react';
 import { Check } from 'lucide-react';
 
 type Props = {
     events: EventType[];
+    categories: EventCategoryType[];
     success?: string;
 };
 
-export default function EventsPage({ events, success }: Props) {
+export default function EventsPage({ events, categories, success }: Props) {
     const { auth } = usePage().props;
     const isOrganizer = auth.user.role === 'organizer';
     return (
@@ -51,7 +52,7 @@ export default function EventsPage({ events, success }: Props) {
                     </div>
                 </>
             ) : (
-                <VendorGrid events={events} />
+                <VendorGrid events={events} categories={categories} />
             )}
         </div>
     );

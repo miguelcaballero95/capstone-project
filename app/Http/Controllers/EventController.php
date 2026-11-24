@@ -43,6 +43,11 @@ class EventController extends Controller
         return inertia('events/index', [
             'events' => $events,
             'success' => session('success'),
+            'categories' => array_map(fn ($category) => [
+                'value' => $category->value,
+                'label' => $category->label()], EventCategory::cases()
+            ),
+
         ]);
     }
 
