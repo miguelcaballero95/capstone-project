@@ -20,10 +20,13 @@ class EventController extends Controller
     {
         $user = Auth::user();
 
-        $upcomingEvents = $user->events()
+        $upcomingEvents = $user->role === 'organizer' ? $user->events()
             ->where('end_date', '>=', now())
             ->orderBy('start_date', 'asc')
-            ->get();
+            ->get()
+            : Event::where('end_date', '>=', now())
+                ->orderBy('start_date', 'asc')
+                ->get();
 
         $events = array_map(function ($event) {
             return [
