@@ -1,9 +1,9 @@
-import { FormField } from "@/components/shared/form-field";
+import { FormField } from '@/components/shared/form-field';
 
 type Props = {
     value?: string;
     error?: string;
-}
+};
 
 export const EventLocation = ({ value = '', error }: Props) => {
     return (
@@ -14,5 +14,5 @@ export const EventLocation = ({ value = '', error }: Props) => {
             errors={error}
             value={value}
         />
-    )
-}
+    );
+};

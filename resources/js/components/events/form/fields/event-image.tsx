@@ -12,13 +12,12 @@ interface Props {
 }
 
 export const EventImage = (props: Props) => {
-
     const { label, name, hint, errors, value = '', removeName } = props;
 
     const inputRef = useRef<HTMLInputElement>(null);
     const [preview, setPreview] = useState<string>();
 
-    // Track if the user has removed the image, so we can send a hidden input 
+    // Track if the user has removed the image, so we can send a hidden input
     // to the server to indicate that the image should be removed.
     const [removed, setRemoved] = useState(false);
 
@@ -45,7 +44,6 @@ export const EventImage = (props: Props) => {
     };
 
     const clear = () => {
-
         // Clear the file input and preview
         if (inputRef.current) inputRef.current.value = '';
         setPreview(undefined);
@@ -56,9 +54,7 @@ export const EventImage = (props: Props) => {
 
     return (
         <div className="flex flex-col gap-2">
-            <FieldLabel htmlFor={name}>
-                {label}
-            </FieldLabel>
+            <FieldLabel htmlFor={name}>{label}</FieldLabel>
             <div className="relative">
                 <label
                     htmlFor={name}

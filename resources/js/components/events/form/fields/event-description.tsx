@@ -1,10 +1,10 @@
-import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
-import { Textarea } from "@/components/ui/textarea";
+import { Field, FieldDescription, FieldLabel } from '@/components/ui/field';
+import { Textarea } from '@/components/ui/textarea';
 
 type Props = {
     value?: string;
     error?: string;
-}
+};
 
 export const EventDescription = ({ value = '', error }: Props) => {
     return (
@@ -23,5 +23,5 @@ export const EventDescription = ({ value = '', error }: Props) => {
                 </FieldDescription>
             )}
         </Field>
-    )
-}
+    );
+};

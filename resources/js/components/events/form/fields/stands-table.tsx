@@ -10,12 +10,7 @@ interface Props {
     onRemove: (key: number) => void;
 }
 
-export const StandsTable = ({
-    stands,
-    errors,
-    onEdit,
-    onRemove,
-}: Props) => {
+export const StandsTable = ({ stands, errors, onEdit, onRemove }: Props) => {
     if (stands.length === 0) {
         return (
             <div className="flex flex-col items-center gap-2 rounded-xl border-2 border-dashed border-slate-200 px-6 py-10 text-center text-slate-500">

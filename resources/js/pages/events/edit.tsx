@@ -44,7 +44,7 @@ export default function EditEventPage({ event, categories, success }: Props) {
                         <div className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-100">
                             <Check className="text-emerald-700" size={18} />
                         </div>
-                        <p className="text-sm font-bold text-emerald-700 uppercase">
+                        <p className="text-sm font-bold text-emerald-700">
                             {success}
                         </p>
                     </div>
@@ -58,7 +58,11 @@ export default function EditEventPage({ event, categories, success }: Props) {
                 >
                     {({ errors, processing, submit }) => (
                         <>
-                            <EventDetails errors={errors} event={event} categories={categories} />
+                            <EventDetails
+                                errors={errors}
+                                event={event}
+                                categories={categories}
+                            />
                             <Separator />
                             <EventMedia errors={errors} event={event} />
                             <Separator />
@@ -80,6 +84,7 @@ export default function EditEventPage({ event, categories, success }: Props) {
                                     type="submit"
                                     disabled={processing}
                                     onClick={submit}
+                                    data-test="edit-event"
                                 >
                                     {processing ? 'Saving...' : 'Edit Event'}
                                 </Button>

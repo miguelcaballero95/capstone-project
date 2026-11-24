@@ -11,10 +11,9 @@ type Props = {
         value: string;
         label: string;
     }[];
-}
+};
 
 export default function CreateEventPage({ categories }: Props) {
-
     return (
         <>
             <Head title="Create Event" />
@@ -36,7 +35,10 @@ export default function CreateEventPage({ categories }: Props) {
                 >
                     {({ errors, processing, submit }) => (
                         <>
-                            <EventDetails errors={errors} categories={categories} />
+                            <EventDetails
+                                errors={errors}
+                                categories={categories}
+                            />
                             <Separator />
                             <EventMedia errors={errors} />
                             <Separator />

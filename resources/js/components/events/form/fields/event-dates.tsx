@@ -1,11 +1,20 @@
-import { Button } from "@/components/ui/button";
-import { Calendar } from "@/components/ui/calendar";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Button } from '@/components/ui/button';
+import { Calendar } from '@/components/ui/calendar';
+import { Checkbox } from '@/components/ui/checkbox';
+import {
+    Field,
+    FieldDescription,
+    FieldGroup,
+    FieldLabel,
+} from '@/components/ui/field';
+import {
+    Popover,
+    PopoverContent,
+    PopoverTrigger,
+} from '@/components/ui/popover';
 import { format, isValid, parseISO } from 'date-fns';
-import { ChevronDownIcon } from "lucide-react";
-import { useState } from "react";
+import { ChevronDownIcon } from 'lucide-react';
+import { useState } from 'react';
 
 type Props = {
     initialStartDate?: string;
@@ -14,10 +23,13 @@ type Props = {
         startDate?: string;
         endDate?: string;
     };
-}
+};
 
-export const EventDates = ({ initialStartDate, initialEndDate, errors }: Props) => {
-
+export const EventDates = ({
+    initialStartDate,
+    initialEndDate,
+    errors,
+}: Props) => {
     // Initialize start date state using the initial values.
     const [startDate, setStartDate] = useState<Date | undefined>(() => {
         if (!initialStartDate) return undefined;
@@ -35,7 +47,12 @@ export const EventDates = ({ initialStartDate, initialEndDate, errors }: Props) 
     });
 
     // Initial flag to determine if the event has a date range.
-    const dateFlag = initialStartDate && initialEndDate && initialStartDate !== initialEndDate ? true : false;
+    const dateFlag =
+        initialStartDate &&
+        initialEndDate &&
+        initialStartDate !== initialEndDate
+            ? true
+            : false;
 
     const [isDateRange, setIsDateRange] = useState(dateFlag);
 
@@ -156,5 +173,5 @@ export const EventDates = ({ initialStartDate, initialEndDate, errors }: Props) 
                 }
             />
         </>
-    )
-}
+    );
+};

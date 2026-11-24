@@ -8,11 +8,10 @@ import { Form, Head, usePage } from '@inertiajs/react';
 import { Building2, CircleCheck, UserRound } from 'lucide-react';
 
 interface Props {
-    categories: { value: string; label: string }[];
     success?: string;
 }
 
-export default function EditProfilePage({ categories, success }: Props) {
+export default function EditProfilePage({ success }: Props) {
     const {
         auth: { user },
     } = usePage().props;

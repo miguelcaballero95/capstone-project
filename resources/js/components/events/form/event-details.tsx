@@ -20,17 +20,13 @@ interface Props {
     categories: EventCategoryType[];
 }
 export const EventDetails = ({ event, categories, errors }: Props) => {
-
     return (
         <FormSection
             icon={<CalendarDays size={20} />}
             title="Event details"
             description="The basics: what it is, when it happens and where."
         >
-            <EventName
-                value={event?.name}
-                error={errors.name}
-            />
+            <EventName value={event?.name} error={errors.name} />
             <EventDates
                 initialStartDate={event?.start_date}
                 initialEndDate={event?.end_date}
@@ -41,10 +37,7 @@ export const EventDetails = ({ event, categories, errors }: Props) => {
                 category={event?.category}
                 error={errors.category}
             />
-            <EventLocation
-                value={event?.location}
-                error={errors.location}
-            />
+            <EventLocation value={event?.location} error={errors.location} />
             <EventDescription
                 value={event?.description}
                 error={errors.description}
