@@ -1,11 +1,10 @@
-import { Button } from '@/components/ui/button';
 import type { Stand } from '@/components/events/hooks/use-stands';
+import { Button } from '@/components/ui/button';
 import { Pencil, Store, Trash2 } from 'lucide-react';
 import { Fragment } from 'react';
 
 interface Props {
     stands: Stand[];
-    editingKey: number | null;
     errors: Record<string, string>;
     onEdit: (stand: Stand) => void;
     onRemove: (key: number) => void;
@@ -13,7 +12,6 @@ interface Props {
 
 export const StandsTable = ({
     stands,
-    editingKey,
     errors,
     onEdit,
     onRemove,
@@ -59,10 +57,7 @@ export const StandsTable = ({
 
                         return (
                             <Fragment key={stand.key}>
-                                <tr
-                                    data-editing={stand.key === editingKey}
-                                    className="data-[editing=true]:bg-blue-50"
-                                >
+                                <tr>
                                     <td className="px-4 py-3 font-semibold">
                                         {stand.label}
                                     </td>

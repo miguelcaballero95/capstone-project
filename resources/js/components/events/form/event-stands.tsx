@@ -1,7 +1,7 @@
-import { FormSection } from '@/components/shared/form-section';
 import { StandForm } from '@/components/events/form/fields/stand-form';
 import { StandsTable } from '@/components/events/form/fields/stands-table';
 import { useStands } from '@/components/events/hooks/use-stands';
+import { FormSection } from '@/components/shared/form-section';
 import type { EventType } from '@/types/event';
 import { LayoutGrid } from 'lucide-react';
 
@@ -35,7 +35,6 @@ export const EventStands = ({ errors, initialStands = [] }: Props) => {
             />
             <StandsTable
                 stands={stands}
-                editingKey={editingKey}
                 errors={errors}
                 onEdit={editStand}
                 onRemove={removeStand}
