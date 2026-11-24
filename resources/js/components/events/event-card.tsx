@@ -1,9 +1,5 @@
 import { format, isValid, parseISO } from 'date-fns';
-import {
-    CalendarDays,
-    ImageOff,
-    MapPin
-} from 'lucide-react';
+import { CalendarDays, ImageOff, MapPin } from 'lucide-react';
 
 type Props = {
     event: {
@@ -29,25 +25,21 @@ export const EventCard = ({ event }: Props) => {
     const dateLabel = sameDate
         ? format(startDate, 'MMM d, yyyy')
         : hasValidStartDate && hasValidEndDate
-            ? `${format(startDate, 'MMM d, yyyy')} – ${format(endDate, 'MMM d, yyyy')}`
-            : hasValidStartDate
-                ? format(startDate, 'MMM d, yyyy')
-                : 'Date to be announced';
-    const missingDetails = [
-        !event.name && 'event name',
-        !hasValidStartDate && 'date',
-        !event.location && 'location',
-    ].filter(Boolean) as string[];
+          ? `${format(startDate, 'MMM d, yyyy')} – ${format(endDate, 'MMM d, yyyy')}`
+          : hasValidStartDate
+            ? format(startDate, 'MMM d, yyyy')
+            : 'Date to be announced';
+
     const imageUrl = event.image_path
         ? event.image_path.startsWith('http') ||
-            event.image_path.startsWith('/')
+          event.image_path.startsWith('/')
             ? event.image_path
             : `/storage/${event.image_path}`
         : null;
 
     return (
         <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
-            <div className=" h-52 overflow-hidden bg-linear-to-br from-blue-100 via-indigo-50 to-slate-100">
+            <div className="h-52 overflow-hidden bg-linear-to-br from-blue-100 via-indigo-50 to-slate-100">
                 {imageUrl ? (
                     <img
                         src={imageUrl}
@@ -59,7 +51,9 @@ export const EventCard = ({ event }: Props) => {
                         <div className="flex size-14 items-center justify-center rounded-2xl bg-white/80 shadow-sm">
                             <ImageOff className="size-7" aria-hidden="true" />
                         </div>
-                        <span className="text-sm font-semibold">Event image coming soon</span>
+                        <span className="text-sm font-semibold">
+                            Event image coming soon
+                        </span>
                     </div>
                 )}
             </div>
@@ -74,12 +68,20 @@ export const EventCard = ({ event }: Props) => {
                 )}
                 <div className="mt-5 flex flex-col gap-3 text-sm text-slate-600">
                     <div className="flex items-start gap-3">
-                        <CalendarDays className="mt-0.5 size-4 shrink-0 text-blue-700" aria-hidden="true" />
+                        <CalendarDays
+                            className="mt-0.5 size-4 shrink-0 text-blue-700"
+                            aria-hidden="true"
+                        />
                         <span>{dateLabel}</span>
                     </div>
                     <div className="flex items-start gap-3">
-                        <MapPin className="mt-0.5 size-4 shrink-0 text-blue-700" aria-hidden="true" />
-                        <span>{event.location || 'Location to be announced'}</span>
+                        <MapPin
+                            className="mt-0.5 size-4 shrink-0 text-blue-700"
+                            aria-hidden="true"
+                        />
+                        <span>
+                            {event.location || 'Location to be announced'}
+                        </span>
                     </div>
                 </div>
             </div>

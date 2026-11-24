@@ -5,10 +5,9 @@ import { Link } from '@inertiajs/react';
 
 type Props = {
     events: EventType[];
-}
+};
 
 export default function PastEventsPage({ events }: Props) {
-
     return (
         <div className="mx-auto max-w-7xl space-y-8">
             <div className="">
@@ -16,8 +15,13 @@ export default function PastEventsPage({ events }: Props) {
                     My Past Events
                 </h1>
                 <Link
-                    className={buttonVariants({ variant: 'link' }) + ' pl-0 ml-0'}
-                    href="/events">Go to Upcoming Events</Link>
+                    className={
+                        buttonVariants({ variant: 'link' }) + ' ml-0 pl-0'
+                    }
+                    href="/events"
+                >
+                    Go to Upcoming Events
+                </Link>
             </div>
             <OrganizerTable events={events} />
         </div>

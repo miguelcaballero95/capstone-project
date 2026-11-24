@@ -1,4 +1,8 @@
-import { destroy, index, update } from '@/actions/App/Http/Controllers/EventController';
+import {
+    destroy,
+    index,
+    update,
+} from '@/actions/App/Http/Controllers/EventController';
 import { EventDetails } from '@/components/events/form/event-details';
 import { EventMedia } from '@/components/events/form/event-media';
 import { EventStands } from '@/components/events/form/event-stands';
@@ -11,15 +15,14 @@ import { Check, Trash } from 'lucide-react';
 type Props = {
     event: EventType;
     success?: string;
-}
+};
 
 export default function EditEventPage({ event, success }: Props) {
-
     return (
         <>
             <Head title="Edit Event" />
             <div className="mx-auto max-w-4xl space-y-4">
-                <div className="flex justify-between items-center">
+                <div className="flex items-center justify-between">
                     <div>
                         <h1 className="text-2xl font-bold tracking-tight">
                             Edit Event
@@ -36,14 +39,13 @@ export default function EditEventPage({ event, success }: Props) {
                     </Form>
                 </div>
                 {success && (
-                    <div className="flex gap-4 p-4 justify-start items-center rounded-2xl border border-emerald-100 bg-emerald-50">
+                    <div className="flex items-center justify-start gap-4 rounded-2xl border border-emerald-100 bg-emerald-50 p-4">
                         <div className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-100">
                             <Check className="text-emerald-700" size={18} />
                         </div>
                         <p className="text-sm font-bold text-emerald-700 uppercase">
                             {success}
                         </p>
-
                     </div>
                 )}
 
@@ -59,7 +61,10 @@ export default function EditEventPage({ event, success }: Props) {
                             <Separator />
                             <EventMedia errors={errors} event={event} />
                             <Separator />
-                            <EventStands errors={errors} initialStands={event.stands} />
+                            <EventStands
+                                errors={errors}
+                                initialStands={event.stands}
+                            />
 
                             <div className="flex flex-col-reverse gap-3 border-t border-slate-200 bg-slate-50 px-6 py-4 sm:flex-row sm:justify-end md:px-8">
                                 <Link
@@ -75,9 +80,7 @@ export default function EditEventPage({ event, success }: Props) {
                                     disabled={processing}
                                     onClick={submit}
                                 >
-                                    {processing
-                                        ? 'Saving...'
-                                        : 'Edit Event'}
+                                    {processing ? 'Saving...' : 'Edit Event'}
                                 </Button>
                             </div>
                         </>

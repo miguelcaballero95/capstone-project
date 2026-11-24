@@ -246,21 +246,21 @@ export const EventStands = ({ errors, initialStands = [] }: Props) => {
                                                 <p>
                                                     {
                                                         errors[
-                                                        `stands.${index}.label`
+                                                            `stands.${index}.label`
                                                         ]
                                                     }
                                                 </p>
                                                 <p>
                                                     {
                                                         errors[
-                                                        `stands.${index}.size`
+                                                            `stands.${index}.size`
                                                         ]
                                                     }
                                                 </p>
                                                 <p>
                                                     {
                                                         errors[
-                                                        `stands.${index}.description`
+                                                            `stands.${index}.description`
                                                         ]
                                                     }
                                                 </p>

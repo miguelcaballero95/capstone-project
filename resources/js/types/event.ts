@@ -12,5 +12,5 @@ export type EventType = {
         label: string;
         description?: string;
         size?: string;
-    }[]
-}
+    }[];
+};

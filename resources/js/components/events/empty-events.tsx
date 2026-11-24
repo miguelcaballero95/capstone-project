@@ -3,7 +3,7 @@ import { ArrowRight, CalendarDays } from 'lucide-react';
 
 type Props = {
     isOrganizer: boolean;
-}
+};
 
 export const EmptyEvents = ({ isOrganizer }: Props) => {
     return (
@@ -28,7 +28,7 @@ export const EmptyEvents = ({ isOrganizer }: Props) => {
                 {isOrganizer && (
                     <Link
                         href="/events/create"
-                        className="mt-7 inline-flex items-center justify-center gap-2.5 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-primary-foreground shadow-lg transition hover:-translate-y-0.5"
+                        className="bg-primary text-primary-foreground mt-7 inline-flex items-center justify-center gap-2.5 rounded-xl px-5 py-3 text-sm font-bold shadow-lg transition hover:-translate-y-0.5"
                     >
                         Create a new event
                         <ArrowRight className="size-4" aria-hidden="true" />
@@ -36,5 +36,5 @@ export const EmptyEvents = ({ isOrganizer }: Props) => {
                 )}
             </div>
         </div>
-    )
-}
+    );
+};

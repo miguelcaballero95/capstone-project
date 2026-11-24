@@ -43,7 +43,12 @@ export const EventDetails = ({ event, errors }: Props) => {
         const date = parseISO(event.end_date);
         return isValid(date) ? date : undefined;
     });
-    const dateFlag = (event?.start_date && event?.end_date) && (event?.start_date !== event?.end_date) ? true : false;
+    const dateFlag =
+        event?.start_date &&
+        event?.end_date &&
+        event?.start_date !== event?.end_date
+            ? true
+            : false;
     const [isDateRange, setIsDateRange] = useState(dateFlag);
 
     const submittedEndDate = isDateRange ? endDate : startDate;

@@ -6,7 +6,7 @@ import { CalendarDays, ImageOff, MapPin, Pencil } from 'lucide-react';
 
 type Props = {
     events: EventType[];
-}
+};
 
 export const OrganizerTable = ({ events }: Props) => {
     return (
@@ -28,21 +28,27 @@ export const OrganizerTable = ({ events }: Props) => {
                     </thead>
                     <tbody className="divide-y divide-slate-200">
                         {events.map((event) => {
-                            const startDate = event.start_date ? parseISO(event.start_date) : null;
-                            const endDate = event.end_date ? parseISO(event.end_date) : null;
-                            const hasValidStartDate = startDate && isValid(startDate);
+                            const startDate = event.start_date
+                                ? parseISO(event.start_date)
+                                : null;
+                            const endDate = event.end_date
+                                ? parseISO(event.end_date)
+                                : null;
+                            const hasValidStartDate =
+                                startDate && isValid(startDate);
                             const hasValidEndDate = endDate && isValid(endDate);
                             const sameDate =
                                 hasValidStartDate &&
                                 hasValidEndDate &&
-                                format(startDate, 'yyyy-MM-dd') === format(endDate, 'yyyy-MM-dd');
+                                format(startDate, 'yyyy-MM-dd') ===
+                                    format(endDate, 'yyyy-MM-dd');
                             const dateLabel = sameDate
                                 ? format(startDate, 'MMM d, yyyy')
                                 : hasValidStartDate && hasValidEndDate
-                                    ? `${format(startDate, 'MMM d, yyyy')} – ${format(endDate, 'MMM d, yyyy')}`
-                                    : hasValidStartDate
-                                        ? format(startDate, 'MMM d, yyyy')
-                                        : 'Date to be announced';
+                                  ? `${format(startDate, 'MMM d, yyyy')} – ${format(endDate, 'MMM d, yyyy')}`
+                                  : hasValidStartDate
+                                    ? format(startDate, 'MMM d, yyyy')
+                                    : 'Date to be announced';
                             const imageUrl = event.image_path
                                 ? `/storage/${event.image_path}`
                                 : null;
@@ -57,7 +63,11 @@ export const OrganizerTable = ({ events }: Props) => {
                                             {imageUrl ? (
                                                 <img
                                                     src={imageUrl}
-                                                    alt={event.name ? `${event.name} cover` : 'Event cover'}
+                                                    alt={
+                                                        event.name
+                                                            ? `${event.name} cover`
+                                                            : 'Event cover'
+                                                    }
                                                     className="size-full object-cover"
                                                 />
                                             ) : (
@@ -72,10 +82,10 @@ export const OrganizerTable = ({ events }: Props) => {
                                         <div className="min-w-0">
                                             <p className="truncate font-bold text-blue-700 underline">
                                                 <Link
-                                                    href={`/events/${event.id}/edit`}>
+                                                    href={`/events/${event.id}/edit`}
+                                                >
                                                     {event.name}
                                                 </Link>
-
                                             </p>
                                             {event.description && (
                                                 <p className="mt-1 line-clamp-1 text-sm text-slate-500">
@@ -100,7 +110,8 @@ export const OrganizerTable = ({ events }: Props) => {
                                                 aria-hidden="true"
                                             />
                                             <span className="line-clamp-2">
-                                                {event.location || 'Location to be announced'}
+                                                {event.location ||
+                                                    'Location to be announced'}
                                             </span>
                                         </div>
                                     </td>
@@ -108,9 +119,13 @@ export const OrganizerTable = ({ events }: Props) => {
                                         <div className="flex justify-end gap-1">
                                             <Link
                                                 href={`/events/${event.id}/edit`}
-                                                className={buttonVariants({ variant: 'ghost', size: 'icon-sm' })}
+                                                className={buttonVariants({
+                                                    variant: 'ghost',
+                                                    size: 'icon-sm',
+                                                })}
                                                 aria-label={`Edit ${event.name}`}
-                                                title={`Edit ${event.name}`}>
+                                                title={`Edit ${event.name}`}
+                                            >
                                                 <Pencil />
                                             </Link>
                                         </div>
