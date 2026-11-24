@@ -42,6 +42,32 @@ class EventController extends Controller
         ]);
     }
 
+    public function past(): Response
+    {
+        $user = Auth::user();
+
+        $pastEvents = $user->events()
+            ->where('end_date', '<', now())
+            ->orderBy('start_date', 'desc')
+            ->get();
+
+        $events = array_map(function ($event) {
+            return [
+                'id' => $event['id'],
+                'name' => $event['name'],
+                'location' => $event['location'],
+                'start_date' => $event['start_date'],
+                'end_date' => $event['end_date'],
+                'description' => $event['description'],
+                'image_path' => $event['image_path'],
+            ];
+        }, $pastEvents->toArray());
+
+        return inertia('events/past', [
+            'events' => $events,
+        ]);
+    }
+
     public function create(): Response
     {
         Gate::authorize('create', Event::class);

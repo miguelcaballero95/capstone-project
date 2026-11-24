@@ -1,0 +1,25 @@
+import { OrganizerTable } from '@/components/events/organizer-table';
+import { buttonVariants } from '@/components/ui/button';
+import { EventType } from '@/types/event';
+import { Link } from '@inertiajs/react';
+
+type Props = {
+    events: EventType[];
+}
+
+export default function PastEventsPage({ events }: Props) {
+
+    return (
+        <div className="mx-auto max-w-7xl space-y-8">
+            <div className="">
+                <h1 className="text-2xl font-bold tracking-tight">
+                    My Past Events
+                </h1>
+                <Link
+                    className={buttonVariants({ variant: 'link' }) + ' pl-0 ml-0'}
+                    href="/events">Go to Upcoming Events</Link>
+            </div>
+            <OrganizerTable events={events} />
+        </div>
+    );
+}

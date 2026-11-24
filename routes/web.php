@@ -39,4 +39,7 @@ Route::middleware('auth')->group(function () {
         ->name('events.update');
     Route::delete('/events/{event}', [EventController::class, 'destroy'])
         ->name('events.destroy');
+    Route::get('/events/past', [EventController::class, 'past'])
+        ->can('create', Event::class)
+        ->name('events.past');
 });

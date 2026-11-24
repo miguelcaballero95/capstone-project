@@ -41,7 +41,15 @@ export default function EventsPage({ events, success }: Props) {
                 events.length === 0
                     ? (<EmptyEvents isOrganizer={isOrganizer} />)
                     : (
-                        isOrganizer ? <OrganizerTable events={events} /> : <VendorGrid events={events} />
+                        isOrganizer ?
+                            <>
+                                <OrganizerTable events={events} />
+                                <div>
+                                    <Link
+                                        className={buttonVariants({ variant: 'link' })}
+                                        href="/events/past">View Past Events</Link>
+                                </div>
+                            </> : <VendorGrid events={events} />
                     )
             }
         </div>
