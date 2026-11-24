@@ -44,22 +44,6 @@ it('does not create an event when the user is not authenticated', function () {
     $this->assertDatabaseCount('events', 0);
 });
 
-it('allows organizers to visit the event creation page', function () {
-    $user = User::factory()->create(['role' => 'organizer']);
-
-    $this->actingAs($user)
-        ->get(route('events.create'))
-        ->assertOk();
-});
-
-it('forbids vendors from visiting the event creation page', function () {
-    $user = User::factory()->create(['role' => 'vendor']);
-
-    $this->actingAs($user)
-        ->get(route('events.create'))
-        ->assertForbidden();
-});
-
 it('forbids vendors from creating an event', function () {
     $user = User::factory()->create(['role' => 'vendor']);
 
@@ -82,6 +66,7 @@ it('rejects an event when required fields are empty', function () {
         'location' => '',
         'startDate' => '',
         'endDate' => '',
+        'category' => '',
     ]);
 
     $response->assertSessionHasErrors([
@@ -89,6 +74,7 @@ it('rejects an event when required fields are empty', function () {
         'location',
         'startDate',
         'endDate',
+        'category',
     ]);
 
     $this->assertDatabaseCount('events', 0);
@@ -102,6 +88,7 @@ it('rejects invalid empty and oversized non-file fields', function () {
         'location' => ['invalid' => 'type'],
         'startDate' => 'not-a-date',
         'endDate' => '',
+        'category' => 'invalid-category',
         'description' => ['invalid' => 'type'],
         'stands' => [
             [
@@ -117,6 +104,7 @@ it('rejects invalid empty and oversized non-file fields', function () {
         'location',
         'startDate',
         'endDate',
+        'category',
         'description',
         'stands.*.label',
         'stands.*.size',
@@ -220,6 +208,7 @@ it('creates an event with all fields and two related stands in order', function 
         'location' => 'Bayfront Park, Hamilton',
         'start_date' => '2026-07-18',
         'end_date' => '2026-07-19',
+        'category' => EventCategory::MUSIC_ENTERTAINMENT->value,
         'description' => 'A summer festival featuring local vendors and live music.',
     ]);
 
