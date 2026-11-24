@@ -15,7 +15,7 @@ const toPreviewUrl = (value: string): string => {
     return `/storage/${value}`;
 };
 
-export const ImageUpload = ({
+export const EventImage = ({
     label,
     name,
     hint,
@@ -61,7 +61,7 @@ export const ImageUpload = ({
             <div className="relative">
                 <label
                     htmlFor={name}
-                    className="group hover:border-primary hover:text-primary has-[:focus-visible]:border-primary has-[:focus-visible]:ring-ring/50 flex aspect-square w-full cursor-pointer flex-col items-center justify-center gap-3 overflow-hidden rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 text-slate-500 transition hover:bg-blue-50 has-[:focus-visible]:ring-3"
+                    className="group hover:border-primary hover:text-primary has-focus-visible:border-primary has-focus-visible:ring-ring/50 flex aspect-square w-full cursor-pointer flex-col items-center justify-center gap-3 overflow-hidden rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 text-slate-500 transition hover:bg-blue-50 has-focus-visible:ring-3"
                 >
                     {preview ? (
                         <img
