@@ -46,6 +46,7 @@ it('allows an organizer to create an event with required information', function 
         'location' => 'Bayfront Park, Hamilton',
         'start_date' => now()->toDateString(),
         'end_date' => now()->toDateString(),
+        'category' => 'arts-crafts',
     ]);
 });
 
@@ -58,6 +59,7 @@ it('shows validation errors when required event information is missing', functio
         ->assertPathIs('/events/create')
         ->assertSee('The name field is required.')
         ->assertSee('The location field is required.')
+        ->assertSee('The category field is required.')
         ->assertSee('The start date field is required.');
 });
 
