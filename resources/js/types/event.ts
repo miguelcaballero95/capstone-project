@@ -20,3 +20,10 @@ export type EventCategoryType = {
     value: string;
     label: string;
 }
+
+export type Stand = {
+    id: number;
+    label: string;
+    size: string;
+    description: string;
+}
