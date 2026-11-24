@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\EventCategory;
 use App\Models\Event;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -72,7 +73,14 @@ class EventController extends Controller
     {
         Gate::authorize('create', Event::class);
 
-        return inertia('events/create');
+        $categories = array_map(fn ($category) => [
+            'value' => $category->value,
+            'label' => $category->label()], EventCategory::cases()
+        );
+
+        return inertia('events/create', [
+            'categories' => $categories,
+        ]);
     }
 
     public function store(Request $request): RedirectResponse

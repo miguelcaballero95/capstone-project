@@ -14,6 +14,7 @@ import {
     PopoverContent,
     PopoverTrigger,
 } from '@/components/ui/popover';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { EventType } from '@/types/event';
 import { format, isValid, parseISO } from 'date-fns';
@@ -28,9 +29,14 @@ interface Props {
         endDate?: string;
         location?: string;
         description?: string;
+        category?: string;
     };
+    categories: {
+        value: string;
+        label: string;
+    }[];
 }
-export const EventDetails = ({ event, errors }: Props) => {
+export const EventDetails = ({ event, categories, errors }: Props) => {
     const [startDate, setStartDate] = useState<Date | undefined>(() => {
         if (!event?.start_date) return undefined;
 
@@ -45,8 +51,8 @@ export const EventDetails = ({ event, errors }: Props) => {
     });
     const dateFlag =
         event?.start_date &&
-        event?.end_date &&
-        event?.start_date !== event?.end_date
+            event?.end_date &&
+            event?.start_date !== event?.end_date
             ? true
             : false;
     const [isDateRange, setIsDateRange] = useState(dateFlag);
@@ -177,6 +183,35 @@ export const EventDetails = ({ event, errors }: Props) => {
                         : ''
                 }
             />
+            <Field>
+                <FieldLabel htmlFor="category">
+                    Category
+                </FieldLabel>
+                <Select
+                    name="category"
+                    items={categories}
+                // defaultValue={user.category}
+                >
+                    <SelectTrigger id="category">
+                        <SelectValue placeholder="Select a category" />
+                    </SelectTrigger>
+                    <SelectContent>
+                        {categories.map((category) => (
+                            <SelectItem
+                                key={category.value}
+                                value={category.value}
+                            >
+                                {category.label}
+                            </SelectItem>
+                        ))}
+                    </SelectContent>
+                </Select>
+                {errors.category && (
+                    <FieldDescription className="text-destructive">
+                        {errors.category}
+                    </FieldDescription>
+                )}
+            </Field>
             <FormField
                 label="Location"
                 name="location"

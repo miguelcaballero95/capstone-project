@@ -6,7 +6,15 @@ import { Button, buttonVariants } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { Form, Head, Link } from '@inertiajs/react';
 
-export default function CreateEventPage() {
+type Props = {
+    categories: {
+        value: string;
+        label: string;
+    }[];
+}
+
+export default function CreateEventPage({ categories }: Props) {
+
     return (
         <>
             <Head title="Create Event" />
@@ -28,7 +36,7 @@ export default function CreateEventPage() {
                 >
                     {({ errors, processing, submit }) => (
                         <>
-                            <EventDetails errors={errors} />
+                            <EventDetails errors={errors} categories={categories} />
                             <Separator />
                             <EventMedia errors={errors} />
                             <Separator />
