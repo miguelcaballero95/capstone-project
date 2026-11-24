@@ -186,6 +186,7 @@ class EventController extends Controller
                 'startDate' => ['required', 'date'],
                 'endDate' => ['required', 'date', 'after_or_equal:startDate'],
                 'description' => ['nullable', 'string'],
+                'category' => ['required', Rule::enum(EventCategory::class)],
                 'featuredImage' => ['nullable', 'image', 'max:2048'],
                 'mapImage' => ['nullable', 'image', 'max:2048'],
                 'removeFeaturedImage' => ['nullable', 'boolean'],
@@ -214,6 +215,7 @@ class EventController extends Controller
                 'start_date' => $validatedData['startDate'],
                 'end_date' => $validatedData['endDate'],
                 'description' => $validatedData['description'] ?? null,
+                'category' => $validatedData['category'],
                 'image_path' => $this->resolveImagePath(
                     $request->file('featuredImage'),
                     $request->boolean('removeFeaturedImage'),
