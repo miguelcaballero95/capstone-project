@@ -5,10 +5,10 @@ import {
     FieldDescription,
     FieldLabel
 } from '@/components/ui/field';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
-import { EventType } from '@/types/event';
+import { EventCategoryType, EventType } from '@/types/event';
 import { CalendarDays } from 'lucide-react';
+import { EventCategory } from './fields/event-category';
 import { EventDates } from './fields/event-dates';
 import { EventName } from './fields/event-name';
 
@@ -22,10 +22,7 @@ interface Props {
         description?: string;
         category?: string;
     };
-    categories: {
-        value: string;
-        label: string;
-    }[];
+    categories: EventCategoryType[];
 }
 export const EventDetails = ({ event, categories, errors }: Props) => {
     return (
@@ -43,35 +40,11 @@ export const EventDetails = ({ event, categories, errors }: Props) => {
                 initialEndDate={event?.end_date}
                 errors={errors}
             />
-            <Field>
-                <FieldLabel htmlFor="category">
-                    Category
-                </FieldLabel>
-                <Select
-                    name="category"
-                    items={categories}
-                // defaultValue={user.category}
-                >
-                    <SelectTrigger id="category">
-                        <SelectValue placeholder="Select a category" />
-                    </SelectTrigger>
-                    <SelectContent>
-                        {categories.map((category) => (
-                            <SelectItem
-                                key={category.value}
-                                value={category.value}
-                            >
-                                {category.label}
-                            </SelectItem>
-                        ))}
-                    </SelectContent>
-                </Select>
-                {errors.category && (
-                    <FieldDescription className="text-destructive">
-                        {errors.category}
-                    </FieldDescription>
-                )}
-            </Field>
+            <EventCategory
+                categories={categories}
+                category={event?.category}
+                error={errors.category}
+            />
             <FormField
                 label="Location"
                 name="location"

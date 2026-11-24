@@ -7,6 +7,7 @@ export type EventType = {
     location?: string;
     image_path?: string;
     map_path?: string;
+    category?: string;
     stands?: {
         id: number;
         label: string;
@@ -14,3 +15,8 @@ export type EventType = {
         size?: string;
     }[];
 };
+
+export type EventCategoryType = {
+    value: string;
+    label: string;
+}
