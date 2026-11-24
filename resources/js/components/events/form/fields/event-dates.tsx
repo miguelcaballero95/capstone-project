@@ -35,7 +35,7 @@ export const EventDates = ({ initialStartDate, initialEndDate, errors }: Props) 
     });
 
     // Initial flag to determine if the event has a date range.
-    const dateFlag = startDate && endDate && startDate !== endDate ? true : false;
+    const dateFlag = initialStartDate && initialEndDate && initialStartDate !== initialEndDate ? true : false;
 
     const [isDateRange, setIsDateRange] = useState(dateFlag);
 
