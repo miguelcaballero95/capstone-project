@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Event;
 use App\Models\Stand;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -18,7 +19,10 @@ class StandFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'event_id' => Event::factory(),
+            'label' => fake()->bothify('Stand ##'),
+            'size' => fake()->randomElement(['10x10 ft', '10x20 ft', '20x20 ft']),
+            'description' => fake()->sentence(),
         ];
     }
 }

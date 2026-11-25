@@ -2,9 +2,8 @@
 
 namespace Database\Seeders;
 
+use App\Models\User;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Hash;
 
 class UserSeeder extends Seeder
 {
@@ -13,24 +12,24 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-        DB::table('users')->insert([
-            'first_name' => fake()->firstName(),
-            'last_name' => fake()->lastName(),
+        User::factory()->organizer()->create([
             'email' => 'organizer@example.com',
-            'role' => 'organizer',
-            'business_name' => fake()->company(),
-            'category' => 'Food & Beverage',
-            'password' => Hash::make('Password!1'),
+            'password' => 'Password!1',
         ]);
 
-        DB::table('users')->insert([
-            'first_name' => fake()->firstName(),
-            'last_name' => fake()->lastName(),
+        User::factory()->organizer()->create([
+            'email' => 'organizer2@example.com',
+            'password' => 'Password!1',
+        ]);
+
+        User::factory()->organizer()->create([
+            'email' => 'organizer3@example.com',
+            'password' => 'Password!1',
+        ]);
+
+        User::factory()->vendor()->create([
             'email' => 'vendor@example.com',
-            'role' => 'vendor',
-            'business_name' => fake()->company(),
-            'category' => 'Art & Crafts',
-            'password' => Hash::make('Password!1'),
+            'password' => 'Password!1',
         ]);
     }
 }
