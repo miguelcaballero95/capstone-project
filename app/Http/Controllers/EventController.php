@@ -23,6 +23,7 @@ class EventController extends Controller
 
         $category = $request->query('category');
         $city = $request->query('city');
+        $search = $request->query('search');
 
         $upcomingEvents = $user->role === 'organizer' ? $user->events()
             ->where('end_date', '>=', now())
@@ -34,6 +35,9 @@ class EventController extends Controller
                 })
                 ->when($city, function ($query) use ($city) {
                     $query->where('city', $city);
+                })
+                ->when($search, function ($query) use ($search) {
+                    $query->where('name', 'like', "%$search%")->orWhere('description', 'like', "%$search%");
                 })
                 ->orderBy('start_date', 'asc')
                 ->get();
@@ -64,6 +68,7 @@ class EventController extends Controller
             ),
             'selectedCategory' => $category,
             'selectedCity' => $city,
+            'search' => $search,
 
         ]);
     }

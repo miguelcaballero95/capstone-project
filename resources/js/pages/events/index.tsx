@@ -14,9 +14,10 @@ type Props = {
     cities: { value: string; label: string }[];
     selectedCategory?: string;
     selectedCity?: string;
+    search?: string;
 };
 
-export default function EventsPage({ events, categories, success, cities, selectedCategory, selectedCity }: Props) {
+export default function EventsPage({ events, categories, success, cities, selectedCategory, selectedCity, search }: Props) {
     const { auth } = usePage().props;
     const isOrganizer = auth.user.role === 'organizer';
     return (
@@ -48,6 +49,7 @@ export default function EventsPage({ events, categories, success, cities, select
                         cities={cities}
                         selectedCategory={selectedCategory}
                         selectedCity={selectedCity}
+                        search={search}
                     />)
             }
             {events.length === 0 ? (

@@ -10,8 +10,9 @@ type Props = {
     cities: { value: string; label: string }[];
     selectedCategory?: string;
     selectedCity?: string;
+    search?: string;
 }
-export const EventFilters = ({ categories, cities, selectedCategory, selectedCity }: Props) => {
+export const EventFilters = ({ categories, cities, selectedCategory, selectedCity, search }: Props) => {
     return (
         <div className="flex flex-col gap-3 rounded-xl border border-slate-200/80 bg-white/70 p-3 lg:flex-row lg:items-center lg:justify-between">
             <Form method="get" action="/events">
@@ -105,6 +106,7 @@ export const EventFilters = ({ categories, cities, selectedCategory, selectedCit
                                 name="search"
                                 type="text"
                                 placeholder="Search events..."
+                                defaultValue={search}
                                 className="rounded-lg border-slate-200 bg-white"
                             />
                         </Field>
