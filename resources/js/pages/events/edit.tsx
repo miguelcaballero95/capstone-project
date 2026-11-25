@@ -15,10 +15,14 @@ import { Check, Trash } from 'lucide-react';
 type Props = {
     event: EventType;
     categories: EventCategoryType[];
+    cities: {
+        value: string;
+        label: string;
+    }[];
     success?: string;
 };
 
-export default function EditEventPage({ event, categories, success }: Props) {
+export default function EditEventPage({ event, categories, cities, success }: Props) {
     return (
         <>
             <Head title="Edit Event" />
@@ -62,6 +66,7 @@ export default function EditEventPage({ event, categories, success }: Props) {
                                 errors={errors}
                                 event={event}
                                 categories={categories}
+                                cities={cities}
                             />
                             <Separator />
                             <EventMedia errors={errors} event={event} />
