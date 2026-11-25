@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\EventCategory;
 use App\Models\Event;
+use App\OntarioCity;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
@@ -33,6 +34,7 @@ class EventController extends Controller
                 'id' => $event['id'],
                 'name' => $event['name'],
                 'location' => $event['location'],
+                'city' => $event['city'],
                 'start_date' => $event['start_date'],
                 'end_date' => $event['end_date'],
                 'description' => $event['description'],
@@ -65,6 +67,7 @@ class EventController extends Controller
                 'id' => $event['id'],
                 'name' => $event['name'],
                 'location' => $event['location'],
+                'city' => $event['city'],
                 'start_date' => $event['start_date'],
                 'end_date' => $event['end_date'],
                 'description' => $event['description'],
@@ -86,8 +89,15 @@ class EventController extends Controller
             'label' => $category->label()], EventCategory::cases()
         );
 
+        $cities = array_map(fn ($city) => [
+            'value' => $city->value,
+            'label' => $city->label(),
+        ], OntarioCity::cases()
+        );
+
         return inertia('events/create', [
             'categories' => $categories,
+            'cities' => $cities,
         ]);
     }
 
@@ -100,6 +110,7 @@ class EventController extends Controller
             [
                 'name' => ['required', 'string', 'max:255'],
                 'location' => ['required', 'string', 'max:255'],
+                'city' => ['required', Rule::enum(OntarioCity::class)],
                 'startDate' => ['required', 'date'],
                 'endDate' => ['required', 'date', 'after_or_equal:startDate'],
                 'category' => ['required', Rule::enum(EventCategory::class)],
@@ -123,6 +134,7 @@ class EventController extends Controller
             $event = Auth::user()->events()->create([
                 'name' => $validatedData['name'],
                 'location' => $validatedData['location'],
+                'city' => $validatedData['city'],
                 'start_date' => $validatedData['startDate'],
                 'end_date' => $validatedData['endDate'],
                 'category' => $validatedData['category'],
@@ -156,10 +168,17 @@ class EventController extends Controller
             'label' => $category->label()], EventCategory::cases()
         );
 
+        $cities = array_map(fn ($city) => [
+            'value' => $city->value,
+            'label' => $city->label(),
+        ], OntarioCity::cases()
+        );
+
         $eventMapped = [
             'id' => $event->id,
             'name' => $event->name,
             'location' => $event->location,
+            'city' => $event->city,
             'start_date' => $event->start_date,
             'end_date' => $event->end_date,
             'description' => $event->description,
@@ -178,6 +197,7 @@ class EventController extends Controller
 
         return inertia('events/edit', [
             'event' => $eventMapped,
+            'cities' => $cities,
             'categories' => $categories,
             'success' => session('success'),
         ]);
@@ -200,6 +220,7 @@ class EventController extends Controller
                 'removeFeaturedImage' => ['nullable', 'boolean'],
                 'removeMapImage' => ['nullable', 'boolean'],
                 'stands' => ['nullable', 'array'],
+                'city' => ['required', Rule::enum(OntarioCity::class)],
                 'stands.*.id' => ['nullable', 'integer', Rule::exists('stands', 'id')->where('event_id', $event->id)],
                 'stands.*.label' => ['required_with:stands', 'string', 'max:100'],
                 'stands.*.size' => ['nullable', 'string', 'max:100'],
@@ -223,6 +244,7 @@ class EventController extends Controller
                 'start_date' => $validatedData['startDate'],
                 'end_date' => $validatedData['endDate'],
                 'description' => $validatedData['description'] ?? null,
+                'city' => $validatedData['city'],
                 'category' => $validatedData['category'],
                 'image_path' => $this->resolveImagePath(
                     $request->file('featuredImage'),
