@@ -17,15 +17,24 @@ use Inertia\Response;
 
 class EventController extends Controller
 {
-    public function index(): Response
+    public function index(Request $request): Response
     {
         $user = Auth::user();
+
+        $category = $request->query('category');
+        $city = $request->query('city');
 
         $upcomingEvents = $user->role === 'organizer' ? $user->events()
             ->where('end_date', '>=', now())
             ->orderBy('start_date', 'asc')
             ->get()
             : Event::where('end_date', '>=', now())
+                ->when($category, function ($query) use ($category) {
+                    $query->where('category', $category);
+                })
+                ->when($city, function ($query) use ($city) {
+                    $query->where('city', $city);
+                })
                 ->orderBy('start_date', 'asc')
                 ->get();
 
@@ -49,6 +58,12 @@ class EventController extends Controller
                 'value' => $category->value,
                 'label' => $category->label()], EventCategory::cases()
             ),
+            'cities' => array_map(fn ($city) => [
+                'value' => $city->value,
+                'label' => $city->label()], OntarioCity::cases()
+            ),
+            'selectedCategory' => $category,
+            'selectedCity' => $city,
 
         ]);
     }

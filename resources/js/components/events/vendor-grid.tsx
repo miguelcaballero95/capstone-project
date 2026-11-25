@@ -16,8 +16,11 @@ import { EventCard } from './event-card';
 type Props = {
     events: EventType[];
     categories: EventCategoryType[];
+    cities: { value: string; label: string }[];
+    selectedCategory?: string;
+    selectedCity?: string;
 };
-export const VendorGrid = ({ events, categories }: Props) => {
+export const VendorGrid = ({ events, categories, cities, selectedCategory, selectedCity }: Props) => {
     return (
         <div className="space-y-6">
             <div className="flex flex-col gap-3 rounded-xl border border-slate-200/80 bg-white/70 p-3 lg:flex-row lg:items-center lg:justify-between">
@@ -34,7 +37,7 @@ export const VendorGrid = ({ events, categories }: Props) => {
                                 >
                                     Category
                                 </FieldLabel>
-                                <Select name="category" items={categories}>
+                                <Select name="category" items={categories} defaultValue={selectedCategory}>
                                     <SelectTrigger
                                         id="category"
                                         className="w-full rounded-lg border-slate-200 bg-white sm:w-40"
@@ -58,25 +61,25 @@ export const VendorGrid = ({ events, categories }: Props) => {
                                 className="items-center gap-2 sm:w-auto"
                             >
                                 <FieldLabel
-                                    htmlFor="location"
+                                    htmlFor="city"
                                     className="shrink-0 text-xs font-medium text-slate-500"
                                 >
                                     Location
                                 </FieldLabel>
-                                <Select name="location" items={categories}>
+                                <Select name="city" items={cities} defaultValue={selectedCity}>
                                     <SelectTrigger
-                                        id="location"
+                                        id="city"
                                         className="w-full rounded-lg border-slate-200 bg-white sm:w-40"
                                     >
-                                        <SelectValue placeholder="Select a location" />
+                                        <SelectValue placeholder="Select a city" />
                                     </SelectTrigger>
                                     <SelectContent>
-                                        {categories.map((category) => (
+                                        {cities.map((city) => (
                                             <SelectItem
-                                                key={category.value}
-                                                value={category.value}
+                                                key={city.value}
+                                                value={city.value}
                                             >
-                                                {category.label}
+                                                {city.label}
                                             </SelectItem>
                                         ))}
                                     </SelectContent>

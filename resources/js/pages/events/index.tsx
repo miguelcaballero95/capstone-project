@@ -10,9 +10,12 @@ type Props = {
     events: EventType[];
     categories: EventCategoryType[];
     success?: string;
+    cities: { value: string; label: string }[];
+    selectedCategory?: string;
+    selectedCity?: string;
 };
 
-export default function EventsPage({ events, categories, success }: Props) {
+export default function EventsPage({ events, categories, success, cities, selectedCategory, selectedCity }: Props) {
     const { auth } = usePage().props;
     const isOrganizer = auth.user.role === 'organizer';
     return (
@@ -52,7 +55,7 @@ export default function EventsPage({ events, categories, success }: Props) {
                     </div>
                 </>
             ) : (
-                <VendorGrid events={events} categories={categories} />
+                <VendorGrid events={events} categories={categories} cities={cities} selectedCategory={selectedCategory} selectedCity={selectedCity} />
             )}
         </div>
     );
