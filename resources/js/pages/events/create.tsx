@@ -11,9 +11,13 @@ type Props = {
         value: string;
         label: string;
     }[];
+    cities: {
+        value: string;
+        label: string;
+    }[];
 };
 
-export default function CreateEventPage({ categories }: Props) {
+export default function CreateEventPage({ categories, cities }: Props) {
     return (
         <>
             <Head title="Create Event" />
@@ -38,6 +42,7 @@ export default function CreateEventPage({ categories }: Props) {
                             <EventDetails
                                 errors={errors}
                                 categories={categories}
+                                cities={cities}
                             />
                             <Separator />
                             <EventMedia errors={errors} />

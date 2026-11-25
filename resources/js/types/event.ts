@@ -8,6 +8,7 @@ export type EventType = {
     image_path?: string;
     map_path?: string;
     category?: string;
+    city?: string;
     stands?: {
         id: number;
         label: string;

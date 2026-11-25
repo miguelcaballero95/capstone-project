@@ -1,7 +1,9 @@
 import { FormSection } from '@/components/shared/form-section';
+import { FieldGroup } from '@/components/ui/field';
 import { EventCategoryType, EventType } from '@/types/event';
 import { CalendarDays } from 'lucide-react';
 import { EventCategory } from './fields/event-category';
+import { EventCity } from './fields/event-city';
 import { EventDates } from './fields/event-dates';
 import { EventDescription } from './fields/event-description';
 import { EventLocation } from './fields/event-location';
@@ -16,10 +18,15 @@ interface Props {
         location?: string;
         description?: string;
         category?: string;
+        city?: string;
     };
     categories: EventCategoryType[];
+    cities: {
+        value: string;
+        label: string;
+    }[];
 }
-export const EventDetails = ({ event, categories, errors }: Props) => {
+export const EventDetails = ({ event, categories, errors, cities }: Props) => {
     return (
         <FormSection
             icon={<CalendarDays size={20} />}
@@ -37,7 +44,10 @@ export const EventDetails = ({ event, categories, errors }: Props) => {
                 category={event?.category}
                 error={errors.category}
             />
-            <EventLocation value={event?.location} error={errors.location} />
+            <FieldGroup className="grid gap-5 sm:grid-cols-2">
+                <EventLocation value={event?.location} error={errors.location} />
+                <EventCity cities={cities} city={event?.city} error={errors.city} />
+            </FieldGroup>
             <EventDescription
                 value={event?.description}
                 error={errors.description}

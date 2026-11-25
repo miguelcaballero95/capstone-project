@@ -8,7 +8,7 @@ type Props = {
 export const EventLocation = ({ value = '', error }: Props) => {
     return (
         <FormField
-            label="Location"
+            label="Street Address"
             name="location"
             placeholder="Bayfront Park, Hamilton"
             errors={error}
