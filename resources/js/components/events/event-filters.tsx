@@ -1,6 +1,6 @@
-import { Form } from "@inertiajs/react"
+import { Form, Link } from "@inertiajs/react"
 import { Search, SlidersHorizontal } from "lucide-react"
-import { Button } from "../ui/button"
+import { Button, buttonVariants } from "../ui/button"
 import { Field, FieldLabel } from "../ui/field"
 import { Input } from "../ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select"
@@ -87,6 +87,10 @@ export const EventFilters = ({ categories, cities, selectedCategory, selectedCit
                             />
                             Filter
                         </Button>
+                        {selectedCategory || selectedCity ? (
+                            <Link href="/events" className={buttonVariants({ variant: 'link' })}>
+                                Clear Filters
+                            </Link>) : null}
                     </div>
                 )}
             </Form>
