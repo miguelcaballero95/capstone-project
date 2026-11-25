@@ -60,8 +60,7 @@ export default function EditEventPage({
                 )}
 
                 <Form
-                    action={update(event.id)}
-                    method="patch"
+                    {...update.form(event.id)}
                     className="overflow-hidden rounded-xl bg-white shadow-md"
                     encType="multipart/form-data"
                 >
