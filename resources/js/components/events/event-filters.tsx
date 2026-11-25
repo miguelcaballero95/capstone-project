@@ -28,7 +28,7 @@ export const EventFilters = ({
     return (
         <div className="flex flex-col gap-3 rounded-xl border border-slate-200/80 bg-white/70 p-3 lg:flex-row lg:items-center lg:justify-between">
             <Form method="get" action="/events">
-                {({ processing, submit }) => (
+                {({ processing }) => (
                     <div className="flex flex-col items-end gap-2 sm:flex-row">
                         <Field
                             orientation="vertical"
@@ -99,7 +99,6 @@ export const EventFilters = ({
                         <Button
                             type="submit"
                             disabled={processing}
-                            onClick={submit}
                             className="gap-2 rounded-lg px-3 sm:w-auto"
                         >
                             <SlidersHorizontal
@@ -121,7 +120,7 @@ export const EventFilters = ({
             </Form>
 
             <Form method="get" action="/events">
-                {({ processing, submit }) => (
+                {({ processing }) => (
                     <div className="flex items-end gap-2 lg:w-80">
                         <Field>
                             <FieldLabel htmlFor="search" sr-only={true} />
@@ -137,7 +136,6 @@ export const EventFilters = ({
                         <Button
                             type="submit"
                             disabled={processing}
-                            onClick={submit}
                             className="gap-2 rounded-lg px-3"
                         >
                             <Search className="size-4" aria-hidden="true" />

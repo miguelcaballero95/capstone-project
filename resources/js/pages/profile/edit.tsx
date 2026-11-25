@@ -46,7 +46,7 @@ export default function EditProfilePage({ success }: Props) {
                     method="patch"
                     className="overflow-hidden rounded-xl bg-white shadow-md"
                 >
-                    {({ errors, processing, submit }) => (
+                    {({ errors, processing }) => (
                         <>
                             <FormSection
                                 icon={<UserRound size={20} />}
@@ -114,11 +114,7 @@ export default function EditProfilePage({ success }: Props) {
                             </FormSection>
 
                             <div className="flex flex-col-reverse gap-3 border-t border-slate-200 bg-slate-50 px-6 py-4 sm:flex-row sm:justify-end md:px-8">
-                                <Button
-                                    type="submit"
-                                    disabled={processing}
-                                    onClick={submit}
-                                >
+                                <Button type="submit" disabled={processing}>
                                     {processing ? 'Saving...' : 'Save Changes'}
                                 </Button>
                             </div>

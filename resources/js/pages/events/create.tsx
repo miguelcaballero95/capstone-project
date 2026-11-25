@@ -37,7 +37,7 @@ export default function CreateEventPage({ categories, cities }: Props) {
                     className="overflow-hidden rounded-xl bg-white shadow-md"
                     encType="multipart/form-data"
                 >
-                    {({ errors, processing, submit }) => (
+                    {({ errors, processing }) => (
                         <>
                             <EventDetails
                                 errors={errors}
@@ -58,11 +58,7 @@ export default function CreateEventPage({ categories, cities }: Props) {
                                 >
                                     Cancel
                                 </Link>
-                                <Button
-                                    type="submit"
-                                    disabled={processing}
-                                    onClick={submit}
-                                >
+                                <Button type="submit" disabled={processing}>
                                     {processing
                                         ? 'Creating...'
                                         : 'Create Event'}

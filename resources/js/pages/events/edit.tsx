@@ -65,7 +65,7 @@ export default function EditEventPage({
                     className="overflow-hidden rounded-xl bg-white shadow-md"
                     encType="multipart/form-data"
                 >
-                    {({ errors, processing, submit }) => (
+                    {({ errors, processing }) => (
                         <>
                             <EventDetails
                                 errors={errors}
@@ -93,7 +93,6 @@ export default function EditEventPage({
                                 <Button
                                     type="submit"
                                     disabled={processing}
-                                    onClick={submit}
                                     data-test="edit-event"
                                 >
                                     {processing ? 'Saving...' : 'Edit Event'}
