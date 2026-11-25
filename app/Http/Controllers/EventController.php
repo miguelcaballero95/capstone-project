@@ -37,7 +37,10 @@ class EventController extends Controller
                     $query->where('city', $city);
                 })
                 ->when($search, function ($query) use ($search) {
-                    $query->where('name', 'like', "%$search%")->orWhere('description', 'like', "%$search%");
+                    $query->where(function ($query) use ($search) {
+                        $query->where('name', 'like', "%$search%")
+                            ->orWhere('description', 'like', "%$search%");
+                    });
                 })
                 ->orderBy('start_date', 'asc')
                 ->get();
