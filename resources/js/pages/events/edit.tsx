@@ -22,7 +22,12 @@ type Props = {
     success?: string;
 };
 
-export default function EditEventPage({ event, categories, cities, success }: Props) {
+export default function EditEventPage({
+    event,
+    categories,
+    cities,
+    success,
+}: Props) {
     return (
         <>
             <Head title="Edit Event" />

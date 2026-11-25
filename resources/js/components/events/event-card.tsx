@@ -27,14 +27,14 @@ export const EventCard = ({ event }: Props) => {
     const dateLabel = sameDate
         ? format(startDate, 'MMM d, yyyy')
         : hasValidStartDate && hasValidEndDate
-            ? `${format(startDate, 'MMM d, yyyy')} – ${format(endDate, 'MMM d, yyyy')}`
-            : hasValidStartDate
-                ? format(startDate, 'MMM d, yyyy')
-                : 'Date to be announced';
+          ? `${format(startDate, 'MMM d, yyyy')} – ${format(endDate, 'MMM d, yyyy')}`
+          : hasValidStartDate
+            ? format(startDate, 'MMM d, yyyy')
+            : 'Date to be announced';
 
     const imageUrl = event.image_path
         ? event.image_path.startsWith('http') ||
-            event.image_path.startsWith('/')
+          event.image_path.startsWith('/')
             ? event.image_path
             : `/storage/${event.image_path}`
         : null;
@@ -81,18 +81,14 @@ export const EventCard = ({ event }: Props) => {
                             className="mt-0.5 size-4 shrink-0 text-blue-700"
                             aria-hidden="true"
                         />
-                        <span>
-                            {event.city}
-                        </span>
+                        <span>{event.city}</span>
                     </div>
                     <div className="flex items-start gap-3">
                         <Sparkles
                             className="mt-0.5 size-4 shrink-0 text-blue-700"
                             aria-hidden="true"
                         />
-                        <span>
-                            {event.category}
-                        </span>
+                        <span>{event.category}</span>
                     </div>
                 </div>
             </div>

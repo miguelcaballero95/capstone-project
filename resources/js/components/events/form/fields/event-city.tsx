@@ -1,5 +1,11 @@
-import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Field, FieldDescription, FieldLabel } from '@/components/ui/field';
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from '@/components/ui/select';
 
 type Props = {
     cities: {
@@ -8,7 +14,7 @@ type Props = {
     }[];
     city?: string;
     error?: string;
-}
+};
 
 export const EventCity = ({ cities, city, error }: Props) => {
     return (
@@ -32,5 +38,5 @@ export const EventCity = ({ cities, city, error }: Props) => {
                 </FieldDescription>
             )}
         </Field>
-    )
-}
+    );
+};

@@ -1,9 +1,15 @@
-import { Form, Link } from "@inertiajs/react"
-import { Search, SlidersHorizontal } from "lucide-react"
-import { Button, buttonVariants } from "../ui/button"
-import { Field, FieldLabel } from "../ui/field"
-import { Input } from "../ui/input"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select"
+import { Form, Link } from '@inertiajs/react';
+import { Search, SlidersHorizontal } from 'lucide-react';
+import { Button, buttonVariants } from '../ui/button';
+import { Field, FieldLabel } from '../ui/field';
+import { Input } from '../ui/input';
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from '../ui/select';
 
 type Props = {
     categories: { value: string; label: string }[];
@@ -11,8 +17,14 @@ type Props = {
     selectedCategory?: string;
     selectedCity?: string;
     search?: string;
-}
-export const EventFilters = ({ categories, cities, selectedCategory, selectedCity, search }: Props) => {
+};
+export const EventFilters = ({
+    categories,
+    cities,
+    selectedCategory,
+    selectedCity,
+    search,
+}: Props) => {
     return (
         <div className="flex flex-col gap-3 rounded-xl border border-slate-200/80 bg-white/70 p-3 lg:flex-row lg:items-center lg:justify-between">
             <Form method="get" action="/events">
@@ -28,7 +40,11 @@ export const EventFilters = ({ categories, cities, selectedCategory, selectedCit
                             >
                                 Category
                             </FieldLabel>
-                            <Select name="category" items={categories} defaultValue={selectedCategory}>
+                            <Select
+                                name="category"
+                                items={categories}
+                                defaultValue={selectedCategory}
+                            >
                                 <SelectTrigger
                                     id="category"
                                     className="w-full rounded-lg border-slate-200 bg-white sm:w-40"
@@ -57,7 +73,11 @@ export const EventFilters = ({ categories, cities, selectedCategory, selectedCit
                             >
                                 Location
                             </FieldLabel>
-                            <Select name="city" items={cities} defaultValue={selectedCity}>
+                            <Select
+                                name="city"
+                                items={cities}
+                                defaultValue={selectedCity}
+                            >
                                 <SelectTrigger
                                     id="city"
                                     className="w-full rounded-lg border-slate-200 bg-white sm:w-40"
@@ -89,9 +109,13 @@ export const EventFilters = ({ categories, cities, selectedCategory, selectedCit
                             Filter
                         </Button>
                         {selectedCategory || selectedCity ? (
-                            <Link href="/events" className={buttonVariants({ variant: 'link' })}>
+                            <Link
+                                href="/events"
+                                className={buttonVariants({ variant: 'link' })}
+                            >
                                 Clear Filters
-                            </Link>) : null}
+                            </Link>
+                        ) : null}
                     </div>
                 )}
             </Form>
@@ -123,5 +147,5 @@ export const EventFilters = ({ categories, cities, selectedCategory, selectedCit
                 )}
             </Form>
         </div>
-    )
-}
+    );
+};

@@ -45,8 +45,15 @@ export const EventDetails = ({ event, categories, errors, cities }: Props) => {
                 error={errors.category}
             />
             <FieldGroup className="grid gap-5 sm:grid-cols-2">
-                <EventLocation value={event?.location} error={errors.location} />
-                <EventCity cities={cities} city={event?.city} error={errors.city} />
+                <EventLocation
+                    value={event?.location}
+                    error={errors.location}
+                />
+                <EventCity
+                    cities={cities}
+                    city={event?.city}
+                    error={errors.city}
+                />
             </FieldGroup>
             <EventDescription
                 value={event?.description}

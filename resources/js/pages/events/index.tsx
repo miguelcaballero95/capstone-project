@@ -17,7 +17,15 @@ type Props = {
     search?: string;
 };
 
-export default function EventsPage({ events, categories, success, cities, selectedCategory, selectedCity, search }: Props) {
+export default function EventsPage({
+    events,
+    categories,
+    success,
+    cities,
+    selectedCategory,
+    selectedCity,
+    search,
+}: Props) {
     const { auth } = usePage().props;
     const isOrganizer = auth.user.role === 'organizer';
     return (
@@ -42,16 +50,15 @@ export default function EventsPage({ events, categories, success, cities, select
                     </p>
                 </div>
             )}
-            {
-                !isOrganizer && (
-                    <EventFilters
-                        categories={categories}
-                        cities={cities}
-                        selectedCategory={selectedCategory}
-                        selectedCity={selectedCity}
-                        search={search}
-                    />)
-            }
+            {!isOrganizer && (
+                <EventFilters
+                    categories={categories}
+                    cities={cities}
+                    selectedCategory={selectedCategory}
+                    selectedCity={selectedCity}
+                    search={search}
+                />
+            )}
             {events.length === 0 ? (
                 <EmptyEvents isOrganizer={isOrganizer} />
             ) : isOrganizer ? (
