@@ -8,8 +8,11 @@ use App\Http\Controllers\RegisterUserController;
 use App\Http\Controllers\SessionController;
 use App\Models\Event;
 use Illuminate\Support\Facades\Route;
+use Inertia\Inertia;
 
-Route::inertia('/', 'home');
+Route::get('/', fn () => auth()->check()
+    ? redirect()->route('events.index')
+    : Inertia::render('home'));
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [SessionController::class, 'create'])->name('login');
