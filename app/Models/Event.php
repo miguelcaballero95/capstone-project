@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['name', 'location', 'start_date', 'end_date', 'category', 'description', 'image_path', 'map_path'])]
+#[Fillable(['name', 'location', 'city', 'start_date', 'end_date', 'category', 'description', 'image_path', 'map_path'])]
 class Event extends Model
 {
     /** @use HasFactory<EventFactory> */
