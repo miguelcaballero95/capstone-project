@@ -3,6 +3,7 @@
 use App\EventCategory;
 use App\Models\Event;
 use App\Models\User;
+use App\OntarioCity;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 
@@ -18,6 +19,7 @@ function createCompleteEvent(User $user): Event
         'start_date' => $eventDate->toDateString(),
         'end_date' => $eventDate->toDateString(),
         'category' => EventCategory::ARTS_CRAFTS->value,
+        'city' => OntarioCity::TORONTO->value,
         'description' => fake()->paragraph(3),
         'image_path' => 'events/old-featured.jpg',
         'map_path' => 'events/old-map.jpg',
@@ -93,6 +95,7 @@ it('updates the required fields and redirects to the edit page', function () {
             'startDate' => '2026-12-01',
             'endDate' => '2026-12-05',
             'category' => EventCategory::MUSIC_ENTERTAINMENT->value,
+            'city' => OntarioCity::HAMILTON->value,
         ])
         ->assertRedirect(route('events.edit', $event))
         ->assertSessionHas('success', 'Event updated successfully.');
@@ -105,6 +108,7 @@ it('updates the required fields and redirects to the edit page', function () {
         'start_date' => '2026-12-01',
         'end_date' => '2026-12-05',
         'category' => EventCategory::MUSIC_ENTERTAINMENT->value,
+        'city' => OntarioCity::HAMILTON->value,
     ]);
 });
 
@@ -121,6 +125,7 @@ it('updates the featured image when new file is updated', function () {
             'startDate' => '2026-12-01',
             'endDate' => '2026-12-05',
             'category' => EventCategory::MUSIC_ENTERTAINMENT->value,
+            'city' => OntarioCity::HAMILTON->value,
             'featuredImage' => UploadedFile::fake()->image('new-featured.jpg'),
         ])
         ->assertRedirect(route('events.edit', $event))
@@ -148,6 +153,7 @@ it('updates the map image when new file is updated', function () {
             'startDate' => '2026-12-01',
             'endDate' => '2026-12-05',
             'category' => EventCategory::MUSIC_ENTERTAINMENT->value,
+            'city' => OntarioCity::HAMILTON->value,
             'mapImage' => UploadedFile::fake()->image('new-map.jpg'),
         ])
         ->assertRedirect(route('events.edit', $event))
@@ -174,6 +180,7 @@ it('updates the stands when a new one is sent', function () {
             'startDate' => '2026-12-01',
             'endDate' => '2026-12-05',
             'category' => EventCategory::MUSIC_ENTERTAINMENT->value,
+            'city' => OntarioCity::HAMILTON->value,
             'stands' => [
                 ['label' => 'C3', 'size' => '8 x 8 ft', 'description' => 'New stand'],
             ],
@@ -201,6 +208,7 @@ it('updates an existing stand', function () {
             'location' => 'Nathan Phillips Square',
             'startDate' => '2026-12-01',
             'endDate' => '2026-12-05',
+            'city' => OntarioCity::HAMILTON->value,
             'category' => EventCategory::MUSIC_ENTERTAINMENT->value,
             'stands' => [
                 ['id' => $stand->id, 'label' => 'A1-renamed', 'size' => '5 x 5 ft', 'description' => 'Updated'],
@@ -229,8 +237,9 @@ it('rejects the update when required fields are empty', function () {
             'startDate' => '',
             'endDate' => '',
             'category' => '',
+            'city' => '',
         ])
-        ->assertSessionHasErrors(['name', 'location', 'startDate', 'endDate', 'category']);
+        ->assertSessionHasErrors(['name', 'location', 'startDate', 'endDate', 'category', 'city']);
 
     expect($event->fresh()->name)->toBe($event->name);
 });
@@ -245,9 +254,10 @@ it('rejects invalid and oversized non-file fields', function () {
             'location' => ['invalid' => 'type'],
             'startDate' => 'not-a-date',
             'description' => ['invalid' => 'type'],
+            'city' => ['invalid' => 'type'],
             'category' => 'invalid-category',
         ])
-        ->assertSessionHasErrors(['name', 'location', 'startDate', 'description', 'category']);
+        ->assertSessionHasErrors(['name', 'location', 'startDate', 'description', 'category', 'city']);
 
     expect($event->fresh()->name)->toBe($event->name);
 });
@@ -262,6 +272,7 @@ it('rejects an end date before the start date', function () {
             'location' => $event->location,
             'description' => $event->description,
             'category' => $event->category,
+            'city' => $event->city,
             'startDate' => '2026-07-18',
             'endDate' => '2026-07-17',
         ])
@@ -281,6 +292,7 @@ it('rejects non-image files and keeps the existing images', function () {
             'location' => $event->location,
             'description' => $event->description,
             'category' => $event->category,
+            'city' => $event->city,
             'startDate' => $event->start_date,
             'endDate' => $event->end_date,
             'featuredImage' => UploadedFile::fake()->create('featured.txt', 100, 'text/plain'),
@@ -305,6 +317,7 @@ it('rejects invalid stand fields and leaves the existing stands unchanged', func
             'location' => $event->location,
             'description' => $event->description,
             'category' => $event->category,
+            'city' => $event->city,
             'startDate' => $event->start_date,
             'endDate' => $event->end_date,
             'stands' => [
@@ -337,6 +350,7 @@ it('rejects a stand id that belongs to another event', function () {
             'location' => $event->location,
             'description' => $event->description,
             'category' => $event->category,
+            'city' => $event->city,
             'startDate' => $event->start_date,
             'endDate' => $event->end_date,
             'stands' => [['id' => $foreignStand->id, 'label' => 'Hijacked']],

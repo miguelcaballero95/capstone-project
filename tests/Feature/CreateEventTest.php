@@ -2,6 +2,7 @@
 
 use App\EventCategory;
 use App\Models\User;
+use App\OntarioCity;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 
@@ -10,10 +11,12 @@ it('creates an event with the required information', function () {
 
     $response = $this->actingAs($user)->post('/events', [
         'name' => 'Hamilton Summer Festival',
-        'location' => 'Bayfront Park, Hamilton',
+        'location' => 'Bayfront Park',
         'startDate' => '2026-07-18',
         'endDate' => '2026-07-18',
         'category' => EventCategory::MUSIC_ENTERTAINMENT->value,
+        'city' => OntarioCity::HAMILTON->value,
+
     ]);
 
     $response
@@ -23,10 +26,11 @@ it('creates an event with the required information', function () {
     $this->assertDatabaseHas('events', [
         'user_id' => $user->id,
         'name' => 'Hamilton Summer Festival',
-        'location' => 'Bayfront Park, Hamilton',
+        'location' => 'Bayfront Park',
         'start_date' => '2026-07-18',
         'end_date' => '2026-07-18',
         'category' => EventCategory::MUSIC_ENTERTAINMENT->value,
+        'city' => OntarioCity::HAMILTON->value,
     ]);
 });
 
@@ -37,6 +41,7 @@ it('does not create an event when the user is not authenticated', function () {
         'startDate' => '2026-07-18',
         'endDate' => '2026-07-18',
         'category' => EventCategory::MUSIC_ENTERTAINMENT->value,
+        'city' => OntarioCity::HAMILTON->value,
     ]);
 
     $response->assertRedirect(route('login'));
@@ -50,6 +55,8 @@ it('forbids vendors from creating an event', function () {
     $response = $this->actingAs($user)->post(route('events.store'), [
         'name' => 'Hamilton Summer Festival',
         'location' => 'Bayfront Park, Hamilton',
+        'city' => OntarioCity::HAMILTON->value,
+        'category' => EventCategory::MUSIC_ENTERTAINMENT->value,
         'startDate' => '2026-07-18',
         'endDate' => '2026-07-18',
     ]);
@@ -67,6 +74,7 @@ it('rejects an event when required fields are empty', function () {
         'startDate' => '',
         'endDate' => '',
         'category' => '',
+        'city' => '',
     ]);
 
     $response->assertSessionHasErrors([
@@ -75,6 +83,7 @@ it('rejects an event when required fields are empty', function () {
         'startDate',
         'endDate',
         'category',
+        'city',
     ]);
 
     $this->assertDatabaseCount('events', 0);
@@ -86,6 +95,7 @@ it('rejects invalid empty and oversized non-file fields', function () {
     $response = $this->actingAs($user)->post('/events', [
         'name' => str_repeat('N', 256),
         'location' => ['invalid' => 'type'],
+        'city' => 'no city',
         'startDate' => 'not-a-date',
         'endDate' => '',
         'category' => 'invalid-category',
@@ -105,6 +115,7 @@ it('rejects invalid empty and oversized non-file fields', function () {
         'startDate',
         'endDate',
         'category',
+        'city',
         'description',
         'stands.*.label',
         'stands.*.size',
@@ -127,6 +138,7 @@ it('creates an event with a featured image and map image', function () {
         'startDate' => '2026-07-18',
         'endDate' => '2026-07-18',
         'category' => EventCategory::MUSIC_ENTERTAINMENT->value,
+        'city' => OntarioCity::HAMILTON->value,
         'featuredImage' => $featuredImage,
         'mapImage' => $mapImage,
     ]);
@@ -153,6 +165,7 @@ it('rejects non-image files when creating an event', function () {
         'startDate' => '2026-07-18',
         'endDate' => '2026-07-18',
         'category' => EventCategory::MUSIC_ENTERTAINMENT->value,
+        'city' => OntarioCity::HAMILTON->value,
         'featuredImage' => UploadedFile::fake()->create('featured-image.txt', 100, 'text/plain'),
         'mapImage' => UploadedFile::fake()->create('map-image.txt', 100, 'text/plain'),
     ]);
@@ -177,6 +190,7 @@ it('creates an event with all fields and two related stands in order', function 
         'location' => 'Bayfront Park, Hamilton',
         'startDate' => '2026-07-18',
         'endDate' => '2026-07-19',
+        'city' => OntarioCity::HAMILTON->value,
         'category' => EventCategory::MUSIC_ENTERTAINMENT->value,
         'description' => 'A summer festival featuring local vendors and live music.',
         'featuredImage' => $featuredImage,
@@ -209,6 +223,7 @@ it('creates an event with all fields and two related stands in order', function 
         'start_date' => '2026-07-18',
         'end_date' => '2026-07-19',
         'category' => EventCategory::MUSIC_ENTERTAINMENT->value,
+        'city' => OntarioCity::HAMILTON->value,
         'description' => 'A summer festival featuring local vendors and live music.',
     ]);
 

@@ -3,6 +3,7 @@
 use App\EventCategory;
 use App\Models\Event;
 use App\Models\User;
+use App\OntarioCity;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
@@ -26,6 +27,7 @@ function createEvent(User $organizer, array $attributes = []): Event
         'start_date' => $eventDate->toDateString(),
         'end_date' => $eventDate->toDateString(),
         'category' => EventCategory::ARTS_CRAFTS->value,
+        'city' => OntarioCity::HAMILTON->value,
         ...$attributes,
     ]);
 }
@@ -76,6 +78,7 @@ it('shows the edit form prefilled with the event data', function () {
     $event = createEvent($organizer);
     $event->stands()->create(['label' => 'A1', 'size' => '10 x 10 ft', 'description' => 'Near the entrance']);
     $categoryLabel = EventCategory::from($event->category)->label();
+    $cityLabel = OntarioCity::from($event->city)->label();
 
     $page = visit("/events/{$event->id}/edit")
         ->assertPathIs("/events/{$event->id}/edit")
@@ -83,6 +86,7 @@ it('shows the edit form prefilled with the event data', function () {
         ->assertValue('location', $event->location)
         ->assertValue('description', $event->description)
         ->assertSee($categoryLabel)
+        ->assertSee($cityLabel)
         ->assertSee('Edit Event')
         ->assertSee('A1')
         ->assertSee('10 x 10 ft');

@@ -36,6 +36,8 @@ it('allows an organizer to create an event with required information', function 
     $page
         ->click('#category')
         ->click('[role="option"]:has-text("Arts & Crafts")')
+        ->click('#city')
+        ->click('[role="option"]:has-text("Hamilton")')
         ->fill('location', 'Bayfront Park, Hamilton')
         ->click('button[type="submit"]')
         ->assertPathIs('/events');
@@ -59,6 +61,7 @@ it('shows validation errors when required event information is missing', functio
         ->assertPathIs('/events/create')
         ->assertSee('The name field is required.')
         ->assertSee('The location field is required.')
+        ->assertSee('The city field is required.')
         ->assertSee('The category field is required.')
         ->assertSee('The start date field is required.');
 });
@@ -90,6 +93,8 @@ it('allows an organizer to create an event with two stands', function () {
         ->click("[data-day=\"{$eventDate}\"]")
         ->click('#category')
         ->click('[role="option"]:has-text("Arts & Crafts")')
+        ->click('#city')
+        ->click('[role="option"]:has-text("Hamilton")')
         ->fill('location', 'Bayfront Park, Hamilton')
         ->fill('#standLabel', 'A1')
         ->fill('#standSize', '10 x 10 ft')
