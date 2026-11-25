@@ -1,4 +1,5 @@
 import { EmptyEvents } from '@/components/events/empty-events';
+import { EventFilters } from '@/components/events/event-filters';
 import { OrganizerTable } from '@/components/events/organizer-table';
 import { VendorGrid } from '@/components/events/vendor-grid';
 import { buttonVariants } from '@/components/ui/button';
@@ -40,6 +41,15 @@ export default function EventsPage({ events, categories, success, cities, select
                     </p>
                 </div>
             )}
+            {
+                !isOrganizer && (
+                    <EventFilters
+                        categories={categories}
+                        cities={cities}
+                        selectedCategory={selectedCategory}
+                        selectedCity={selectedCity}
+                    />)
+            }
             {events.length === 0 ? (
                 <EmptyEvents isOrganizer={isOrganizer} />
             ) : isOrganizer ? (
@@ -55,7 +65,7 @@ export default function EventsPage({ events, categories, success, cities, select
                     </div>
                 </>
             ) : (
-                <VendorGrid events={events} categories={categories} cities={cities} selectedCategory={selectedCategory} selectedCity={selectedCity} />
+                <VendorGrid events={events} />
             )}
         </div>
     );
