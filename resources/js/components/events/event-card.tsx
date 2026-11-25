@@ -1,5 +1,5 @@
 import { format, isValid, parseISO } from 'date-fns';
-import { CalendarDays, ImageOff, MapPin } from 'lucide-react';
+import { CalendarDays, ImageOff, MapPin, Sparkles } from 'lucide-react';
 
 type Props = {
     event: {
@@ -9,6 +9,8 @@ type Props = {
         start_date?: string;
         end_date?: string;
         location?: string;
+        city?: string;
+        category?: string;
         image_path?: string;
     };
 };
@@ -25,14 +27,14 @@ export const EventCard = ({ event }: Props) => {
     const dateLabel = sameDate
         ? format(startDate, 'MMM d, yyyy')
         : hasValidStartDate && hasValidEndDate
-          ? `${format(startDate, 'MMM d, yyyy')} – ${format(endDate, 'MMM d, yyyy')}`
-          : hasValidStartDate
-            ? format(startDate, 'MMM d, yyyy')
-            : 'Date to be announced';
+            ? `${format(startDate, 'MMM d, yyyy')} – ${format(endDate, 'MMM d, yyyy')}`
+            : hasValidStartDate
+                ? format(startDate, 'MMM d, yyyy')
+                : 'Date to be announced';
 
     const imageUrl = event.image_path
         ? event.image_path.startsWith('http') ||
-          event.image_path.startsWith('/')
+            event.image_path.startsWith('/')
             ? event.image_path
             : `/storage/${event.image_path}`
         : null;
@@ -80,7 +82,16 @@ export const EventCard = ({ event }: Props) => {
                             aria-hidden="true"
                         />
                         <span>
-                            {event.location || 'Location to be announced'}
+                            {event.city}
+                        </span>
+                    </div>
+                    <div className="flex items-start gap-3">
+                        <Sparkles
+                            className="mt-0.5 size-4 shrink-0 text-blue-700"
+                            aria-hidden="true"
+                        />
+                        <span>
+                            {event.category}
                         </span>
                     </div>
                 </div>
