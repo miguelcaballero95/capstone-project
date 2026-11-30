@@ -45,4 +45,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/events/past', [EventController::class, 'past'])
         ->can('create', Event::class)
         ->name('events.past');
+    Route::get('/events/{event}', [EventController::class, 'show'])
+        ->name('events.show');
 });

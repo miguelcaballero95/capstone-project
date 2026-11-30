@@ -104,6 +104,34 @@ class EventController extends Controller
         ]);
     }
 
+    public function show(Event $event): Response
+    {
+        $eventMapped = [
+            'id' => $event->id,
+            'name' => $event->name,
+            'location' => $event->location,
+            'city' => $event->city,
+            'start_date' => $event->start_date,
+            'end_date' => $event->end_date,
+            'description' => $event->description,
+            'image_path' => $event->image_path,
+            'map_path' => $event->map_path,
+            'category' => $event->category,
+            'stands' => $event->stands->map(function ($stand) {
+                return [
+                    'id' => $stand->id,
+                    'label' => $stand->label,
+                    'size' => $stand->size,
+                    'description' => $stand->description,
+                ];
+            })->toArray(),
+        ];
+
+        return inertia('events/show', [
+            'event' => $eventMapped,
+        ]);
+    }
+
     public function create(): Response
     {
         Gate::authorize('create', Event::class);
