@@ -39,6 +39,7 @@ class ApplicationController extends Controller
             'size' => $stand->size,
             'description' => $stand->description,
             'event' => [
+                'id' => $event->id,
                 'name' => $event->name,
                 'start_date' => $startDateFormatted,
                 'end_date' => $endDateFormatted,
