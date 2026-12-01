@@ -143,7 +143,7 @@ export default function EventShowPage({ event }: Props) {
                                             application.
                                         </p>
                                         <a
-                                            href="#"
+                                            href={`/applications/create?stand_id=${stand.id}`}
                                             className={buttonVariants({
                                                 size: "sm",
                                             })}
