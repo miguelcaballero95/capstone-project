@@ -6,6 +6,7 @@ use App\Http\Controllers\PasswordResetLinkController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RegisterUserController;
 use App\Http\Controllers\SessionController;
+use App\Http\Controllers\StandController;
 use App\Models\Event;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -47,4 +48,10 @@ Route::middleware('auth')->group(function () {
         ->name('events.past');
     Route::get('/events/{event}', [EventController::class, 'show'])
         ->name('events.show');
+    Route::get('/applications', [StandController::class, 'index'])
+        ->name('applications.index');
+    Route::get('/applications/create', [StandController::class, 'create'])
+        ->name('applications.create');
+    Route::get('/applications/{stand}', [StandController::class, 'show'])
+        ->name('applications.show');
 });
