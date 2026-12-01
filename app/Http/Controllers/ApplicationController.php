@@ -2,7 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\EventCategory;
 use App\Models\Application;
+use App\Models\Stand;
+use App\OntarioCity;
 use Illuminate\Http\Request;
 use Inertia\Response;
 
@@ -19,9 +22,37 @@ class ApplicationController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create(): Response
+    public function create(Request $request): Response
     {
-        return inertia('applications/create');
+        $stand = Stand::with('event')->findOrFail($request->integer('stand_id'));
+        $event = $stand->event;
+
+        $event = $stand->event;
+        $featuredImageUrl = $event->image_path ? "/storage/$event->image_path" : null;
+        $mapImageUrl = $event->map_path ? "/storage/$event->map_path" : null;
+        $startDateFormatted = $event->start_date->format('F j, Y');
+        $endDateFormatted = $event->end_date->isSameDay($event->start_date) ? null : $event->end_date->format('F j, Y');
+
+        $stand = [
+            'id' => $stand->id,
+            'label' => $stand->label,
+            'size' => $stand->size,
+            'description' => $stand->description,
+            'event' => [
+                'name' => $event->name,
+                'start_date' => $startDateFormatted,
+                'end_date' => $endDateFormatted,
+                'image_path' => $featuredImageUrl,
+                'map_path' => $mapImageUrl,
+                'location' => $event->location,
+                'city' => OntarioCity::tryFrom($event->city)?->label(),
+                'category' => EventCategory::tryFrom($event->category)?->label(),
+            ],
+        ];
+
+        return inertia('applications/create', [
+            'stand' => $stand,
+        ]);
     }
 
     /**
