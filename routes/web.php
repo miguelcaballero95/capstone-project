@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ApplicationController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\NewPasswordController;
 use App\Http\Controllers\PasswordResetLinkController;
@@ -47,4 +48,10 @@ Route::middleware('auth')->group(function () {
         ->name('events.past');
     Route::get('/events/{event}', [EventController::class, 'show'])
         ->name('events.show');
+    Route::get('/applications', [ApplicationController::class, 'index'])
+        ->name('applications.index');
+    Route::get('/applications/create', [ApplicationController::class, 'create'])
+        ->name('applications.create');
+    Route::get('/applications/{application}', [ApplicationController::class, 'show'])
+        ->name('applications.show');
 });
