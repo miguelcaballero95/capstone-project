@@ -106,17 +106,23 @@ class EventController extends Controller
 
     public function show(Event $event): Response
     {
+
+        $featuredImageUrl = $event->image_path ? "/storage/$event->image_path" : null;
+        $mapImageUrl = $event->map_path ? "/storage/$event->map_path" : null;
+        $startDateFormatted = $event->start_date->format('F j, Y');
+        $endDateFormatted = $event->end_date->isSameDay($event->start_date) ? null : $event->end_date->format('F j, Y');
+
         $eventMapped = [
             'id' => $event->id,
             'name' => $event->name,
             'location' => $event->location,
-            'city' => $event->city,
-            'start_date' => $event->start_date,
-            'end_date' => $event->end_date,
+            'city' => OntarioCity::tryFrom($event->city)?->label() ?? $event->city,
+            'start_date' => $startDateFormatted,
+            'end_date' => $endDateFormatted,
             'description' => $event->description,
-            'image_path' => $event->image_path,
-            'map_path' => $event->map_path,
-            'category' => $event->category,
+            'image_path' => $featuredImageUrl,
+            'map_path' => $mapImageUrl,
+            'category' => EventCategory::tryFrom($event->category)?->label() ?? $event->category,
             'stands' => $event->stands->map(function ($stand) {
                 return [
                     'id' => $stand->id,
