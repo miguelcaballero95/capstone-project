@@ -40,9 +40,6 @@ export default function EventShowPage({ event }: Props) {
                 </div>
 
                 <header className="space-y-4">
-                    <h1 className="text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
-                        {event.name}
-                    </h1>
                     <dl className="flex flex-col gap-3 text-slate-600 sm:flex-row sm:flex-wrap sm:gap-x-8">
                         <div className="flex items-center gap-2">
                             <dt className="sr-only">Date</dt>
@@ -82,16 +79,19 @@ export default function EventShowPage({ event }: Props) {
             <div className="space-y-4">
                 <Link
                     href="/events"
-                    className={buttonVariants({ size: "sm", variant: "ghost" })}
+                    className={
+                        buttonVariants({ size: "sm", variant: "ghost" }) +
+                        " text-primary"
+                    }
                 >
                     <ArrowLeft aria-hidden="true" />
                     Back to events
                 </Link>
+                <h1 className="text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
+                    {event.name}
+                </h1>
                 {event.description && (
                     <section className="space-y-3">
-                        <h2 className="text-xl font-extrabold tracking-tight text-slate-950">
-                            About this event
-                        </h2>
                         <p className="max-w-prose leading-7 whitespace-pre-line text-slate-600">
                             {event.description}
                         </p>
