@@ -1,7 +1,7 @@
 import { store } from "@/actions/App/Http/Controllers/PasswordResetLinkController";
+import { AuthHeader } from "@/components/auth/auth-header";
 import { FormField } from "@/components/shared/form-field";
 import { SuccessCard } from "@/components/shared/success-card";
-import { AuthHeader } from "@/pages/auth/_components/auth-header";
 import { Form, Link } from "@inertiajs/react";
 
 interface Props {

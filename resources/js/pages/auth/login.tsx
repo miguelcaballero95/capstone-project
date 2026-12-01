@@ -1,5 +1,5 @@
+import { AuthHeader } from "@/components/auth/auth-header";
 import { FormField } from "@/components/shared/form-field";
-import { AuthHeader } from "@/pages/auth/_components/auth-header";
 import { Form, Link } from "@inertiajs/react";
 
 interface Props {
