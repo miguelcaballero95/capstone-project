@@ -13,7 +13,7 @@ use Inertia\Inertia;
 
 Route::get('/', fn () => auth()->check()
     ? redirect()->route('events.index')
-    : Inertia::render('home'));
+    : Inertia::render('home/index'))->name('home');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [SessionController::class, 'create'])->name('login');

@@ -1,4 +1,4 @@
-import { Button } from '@/components/ui/button';
+import { Button } from "@/components/ui/button";
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -6,25 +6,25 @@ import {
     DropdownMenuItem,
     DropdownMenuSeparator,
     DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
-import { Link, usePage } from '@inertiajs/react';
-import clsx from 'clsx';
-import { CircleUser, LogOutIcon, Menu, SettingsIcon, X } from 'lucide-react';
-import { useState } from 'react';
-import { MobileMenu } from './mobile-menu';
+} from "@/components/ui/dropdown-menu";
+import { Link, usePage } from "@inertiajs/react";
+import clsx from "clsx";
+import { CircleUser, LogOutIcon, Menu, SettingsIcon, X } from "lucide-react";
+import { useState } from "react";
+import { MobileMenu } from "./mobile-menu";
 
 export const SiteHeader = () => {
     const { auth } = usePage().props;
-    const isOrganizer = auth.user.role === 'organizer';
+    const isOrganizer = auth.user.role === "organizer";
 
     const paths = [
         {
-            path: '/events',
-            label: isOrganizer ? 'My Events' : 'Upcoming Events',
+            path: "/events",
+            label: isOrganizer ? "My Events" : "Upcoming Events",
         },
         {
-            path: '/applications',
-            label: isOrganizer ? 'Applications' : 'My Applications',
+            path: "/applications",
+            label: isOrganizer ? "Applications" : "My Applications",
         },
     ];
 
@@ -45,12 +45,12 @@ export const SiteHeader = () => {
                     <Menu
                         size={28}
                         onClick={() => setIsMobileMenuOpen(true)}
-                        style={{ display: isMobileMenuOpen ? 'none' : 'block' }}
+                        style={{ display: isMobileMenuOpen ? "none" : "block" }}
                     />
                     <X
                         size={28}
                         onClick={() => setIsMobileMenuOpen(false)}
-                        style={{ display: isMobileMenuOpen ? 'block' : 'none' }}
+                        style={{ display: isMobileMenuOpen ? "block" : "none" }}
                     />
                 </button>
                 <div className="hidden items-center gap-4 text-base font-semibold text-slate-600 md:flex md:gap-8">
