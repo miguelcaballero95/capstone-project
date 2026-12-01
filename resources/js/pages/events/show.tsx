@@ -116,7 +116,7 @@ export default function EventShowPage({ event }: Props) {
                             {stands.map((stand) => (
                                 <li
                                     key={stand.id}
-                                    className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+                                    className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
                                 >
                                     <div className="flex items-start justify-between gap-3">
                                         <h3 className="font-bold text-slate-950">
@@ -137,6 +137,20 @@ export default function EventShowPage({ event }: Props) {
                                             {stand.description}
                                         </p>
                                     )}
+                                    <div className="mt-4 flex flex-col gap-2 border-t border-slate-100 pt-4">
+                                        <p className="text-sm text-slate-600">
+                                            Interested in this stand? Send your
+                                            application.
+                                        </p>
+                                        <a
+                                            href="#"
+                                            className={buttonVariants({
+                                                size: "sm",
+                                            })}
+                                        >
+                                            Apply for this stand
+                                        </a>
+                                    </div>
                                 </li>
                             ))}
                         </ul>
