@@ -20,12 +20,14 @@ export default function HomePage() {
                         <Link
                             href="/login"
                             className="px-2 text-sm font-semibold text-gray-600 md:px-4"
+                            data-test="header-login-link"
                         >
                             Log in
                         </Link>
                         <Link
                             href="/register"
                             className="bg-primary rounded-xl px-3 py-2 text-sm font-semibold text-white shadow-lg md:px-5 md:py-2.5"
+                            data-test="header-register-link"
                         >
                             Register
                         </Link>

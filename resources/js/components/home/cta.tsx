@@ -1,5 +1,5 @@
-import { Link } from '@inertiajs/react';
-import { ArrowRight, CheckCircle2, LockKeyhole, Zap } from 'lucide-react';
+import { Link } from "@inertiajs/react";
+import { ArrowRight, CheckCircle2, LockKeyhole, Zap } from "lucide-react";
 
 export const Cta = () => {
     return (
@@ -17,6 +17,7 @@ export const Cta = () => {
                         <Link
                             href="/register"
                             className="text-primary inline-flex w-full items-center justify-center gap-4 rounded-xl bg-white px-7 py-3.5 text-sm font-bold shadow-lg transition hover:bg-white/95 md:gap-2.5"
+                            data-test="cta-register-link"
                         >
                             Get Started <ArrowRight size={20} />
                         </Link>

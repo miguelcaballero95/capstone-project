@@ -21,6 +21,7 @@ export const Hero = () => {
                     <Link
                         href="/register"
                         className="bg-primary flex w-full items-center justify-center gap-4 rounded-xl px-7 py-3.5 text-sm font-bold text-white shadow-xl transition hover:-translate-y-0.5 sm:w-auto md:gap-2.5 md:text-base"
+                        data-test="hero-register-link"
                     >
                         Get Started <ArrowRight size={18} />
                     </Link>
