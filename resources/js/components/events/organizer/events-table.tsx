@@ -1,7 +1,7 @@
 import { buttonVariants } from '@/components/ui/button';
+import { formatDate, imageSrc } from '@/lib/utils';
 import { EventType } from '@/types/event';
 import { Link } from '@inertiajs/react';
-import { format, isValid, parseISO } from 'date-fns';
 import { CalendarDays, ImageOff, MapPin, Pencil } from 'lucide-react';
 
 type Props = {
@@ -28,30 +28,10 @@ export const OrganizerEventsTable = ({ events }: Props) => {
                     </thead>
                     <tbody className="divide-y divide-slate-200">
                         {events.map((event) => {
-                            const startDate = event.start_date
-                                ? parseISO(event.start_date)
-                                : null;
-                            const endDate = event.end_date
-                                ? parseISO(event.end_date)
-                                : null;
-                            const hasValidStartDate =
-                                startDate && isValid(startDate);
-                            const hasValidEndDate = endDate && isValid(endDate);
-                            const sameDate =
-                                hasValidStartDate &&
-                                hasValidEndDate &&
-                                format(startDate, 'yyyy-MM-dd') ===
-                                    format(endDate, 'yyyy-MM-dd');
-                            const dateLabel = sameDate
-                                ? format(startDate, 'MMM d, yyyy')
-                                : hasValidStartDate && hasValidEndDate
-                                  ? `${format(startDate, 'MMM d, yyyy')} – ${format(endDate, 'MMM d, yyyy')}`
-                                  : hasValidStartDate
-                                    ? format(startDate, 'MMM d, yyyy')
-                                    : 'Date to be announced';
-                            const imageUrl = event.image_path
-                                ? `/storage/${event.image_path}`
-                                : null;
+                            const dates = formatDate(
+                                event.start_date,
+                                event.end_date,
+                            );
 
                             return (
                                 <tr
@@ -60,9 +40,11 @@ export const OrganizerEventsTable = ({ events }: Props) => {
                                 >
                                     <td className="px-5 py-4">
                                         <div className="flex size-16 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-linear-to-br from-blue-100 via-indigo-50 to-slate-100">
-                                            {imageUrl ? (
+                                            {event.image_path ? (
                                                 <img
-                                                    src={imageUrl}
+                                                    src={imageSrc(
+                                                        event.image_path,
+                                                    )}
                                                     alt={
                                                         event.name
                                                             ? `${event.name} cover`
@@ -100,7 +82,7 @@ export const OrganizerEventsTable = ({ events }: Props) => {
                                                 className="mt-0.5 size-4 shrink-0 text-blue-700"
                                                 aria-hidden="true"
                                             />
-                                            <span>{dateLabel}</span>
+                                            <span>{dates}</span>
                                         </div>
                                     </td>
                                     <td className="px-5 py-4">
