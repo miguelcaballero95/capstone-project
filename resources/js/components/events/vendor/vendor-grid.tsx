@@ -1,5 +1,5 @@
-import { EventType } from '@/types/event';
-import { EventCard } from './event-card';
+import { EventType } from "@/types/event";
+import { EventCard } from "./event-card";
 
 type Props = {
     events: EventType[];

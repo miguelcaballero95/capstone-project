@@ -22,6 +22,8 @@ export type EventCategoryType = {
     label: string;
 };
 
+export type CityType = EventCategoryType;
+
 export type Stand = {
     id: number;
     label: string;
