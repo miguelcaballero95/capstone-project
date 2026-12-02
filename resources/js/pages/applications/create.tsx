@@ -1,8 +1,8 @@
-import { buttonVariants } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { EventType, Stand } from "@/types/event";
-import { Form, Link } from "@inertiajs/react";
+import { buttonVariants } from '@/components/ui/button';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+import { EventType, Stand } from '@/types/event';
+import { Form, Link } from '@inertiajs/react';
 import {
     ArrowLeft,
     CalendarDays,
@@ -12,7 +12,7 @@ import {
     Send,
     Store,
     Tag,
-} from "lucide-react";
+} from 'lucide-react';
 
 type Props = {
     stand: Stand & {
@@ -22,7 +22,7 @@ type Props = {
 
 export default function CreateApplicationPage({ stand }: Props) {
     const { event } = stand;
-    const place = [event.location, event.city].filter(Boolean).join(", ");
+    const place = [event.location, event.city].filter(Boolean).join(', ');
 
     return (
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[380px_1fr] lg:items-start">
@@ -98,8 +98,8 @@ export default function CreateApplicationPage({ stand }: Props) {
                 <Link
                     href={`/events/${event.id}`}
                     className={
-                        buttonVariants({ size: "sm", variant: "ghost" }) +
-                        " text-primary"
+                        buttonVariants({ size: 'sm', variant: 'ghost' }) +
+                        ' text-primary'
                     }
                 >
                     <ArrowLeft aria-hidden="true" />
@@ -177,7 +177,7 @@ export default function CreateApplicationPage({ stand }: Props) {
                                         className="min-h-40 bg-white"
                                     />
                                     {errors.message && (
-                                        <p className="text-sm font-medium text-destructive">
+                                        <p className="text-destructive text-sm font-medium">
                                             {errors.message}
                                         </p>
                                     )}

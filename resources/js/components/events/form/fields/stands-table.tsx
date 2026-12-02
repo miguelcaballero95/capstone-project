@@ -1,7 +1,7 @@
-import { Button } from "@/components/ui/button";
-import type { Stand } from "@/hooks/use-stands";
-import { Pencil, Store, Trash2 } from "lucide-react";
-import { Fragment } from "react";
+import { Button } from '@/components/ui/button';
+import type { Stand } from '@/hooks/use-stands';
+import { Pencil, Store, Trash2 } from 'lucide-react';
+import { Fragment } from 'react';
 
 interface Props {
     stands: Stand[];
@@ -39,7 +39,7 @@ export const StandsTable = ({ stands, errors, onEdit, onRemove }: Props) => {
                 <tbody className="divide-y divide-slate-200">
                     {stands.map((stand, index) => {
                         const fieldErrors = (
-                            ["label", "size", "description"] as const
+                            ['label', 'size', 'description'] as const
                         )
                             .map(
                                 (field) =>
@@ -57,10 +57,10 @@ export const StandsTable = ({ stands, errors, onEdit, onRemove }: Props) => {
                                         {stand.label}
                                     </td>
                                     <td className="px-4 py-3 text-slate-600">
-                                        {stand.size || "—"}
+                                        {stand.size || '—'}
                                     </td>
                                     <td className="px-4 py-3 text-slate-600">
-                                        {stand.description || "—"}
+                                        {stand.description || '—'}
                                     </td>
                                     <td className="px-4 py-3">
                                         <div className="flex justify-end gap-1">

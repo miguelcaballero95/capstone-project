@@ -1,15 +1,15 @@
-import { Form, Link } from '@inertiajs/react';
-import { Search, SlidersHorizontal } from 'lucide-react';
-import { Button, buttonVariants } from '../ui/button';
-import { Field, FieldLabel } from '../ui/field';
-import { Input } from '../ui/input';
+import { Button, buttonVariants } from '@/components/ui/button';
+import { Field, FieldLabel } from '@/components/ui/field';
+import { Input } from '@/components/ui/input';
 import {
     Select,
     SelectContent,
     SelectItem,
     SelectTrigger,
     SelectValue,
-} from '../ui/select';
+} from '@/components/ui/select';
+import { Form, Link } from '@inertiajs/react';
+import { Search, SlidersHorizontal } from 'lucide-react';
 
 type Props = {
     categories: { value: string; label: string }[];

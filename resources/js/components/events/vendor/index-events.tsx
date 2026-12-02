@@ -1,7 +1,8 @@
-import { CityType, EventCategoryType, EventType } from "@/types/event";
-import { EmptyEvents } from "../empty-events";
-import { EventFilters } from "./event-filters";
-import { VendorGrid } from "./vendor-grid";
+import { CityType, EventCategoryType, EventType } from '@/types/event';
+import { EmptyEvents } from '../empty-events';
+
+import { EventFilters } from './event-filters';
+import { VendorGrid } from './vendor-grid';
 
 type Props = {
     events: EventType[];
@@ -20,10 +21,13 @@ export const VendorIndexEvents = (params: Props) => {
         selectedCity,
         search,
     } = params;
+
     return (
-        <div>
+        <div className="space-y-8">
             <div className="flex items-end justify-between">
-                <h1 className="text-2xl font-bold tracking-tight">My Events</h1>
+                <h1 className="text-2xl font-bold tracking-tight">
+                    Upcoming Events
+                </h1>
             </div>
             <EventFilters
                 categories={categories}

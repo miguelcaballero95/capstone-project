@@ -1,10 +1,10 @@
-import { Button } from "@/components/ui/button";
-import { Field, FieldLabel } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Plus } from "lucide-react";
-import type { KeyboardEvent } from "react";
-import type { StandDraft } from "../../../../hooks/use-stands";
+import { Button } from '@/components/ui/button';
+import { Field, FieldLabel } from '@/components/ui/field';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Plus } from 'lucide-react';
+import type { KeyboardEvent } from 'react';
+import type { StandDraft } from '../../../../hooks/use-stands';
 
 interface Props {
     draft: StandDraft;
@@ -20,7 +20,7 @@ export const StandForm = ({
     onSave,
 }: Props) => {
     const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
-        if (event.key === "Enter") {
+        if (event.key === 'Enter') {
             event.preventDefault();
             onSave();
         }
@@ -37,7 +37,7 @@ export const StandForm = ({
                         className="bg-white"
                         value={draft.label}
                         onChange={(event) =>
-                            onDraftChange("label", event.target.value)
+                            onDraftChange('label', event.target.value)
                         }
                         onKeyDown={handleKeyDown}
                     />
@@ -50,7 +50,7 @@ export const StandForm = ({
                         className="bg-white"
                         value={draft.size}
                         onChange={(event) =>
-                            onDraftChange("size", event.target.value)
+                            onDraftChange('size', event.target.value)
                         }
                         onKeyDown={handleKeyDown}
                     />
@@ -66,7 +66,7 @@ export const StandForm = ({
                     className="bg-white"
                     value={draft.description}
                     onChange={(event) =>
-                        onDraftChange("description", event.target.value)
+                        onDraftChange('description', event.target.value)
                     }
                 />
             </Field>
@@ -77,7 +77,7 @@ export const StandForm = ({
                     disabled={!draft.label.trim()}
                 >
                     {isEditing ? (
-                        "Update stand"
+                        'Update stand'
                     ) : (
                         <>
                             <Plus data-icon="inline-start" />

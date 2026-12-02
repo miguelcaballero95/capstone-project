@@ -1,5 +1,5 @@
-import { SiteHeader } from "@/components/shared/header/site-header";
-import { PropsWithChildren } from "react";
+import { SiteHeader } from '@/components/shared/header/site-header';
+import { PropsWithChildren } from 'react';
 
 export default function AppLayout({ children }: PropsWithChildren) {
     return (

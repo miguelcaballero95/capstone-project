@@ -1,12 +1,12 @@
-import { StandForm } from "@/components/events/form/fields/stand-form";
-import { StandsTable } from "@/components/events/form/fields/stands-table";
-import { FormSection } from "@/components/shared/form-section";
-import { useStands } from "@/hooks/use-stands";
-import type { EventType } from "@/types/event";
-import { LayoutGrid } from "lucide-react";
+import { StandForm } from '@/components/events/form/fields/stand-form';
+import { StandsTable } from '@/components/events/form/fields/stands-table';
+import { FormSection } from '@/components/shared/form-section';
+import { useStands } from '@/hooks/use-stands';
+import type { EventType } from '@/types/event';
+import { LayoutGrid } from 'lucide-react';
 
 interface Props {
-    initialStands?: EventType["stands"];
+    initialStands?: EventType['stands'];
     errors: Record<string, string>;
 }
 

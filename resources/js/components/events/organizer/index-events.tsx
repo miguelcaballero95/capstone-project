@@ -1,9 +1,9 @@
-import { buttonVariants } from "@/components/ui/button";
-import { EventType } from "@/types/event";
-import { Link } from "@inertiajs/react";
-import { Check } from "lucide-react";
-import { EmptyEvents } from "../empty-events";
-import { OrganizerEventsTable } from "./events-table";
+import { buttonVariants } from '@/components/ui/button';
+import { EventType } from '@/types/event';
+import { Link } from '@inertiajs/react';
+import { Check } from 'lucide-react';
+import { EmptyEvents } from '../empty-events';
+import { OrganizerEventsTable } from './events-table';
 
 type Props = {
     events: EventType[];
@@ -35,7 +35,7 @@ export const OrganizerIndexEvents = ({ events, success }: Props) => {
                     <OrganizerEventsTable events={events} />
                     <div className="mt-8">
                         <Link
-                            className={buttonVariants({ variant: "link" })}
+                            className={buttonVariants({ variant: 'link' })}
                             href="/events/past"
                         >
                             View Past Events

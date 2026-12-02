@@ -1,8 +1,8 @@
-import { Benefits } from "@/components/home/benefits";
-import { Cta } from "@/components/home/cta";
-import { Flow } from "@/components/home/flow";
-import { Hero } from "@/components/home/hero";
-import { Link } from "@inertiajs/react";
+import { Benefits } from '@/components/home/benefits';
+import { Cta } from '@/components/home/cta';
+import { Flow } from '@/components/home/flow';
+import { Hero } from '@/components/home/hero';
+import { Link } from '@inertiajs/react';
 
 export default function HomePage() {
     return (

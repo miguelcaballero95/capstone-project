@@ -30,8 +30,8 @@ class ApplicationController extends Controller
         $event = $stand->event;
         $featuredImageUrl = $event->image_path ? "/storage/$event->image_path" : null;
         $mapImageUrl = $event->map_path ? "/storage/$event->map_path" : null;
-        $startDateFormatted = $event->start_date->format('F j, Y');
-        $endDateFormatted = $event->end_date->isSameDay($event->start_date) ? null : $event->end_date->format('F j, Y');
+        $startDateFormatted = $event->start_date;
+        $endDateFormatted = $event->end_date;
 
         $stand = [
             'id' => $stand->id,

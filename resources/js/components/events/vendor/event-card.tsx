@@ -1,6 +1,6 @@
-import { Link } from "@inertiajs/react";
-import { format, isValid, parseISO } from "date-fns";
-import { CalendarDays, ImageOff, MapPin, Sparkles } from "lucide-react";
+import { Link } from '@inertiajs/react';
+import { format, isValid, parseISO } from 'date-fns';
+import { CalendarDays, ImageOff, MapPin, Sparkles } from 'lucide-react';
 
 type Props = {
     event: {
@@ -24,18 +24,18 @@ export const EventCard = ({ event }: Props) => {
     const sameDate =
         hasValidStartDate &&
         hasValidEndDate &&
-        format(startDate, "yyyy-MM-dd") === format(endDate, "yyyy-MM-dd");
+        format(startDate, 'yyyy-MM-dd') === format(endDate, 'yyyy-MM-dd');
     const dateLabel = sameDate
-        ? format(startDate, "MMM d, yyyy")
+        ? format(startDate, 'MMM d, yyyy')
         : hasValidStartDate && hasValidEndDate
-          ? `${format(startDate, "MMM d, yyyy")} – ${format(endDate, "MMM d, yyyy")}`
+          ? `${format(startDate, 'MMM d, yyyy')} – ${format(endDate, 'MMM d, yyyy')}`
           : hasValidStartDate
-            ? format(startDate, "MMM d, yyyy")
-            : "Date to be announced";
+            ? format(startDate, 'MMM d, yyyy')
+            : 'Date to be announced';
 
     const imageUrl = event.image_path
-        ? event.image_path.startsWith("http") ||
-          event.image_path.startsWith("/")
+        ? event.image_path.startsWith('http') ||
+          event.image_path.startsWith('/')
             ? event.image_path
             : `/storage/${event.image_path}`
         : null;
@@ -46,7 +46,7 @@ export const EventCard = ({ event }: Props) => {
                 {imageUrl ? (
                     <img
                         src={imageUrl}
-                        alt={event.name ? `${event.name} cover` : "Event cover"}
+                        alt={event.name ? `${event.name} cover` : 'Event cover'}
                         className="size-full object-cover transition duration-500 group-hover:scale-105"
                     />
                 ) : (

@@ -1,7 +1,7 @@
-import { OrganizerTable } from "@/components/events/organizer/events-table";
-import { buttonVariants } from "@/components/ui/button";
-import { EventType } from "@/types/event";
-import { Link } from "@inertiajs/react";
+import { OrganizerEventsTable } from '@/components/events/organizer/events-table';
+import { buttonVariants } from '@/components/ui/button';
+import { EventType } from '@/types/event';
+import { Link } from '@inertiajs/react';
 
 type Props = {
     events: EventType[];
@@ -16,14 +16,14 @@ export default function PastEventsPage({ events }: Props) {
                 </h1>
                 <Link
                     className={
-                        buttonVariants({ variant: "link" }) + " ml-0 pl-0"
+                        buttonVariants({ variant: 'link' }) + ' ml-0 pl-0'
                     }
                     href="/events"
                 >
                     Go to Upcoming Events
                 </Link>
             </div>
-            <OrganizerTable events={events} />
+            <OrganizerEventsTable events={events} />
         </div>
     );
 }

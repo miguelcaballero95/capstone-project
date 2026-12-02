@@ -20,16 +20,28 @@ class EventController extends Controller
     public function index(Request $request): Response
     {
         $user = Auth::user();
+        $events = [];
 
-        $category = $request->query('category');
-        $city = $request->query('city');
-        $search = $request->query('search');
+        // If the user is an organizer, fetch their events
+        if ($user->role === 'organizer') {
+            $events = $user->events()
+                ->where('end_date', '>=', now())
+                ->orderBy('start_date', 'asc')
+                ->get();
 
-        $upcomingEvents = $user->role === 'organizer' ? $user->events()
-            ->where('end_date', '>=', now())
-            ->orderBy('start_date', 'asc')
-            ->get()
-            : Event::where('end_date', '>=', now())
+            $response = [
+                'events' => $events,
+                'success' => session('success'),
+            ];
+
+        } else {
+
+            // Getting filters and search params from the request
+            $category = $request->query('category');
+            $city = $request->query('city');
+            $search = $request->query('search');
+
+            $events = Event::where('end_date', '>=', now())
                 ->when($category, function ($query) use ($category) {
                     $query->where('category', $category);
                 })
@@ -45,36 +57,23 @@ class EventController extends Controller
                 ->orderBy('start_date', 'asc')
                 ->get();
 
-        $events = array_map(function ($event) {
-            return [
-                'id' => $event['id'],
-                'name' => $event['name'],
-                'location' => $event['location'],
-                'city' => OntarioCity::tryFrom($event['city'])?->label() ?? $event['city'],
-                'category' => EventCategory::tryFrom($event['category'])?->label() ?? $event['category'],
-                'start_date' => $event['start_date'],
-                'end_date' => $event['end_date'],
-                'description' => $event['description'],
-                'image_path' => $event['image_path'],
+            $response = [
+                'events' => $events,
+                'categories' => array_map(fn ($category) => [
+                    'value' => $category->value,
+                    'label' => $category->label()], EventCategory::cases()
+                ),
+                'cities' => array_map(fn ($city) => [
+                    'value' => $city->value,
+                    'label' => $city->label()], OntarioCity::cases()
+                ),
+                'selectedCategory' => $category,
+                'selectedCity' => $city,
+                'search' => $search,
             ];
-        }, $upcomingEvents->toArray());
+        }
 
-        return inertia('events/index', [
-            'events' => $events,
-            'success' => session('success'),
-            'categories' => array_map(fn ($category) => [
-                'value' => $category->value,
-                'label' => $category->label()], EventCategory::cases()
-            ),
-            'cities' => array_map(fn ($city) => [
-                'value' => $city->value,
-                'label' => $city->label()], OntarioCity::cases()
-            ),
-            'selectedCategory' => $category,
-            'selectedCity' => $city,
-            'search' => $search,
-
-        ]);
+        return inertia('events/index', $response);
     }
 
     public function past(): Response
@@ -109,8 +108,8 @@ class EventController extends Controller
 
         $featuredImageUrl = $event->image_path ? "/storage/$event->image_path" : null;
         $mapImageUrl = $event->map_path ? "/storage/$event->map_path" : null;
-        $startDateFormatted = $event->start_date->format('F j, Y');
-        $endDateFormatted = $event->end_date->isSameDay($event->start_date) ? null : $event->end_date->format('F j, Y');
+        $startDateFormatted = $event->start_date;
+        $endDateFormatted = $event->end_date;
 
         $eventMapped = [
             'id' => $event->id,

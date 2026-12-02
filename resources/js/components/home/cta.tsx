@@ -1,5 +1,5 @@
-import { Link } from "@inertiajs/react";
-import { ArrowRight, CheckCircle2, LockKeyhole, Zap } from "lucide-react";
+import { Link } from '@inertiajs/react';
+import { ArrowRight, CheckCircle2, LockKeyhole, Zap } from 'lucide-react';
 
 export const Cta = () => {
     return (
