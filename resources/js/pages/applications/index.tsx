@@ -147,7 +147,7 @@ export default function IndexApplicationPage({ applications }: Props) {
                                             </span>
                                         </td>
                                         <td className="text-muted-foreground px-6 py-4 whitespace-nowrap">
-                                            {application.created_at}
+                                            {application.submitted_at}
                                         </td>
                                         <td className="px-6 py-4 text-right">
                                             <a

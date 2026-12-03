@@ -19,9 +19,32 @@ class ApplicationController extends Controller
      */
     public function index(): Response
     {
+        $applications = Auth::user()->applications()->get();
+        $response = [];
+
+        foreach ($applications as $application) {
+            $response[] = [
+                'id' => $application->id,
+                'stand_id' => $application->stand_id,
+                'user_id' => $application->user_id,
+                'message' => $application->message,
+                'status' => $application->status,
+                'submitted_at' => $application->created_at,
+                'stand' => [
+                    'id' => $application->stand->id,
+                    'label' => $application->stand->label,
+                    'size' => $application->stand->size,
+                    'description' => $application->stand->description,
+                ],
+                'event' => [
+                    'id' => $application->stand->event->id,
+                    'name' => $application->stand->event->name,
+                ],
+            ];
+        }
 
         return inertia('applications/index', [
-            'applications' => [],
+            'applications' => $response,
         ]);
     }
 
