@@ -6,7 +6,9 @@ use App\EventCategory;
 use App\Models\Application;
 use App\Models\Stand;
 use App\OntarioCity;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 use Inertia\Response;
 
@@ -62,7 +64,7 @@ class ApplicationController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request): void
+    public function store(Request $request): RedirectResponse
     {
         Gate::authorize('create', Application::class);
 
@@ -71,7 +73,9 @@ class ApplicationController extends Controller
             'message' => 'required|string|max:1000',
         ]);
 
-        dd($validatedData);
+        Auth::user()->applications()->create($validatedData);
+
+        return redirect()->route('applications.index');
     }
 
     /**
