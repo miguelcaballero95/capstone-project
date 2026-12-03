@@ -30,3 +30,12 @@ export type Stand = {
     size: string;
     description: string;
 };
+
+export type ApplicationType = {
+    id: number;
+    stand_id: number;
+    user_id: number;
+    message: string;
+    status: "pending" | "approved" | "rejected";
+    created_at: string;
+};

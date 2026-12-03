@@ -19,7 +19,9 @@ class ApplicationController extends Controller
      */
     public function index(): Response
     {
-        return inertia('applications/index');
+        return inertia('applications/index', [
+            'applications' => [],
+        ]);
     }
 
     /**
