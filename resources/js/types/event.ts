@@ -33,6 +33,11 @@ export type Stand = {
 
 export type ApplicationType = {
     id: number;
+    event: {
+        id: number;
+        name: string;
+    };
+    stand: Stand;
     stand_id: number;
     user_id: number;
     message: string;
