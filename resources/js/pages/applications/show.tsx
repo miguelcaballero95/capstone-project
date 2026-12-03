@@ -1,9 +1,10 @@
 import { index } from "@/actions/App/Http/Controllers/ApplicationController";
 import { show as showEvent } from "@/actions/App/Http/Controllers/EventController";
+import { buttonVariants } from "@/components/ui/button";
 import { formatDate } from "@/lib/utils";
 import { ApplicationType } from "@/types/event";
 import { Link } from "@inertiajs/react";
-import { ArrowLeftIcon, PencilIcon, Trash2Icon } from "lucide-react";
+import { ArrowLeftIcon, InfoIcon, PencilIcon, Trash2Icon } from "lucide-react";
 
 type Props = {
     application: ApplicationType;
@@ -30,24 +31,24 @@ const statusStyles: Record<
     },
 };
 
-const actionClasses =
-    "border-border text-muted-foreground hover:bg-muted focus-visible:ring-ring inline-flex size-10 items-center justify-center rounded-xl border transition-colors focus-visible:ring-2 focus-visible:outline-none";
-
 export default function ShowApplicationPage({ application }: Props) {
     const status = statusStyles[application.status];
 
     return (
-        <div className="">
+        <div className="space-y-8">
             <Link
                 href={index()}
-                className="text-muted-foreground hover:text-foreground focus-visible:ring-ring mb-6 inline-flex items-center gap-1.5 rounded text-sm transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                className={
+                    buttonVariants({ size: "sm", variant: "ghost" }) +
+                    " text-primary"
+                }
             >
-                <ArrowLeftIcon aria-hidden="true" className="size-4" />
-                My applications
+                <ArrowLeftIcon aria-hidden="true" />
+                Back to my applications
             </Link>
 
-            <header className="mb-8 flex items-start justify-between gap-4">
-                <div>
+            <header className="flex items-start justify-between gap-4">
+                <div className="space-y-3">
                     <span
                         className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset ${status.badge}`}
                     >
@@ -57,10 +58,10 @@ export default function ShowApplicationPage({ application }: Props) {
                         />
                         {status.label}
                     </span>
-                    <h1 className="mt-3 text-3xl font-bold tracking-tight text-balance">
+                    <h1 className="text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
                         <Link
                             href={showEvent(application.event.id)}
-                            className="focus-visible:ring-ring rounded underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:outline-none"
+                            className="underline-offset-4 hover:underline"
                         >
                             {application.event.name}
                         </Link>
@@ -73,38 +74,66 @@ export default function ShowApplicationPage({ application }: Props) {
                             href="#"
                             aria-label="Edit application"
                             title="Edit application"
-                            className={actionClasses}
+                            className={buttonVariants({
+                                variant: "outline",
+                                size: "icon-lg",
+                            })}
                         >
-                            <PencilIcon aria-hidden="true" className="size-4" />
+                            <PencilIcon aria-hidden="true" />
                         </Link>
                         <Link
                             href="#"
                             aria-label="Delete application"
                             title="Delete application"
-                            className={`${actionClasses} hover:border-red-200 hover:bg-red-50 hover:text-red-700`}
+                            className={buttonVariants({
+                                variant: "destructive",
+                                size: "icon-lg",
+                            })}
                         >
-                            <Trash2Icon aria-hidden="true" className="size-4" />
+                            <Trash2Icon aria-hidden="true" />
                         </Link>
                     </div>
                 )}
             </header>
 
-            <dl className="border-border divide-border divide-y rounded-2xl border">
+            {application.status === "approved" && (
+                <div
+                    role="note"
+                    className="flex items-start gap-3 rounded-2xl border border-blue-100 bg-blue-50 p-4 text-sm leading-6 text-slate-700"
+                >
+                    <InfoIcon
+                        aria-hidden="true"
+                        className="mt-0.5 size-4 shrink-0 text-blue-700"
+                    />
+                    <p>
+                        If you have a question or want to change or cancel the
+                        application, contact the organizer directly.
+                    </p>
+                </div>
+            )}
+
+            <dl className="divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
                 <div className="grid gap-1 px-6 py-5 sm:grid-cols-[10rem_1fr] sm:gap-6">
-                    <dt className="text-muted-foreground text-sm">Stand</dt>
-                    <dd className="text-lg font-semibold">
+                    <dt className="text-sm font-semibold text-slate-500">
+                        Stand
+                    </dt>
+                    <dd className="font-bold text-slate-950">
                         {application.stand.label}
                     </dd>
                 </div>
                 <div className="grid gap-1 px-6 py-5 sm:grid-cols-[10rem_1fr] sm:gap-6">
-                    <dt className="text-muted-foreground text-sm">Submitted</dt>
-                    <dd>{formatDate(application.submitted_at)}</dd>
+                    <dt className="text-sm font-semibold text-slate-500">
+                        Submitted
+                    </dt>
+                    <dd className="text-slate-600">
+                        {formatDate(application.submitted_at)}
+                    </dd>
                 </div>
                 <div className="grid gap-1 px-6 py-5 sm:grid-cols-[10rem_1fr] sm:gap-6">
-                    <dt className="text-muted-foreground text-sm">
+                    <dt className="text-sm font-semibold text-slate-500">
                         Your message
                     </dt>
-                    <dd className="leading-relaxed whitespace-pre-line">
+                    <dd className="max-w-prose leading-7 whitespace-pre-line text-slate-600">
                         {application.message}
                     </dd>
                 </div>
