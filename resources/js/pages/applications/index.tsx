@@ -1,5 +1,6 @@
 import { show } from "@/actions/App/Http/Controllers/ApplicationController";
 import { index } from "@/actions/App/Http/Controllers/EventController";
+import { formatDate } from "@/lib/utils";
 import { ApplicationType } from "@/types/event";
 import { Link } from "@inertiajs/react";
 
@@ -148,7 +149,9 @@ export default function IndexApplicationPage({ applications }: Props) {
                                             </span>
                                         </td>
                                         <td className="text-muted-foreground px-6 py-4 whitespace-nowrap">
-                                            {application.submitted_at}
+                                            {formatDate(
+                                                application.submitted_at,
+                                            )}
                                         </td>
                                         <td className="px-6 py-4 text-right">
                                             <Link
