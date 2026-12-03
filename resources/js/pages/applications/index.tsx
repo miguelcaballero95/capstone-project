@@ -1,3 +1,4 @@
+import { show } from "@/actions/App/Http/Controllers/ApplicationController";
 import { index } from "@/actions/App/Http/Controllers/EventController";
 import { ApplicationType } from "@/types/event";
 import { Link } from "@inertiajs/react";
@@ -119,20 +120,20 @@ export default function IndexApplicationPage({ applications }: Props) {
                                         className="hover:bg-muted/40 transition-colors"
                                     >
                                         <td className="px-6 py-4">
-                                            <a
-                                                href="#"
+                                            <Link
+                                                href={show(application.id)}
                                                 className="focus-visible:ring-ring rounded font-semibold hover:underline focus-visible:ring-2 focus-visible:outline-none"
                                             >
                                                 {application.event.name}
-                                            </a>
+                                            </Link>
                                             <div className="mt-0.5">
-                                                <a
-                                                    href="#"
+                                                <Link
+                                                    href={show(application.id)}
                                                     className="text-muted-foreground focus-visible:ring-ring rounded hover:underline focus-visible:ring-2 focus-visible:outline-none"
                                                 >
                                                     Stand{" "}
                                                     {application.stand.label}
-                                                </a>
+                                                </Link>
                                             </div>
                                         </td>
                                         <td className="px-6 py-4">
@@ -150,12 +151,12 @@ export default function IndexApplicationPage({ applications }: Props) {
                                             {application.submitted_at}
                                         </td>
                                         <td className="px-6 py-4 text-right">
-                                            <a
-                                                href="#"
+                                            <Link
+                                                href={show(application.id)}
                                                 className="border-border hover:bg-muted focus-visible:ring-ring inline-flex rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
                                             >
                                                 View application
-                                            </a>
+                                            </Link>
                                         </td>
                                     </tr>
                                 );
