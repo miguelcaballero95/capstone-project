@@ -1,36 +1,36 @@
-import { show as showEvent } from "@/actions/App/Http/Controllers/EventController";
-import { index } from "@/actions/App/Http/Controllers/ApplicationController";
-import { ApplicationType } from "@/types/event";
-import { Link } from "@inertiajs/react";
-import { ArrowLeftIcon, PencilIcon, Trash2Icon } from "lucide-react";
+import { show as showEvent } from '@/actions/App/Http/Controllers/EventController';
+import { index } from '@/actions/App/Http/Controllers/ApplicationController';
+import { ApplicationType } from '@/types/event';
+import { Link } from '@inertiajs/react';
+import { ArrowLeftIcon, PencilIcon, Trash2Icon } from 'lucide-react';
 
 type Props = {
     application: ApplicationType;
 };
 
 const statusStyles: Record<
-    ApplicationType["status"],
+    ApplicationType['status'],
     { label: string; badge: string; dot: string }
 > = {
     pending: {
-        label: "Pending",
-        badge: "bg-amber-50 text-amber-800 ring-amber-600/20",
-        dot: "bg-amber-500",
+        label: 'Pending',
+        badge: 'bg-amber-50 text-amber-800 ring-amber-600/20',
+        dot: 'bg-amber-500',
     },
     approved: {
-        label: "Approved",
-        badge: "bg-emerald-50 text-emerald-800 ring-emerald-600/20",
-        dot: "bg-emerald-500",
+        label: 'Approved',
+        badge: 'bg-emerald-50 text-emerald-800 ring-emerald-600/20',
+        dot: 'bg-emerald-500',
     },
     rejected: {
-        label: "Rejected",
-        badge: "bg-red-50 text-red-800 ring-red-600/20",
-        dot: "bg-red-500",
+        label: 'Rejected',
+        badge: 'bg-red-50 text-red-800 ring-red-600/20',
+        dot: 'bg-red-500',
     },
 };
 
 const actionClasses =
-    "border-border text-muted-foreground hover:bg-muted focus-visible:ring-ring inline-flex size-10 items-center justify-center rounded-xl border transition-colors focus-visible:ring-2 focus-visible:outline-none";
+    'border-border text-muted-foreground hover:bg-muted focus-visible:ring-ring inline-flex size-10 items-center justify-center rounded-xl border transition-colors focus-visible:ring-2 focus-visible:outline-none';
 
 export default function ShowApplicationPage({ application }: Props) {
     const status = statusStyles[application.status];
@@ -66,7 +66,7 @@ export default function ShowApplicationPage({ application }: Props) {
                     </h1>
                 </div>
 
-                {application.status === "pending" && (
+                {application.status === 'pending' && (
                     <div className="flex shrink-0 gap-2">
                         <Link
                             href="#"

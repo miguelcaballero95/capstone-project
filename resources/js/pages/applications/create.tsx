@@ -1,9 +1,9 @@
-import { store } from "@/actions/App/Http/Controllers/ApplicationController";
-import { buttonVariants } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { EventType, Stand } from "@/types/event";
-import { Form, Link } from "@inertiajs/react";
+import { store } from '@/actions/App/Http/Controllers/ApplicationController';
+import { buttonVariants } from '@/components/ui/button';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+import { EventType, Stand } from '@/types/event';
+import { Form, Link } from '@inertiajs/react';
 import {
     ArrowLeft,
     CalendarDays,
@@ -13,7 +13,7 @@ import {
     Send,
     Store,
     Tag,
-} from "lucide-react";
+} from 'lucide-react';
 
 type Props = {
     stand: Stand & {
@@ -23,7 +23,7 @@ type Props = {
 
 export default function CreateApplicationPage({ stand }: Props) {
     const { event } = stand;
-    const place = [event.location, event.city].filter(Boolean).join(", ");
+    const place = [event.location, event.city].filter(Boolean).join(', ');
 
     return (
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[380px_1fr] lg:items-start">
@@ -99,8 +99,8 @@ export default function CreateApplicationPage({ stand }: Props) {
                 <Link
                     href={`/events/${event.id}`}
                     className={
-                        buttonVariants({ size: "sm", variant: "ghost" }) +
-                        " text-primary"
+                        buttonVariants({ size: 'sm', variant: 'ghost' }) +
+                        ' text-primary'
                     }
                 >
                     <ArrowLeft aria-hidden="true" />
