@@ -1,30 +1,30 @@
-import { show } from '@/actions/App/Http/Controllers/ApplicationController';
-import { index } from '@/actions/App/Http/Controllers/EventController';
-import { ApplicationType } from '@/types/event';
-import { Link } from '@inertiajs/react';
+import { show } from "@/actions/App/Http/Controllers/ApplicationController";
+import { index } from "@/actions/App/Http/Controllers/EventController";
+import { ApplicationType } from "@/types/event";
+import { Link } from "@inertiajs/react";
 
 type Props = {
     applications: ApplicationType[];
 };
 
 const statusStyles: Record<
-    ApplicationType['status'],
+    ApplicationType["status"],
     { label: string; badge: string; dot: string }
 > = {
     pending: {
-        label: 'Pending',
-        badge: 'bg-amber-50 text-amber-800 ring-amber-600/20',
-        dot: 'bg-amber-500',
+        label: "Pending",
+        badge: "bg-amber-50 text-amber-800 ring-amber-600/20",
+        dot: "bg-amber-500",
     },
     approved: {
-        label: 'Approved',
-        badge: 'bg-emerald-50 text-emerald-800 ring-emerald-600/20',
-        dot: 'bg-emerald-500',
+        label: "Approved",
+        badge: "bg-emerald-50 text-emerald-800 ring-emerald-600/20",
+        dot: "bg-emerald-500",
     },
     rejected: {
-        label: 'Rejected',
-        badge: 'bg-red-50 text-red-800 ring-red-600/20',
-        dot: 'bg-red-500',
+        label: "Rejected",
+        badge: "bg-red-50 text-red-800 ring-red-600/20",
+        dot: "bg-red-500",
     },
 };
 
@@ -131,7 +131,7 @@ export default function IndexApplicationPage({ applications }: Props) {
                                                     href={show(application.id)}
                                                     className="text-muted-foreground focus-visible:ring-ring rounded hover:underline focus-visible:ring-2 focus-visible:outline-none"
                                                 >
-                                                    Stand{' '}
+                                                    Stand{" "}
                                                     {application.stand.label}
                                                 </Link>
                                             </div>
