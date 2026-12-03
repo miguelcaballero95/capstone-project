@@ -1,8 +1,10 @@
 import { show } from "@/actions/App/Http/Controllers/ApplicationController";
 import { index } from "@/actions/App/Http/Controllers/EventController";
+import { buttonVariants } from "@/components/ui/button";
 import { formatDate } from "@/lib/utils";
 import { ApplicationType } from "@/types/event";
 import { Link } from "@inertiajs/react";
+import { ArrowRightIcon, EyeIcon, FileTextIcon } from "lucide-react";
 
 type Props = {
     applications: ApplicationType[];
@@ -31,141 +33,133 @@ const statusStyles: Record<
 
 export default function IndexApplicationPage({ applications }: Props) {
     return (
-        <div>
-            <header className="mb-8">
-                <h1 className="text-3xl font-bold tracking-tight">
+        <div className="space-y-8">
+            <header>
+                <h1 className="text-2xl font-bold tracking-tight">
                     My applications
                 </h1>
-                <p className="text-muted-foreground mt-2 max-w-xl text-sm">
+                <p className="mt-2 max-w-xl text-sm text-slate-600">
                     Track the stands you've applied for and see whether the
                     organizer has replied.
                 </p>
             </header>
 
             {applications.length === 0 ? (
-                <section className="border-border flex flex-col items-center rounded-2xl border border-dashed px-6 py-20 text-center">
-                    <div
-                        aria-hidden="true"
-                        className="bg-muted text-muted-foreground mb-6 flex size-16 items-center justify-center rounded-full"
-                    >
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="1.5"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            className="size-8"
+                <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+                    <div className="flex min-h-96 flex-col items-center justify-center px-6 py-12 text-center">
+                        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-50 text-blue-700 ring-8 ring-blue-50/50">
+                            <FileTextIcon
+                                className="size-7"
+                                aria-hidden="true"
+                            />
+                        </div>
+                        <h2 className="mt-6 text-2xl font-extrabold tracking-tight text-slate-950">
+                            You haven't applied to any events yet
+                        </h2>
+                        <p className="mt-3 max-w-md text-sm leading-6 text-slate-600 md:text-base">
+                            Pick an event, choose a stand, and send your
+                            application. It will show up here once it's
+                            submitted.
+                        </p>
+                        <Link
+                            href={index()}
+                            className="bg-primary text-primary-foreground mt-7 inline-flex items-center justify-center gap-2.5 rounded-xl px-5 py-3 text-sm font-bold shadow-lg transition hover:-translate-y-0.5"
                         >
-                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-                            <path d="M14 3v5h5" />
-                            <path d="M9 13h6M9 17h4" />
-                        </svg>
+                            Browse events
+                            <ArrowRightIcon
+                                className="size-4"
+                                aria-hidden="true"
+                            />
+                        </Link>
                     </div>
-                    <h2 className="text-xl font-semibold">
-                        You haven't applied to any events yet
-                    </h2>
-                    <p className="text-muted-foreground mt-2 max-w-sm text-sm">
-                        Pick an event, choose a stand, and send your
-                        application. It will show up here once it's submitted.
-                    </p>
-                    <Link
-                        href={index()}
-                        className="bg-primary text-primary-foreground focus-visible:ring-ring mt-8 rounded-xl px-5 py-3 text-sm font-semibold shadow-sm transition hover:opacity-90 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
-                    >
-                        Browse events
-                    </Link>
                 </section>
             ) : (
-                <div className="border-border overflow-x-auto rounded-2xl border">
-                    <table className="w-full min-w-160 text-left text-sm">
-                        <caption className="sr-only">
-                            Your stand applications
-                        </caption>
-                        <thead className="bg-muted/50 text-muted-foreground border-border border-b">
-                            <tr>
-                                <th
-                                    scope="col"
-                                    className="px-6 py-3 font-medium"
-                                >
-                                    Event and stand
-                                </th>
-                                <th
-                                    scope="col"
-                                    className="px-6 py-3 font-medium"
-                                >
-                                    Status
-                                </th>
-                                <th
-                                    scope="col"
-                                    className="px-6 py-3 font-medium"
-                                >
-                                    Submitted
-                                </th>
-                                <th
-                                    scope="col"
-                                    className="px-6 py-3 text-right font-medium"
-                                >
-                                    <span className="sr-only">Actions</span>
-                                </th>
-                            </tr>
-                        </thead>
-                        <tbody className="divide-border divide-y">
-                            {applications.map((application) => {
-                                const status = statusStyles[application.status];
-
-                                return (
-                                    <tr
-                                        key={application.id}
-                                        className="hover:bg-muted/40 transition-colors"
+                <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+                    <div className="overflow-x-auto">
+                        <table className="w-full min-w-160 text-left">
+                            <caption className="sr-only">
+                                Your stand applications
+                            </caption>
+                            <thead className="border-b border-slate-200 bg-slate-50/80">
+                                <tr className="text-xs font-semibold tracking-wide text-slate-500 uppercase">
+                                    <th scope="col" className="px-5 py-4">
+                                        Event
+                                    </th>
+                                    <th scope="col" className="px-5 py-4">
+                                        Stand
+                                    </th>
+                                    <th scope="col" className="px-5 py-4">
+                                        Status
+                                    </th>
+                                    <th scope="col" className="px-5 py-4">
+                                        Submitted
+                                    </th>
+                                    <th
+                                        scope="col"
+                                        className="px-5 py-4 text-right"
                                     >
-                                        <td className="px-6 py-4">
-                                            <Link
-                                                href={show(application.id)}
-                                                className="focus-visible:ring-ring rounded font-semibold hover:underline focus-visible:ring-2 focus-visible:outline-none"
-                                            >
-                                                {application.event.name}
-                                            </Link>
-                                            <div className="mt-0.5">
+                                        <span className="sr-only">Actions</span>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody className="divide-y divide-slate-200">
+                                {applications.map((application) => {
+                                    const status =
+                                        statusStyles[application.status];
+
+                                    return (
+                                        <tr
+                                            key={application.id}
+                                            className="transition-colors hover:bg-blue-50/40"
+                                        >
+                                            <td className="px-5 py-4 font-bold text-blue-700 underline">
                                                 <Link
                                                     href={show(application.id)}
-                                                    className="text-muted-foreground focus-visible:ring-ring rounded hover:underline focus-visible:ring-2 focus-visible:outline-none"
                                                 >
-                                                    Stand{" "}
-                                                    {application.stand.label}
+                                                    {application.event.name}
                                                 </Link>
-                                            </div>
-                                        </td>
-                                        <td className="px-6 py-4">
-                                            <span
-                                                className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset ${status.badge}`}
-                                            >
+                                            </td>
+                                            <td className="px-5 py-4 text-sm text-slate-600">
+                                                {application.stand.label}
+                                            </td>
+                                            <td className="px-5 py-4">
                                                 <span
-                                                    aria-hidden="true"
-                                                    className={`size-1.5 rounded-full ${status.dot}`}
-                                                />
-                                                {status.label}
-                                            </span>
-                                        </td>
-                                        <td className="text-muted-foreground px-6 py-4 whitespace-nowrap">
-                                            {formatDate(
-                                                application.submitted_at,
-                                            )}
-                                        </td>
-                                        <td className="px-6 py-4 text-right">
-                                            <Link
-                                                href={show(application.id)}
-                                                className="border-border hover:bg-muted focus-visible:ring-ring inline-flex rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
-                                            >
-                                                View application
-                                            </Link>
-                                        </td>
-                                    </tr>
-                                );
-                            })}
-                        </tbody>
-                    </table>
+                                                    className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset ${status.badge}`}
+                                                >
+                                                    <span
+                                                        aria-hidden="true"
+                                                        className={`size-1.5 rounded-full ${status.dot}`}
+                                                    />
+                                                    {status.label}
+                                                </span>
+                                            </td>
+                                            <td className="px-5 py-4 text-sm whitespace-nowrap text-slate-600">
+                                                {formatDate(
+                                                    application.submitted_at,
+                                                )}
+                                            </td>
+                                            <td className="px-5 py-4 text-right">
+                                                <Link
+                                                    href={show(application.id)}
+                                                    className={buttonVariants({
+                                                        variant: "ghost",
+                                                        size: "sm",
+                                                    })}
+                                                >
+                                                    <EyeIcon aria-hidden="true" />
+                                                    View application
+                                                    <span className="sr-only">
+                                                        for{" "}
+                                                        {application.event.name}
+                                                    </span>
+                                                </Link>
+                                            </td>
+                                        </tr>
+                                    );
+                                })}
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             )}
         </div>
