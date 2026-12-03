@@ -1,6 +1,5 @@
-import { EmptyEvents } from "@/components/events/empty-events";
 import { EventFilters } from "@/components/events/vendor/event-filters";
-import { VendorGrid } from "@/components/events/vendor/vendor-grid";
+import { EventsGrid } from "@/components/events/vendor/events-grid";
 import type { Category, City, EventSummary } from "@/types/event";
 
 type Props = {
@@ -36,11 +35,7 @@ export default function VendorEvents(params: Props) {
                 selectedCity={selectedCity}
                 search={search}
             />
-            {events.length === 0 ? (
-                <EmptyEvents isOrganizer={false} />
-            ) : (
-                <VendorGrid events={events} />
-            )}
+            <EventsGrid events={events} />
         </div>
     );
 }
