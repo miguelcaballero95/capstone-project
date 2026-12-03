@@ -24,6 +24,7 @@ class EventController extends Controller
 
         // If the user is an organizer, fetch their events
         if ($user->role === 'organizer') {
+
             $events = $user->events()
                 ->where('end_date', '>=', now())
                 ->orderBy('start_date', 'asc')
@@ -57,7 +58,7 @@ class EventController extends Controller
                 ->orderBy('start_date', 'asc')
                 ->get();
 
-            $response = [
+            return inertia('events/vendor/index', [
                 'events' => $events,
                 'categories' => array_map(fn ($category) => [
                     'value' => $category->value,
@@ -70,7 +71,7 @@ class EventController extends Controller
                 'selectedCategory' => $category,
                 'selectedCity' => $city,
                 'search' => $search,
-            ];
+            ]);
         }
 
         return inertia('events/index', $response);

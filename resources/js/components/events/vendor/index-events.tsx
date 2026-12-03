@@ -1,8 +1,8 @@
-import { CityType, EventCategoryType, EventType } from '@/types/event';
-import { EmptyEvents } from '../empty-events';
+import { CityType, EventCategoryType, EventType } from "@/types/event";
+import { EmptyEvents } from "../empty-events";
 
-import { EventFilters } from './event-filters';
-import { VendorGrid } from './vendor-grid';
+import { EventFilters } from "./event-filters";
+import { VendorGrid } from "./vendor-grid";
 
 type Props = {
     events: EventType[];

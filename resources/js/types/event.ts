@@ -1,3 +1,19 @@
+export type EventSummary = {
+    id: number;
+    name: string;
+    start_date: string;
+    end_date: string;
+    city: string;
+    image_path?: string;
+};
+
+export type Category = {
+    value: string;
+    label: string;
+};
+
+export type City = Category;
+
 export type EventType = {
     id: number;
     name: string;
@@ -41,6 +57,6 @@ export type ApplicationType = {
     stand_id: number;
     user_id: number;
     message: string;
-    status: 'pending' | 'approved' | 'rejected';
+    status: "pending" | "approved" | "rejected";
     submitted_at: string;
 };

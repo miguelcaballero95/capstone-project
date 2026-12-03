@@ -1,7 +1,7 @@
-import { OrganizerIndexEvents } from '@/components/events/organizer/index-events';
-import { VendorIndexEvents } from '@/components/events/vendor/index-events';
-import { CityType, EventCategoryType, EventType } from '@/types/event';
-import { usePage } from '@inertiajs/react';
+import { OrganizerIndexEvents } from "@/components/events/organizer/index-events";
+import { VendorIndexEvents } from "@/components/events/vendor/index-events";
+import { CityType, EventCategoryType, EventType } from "@/types/event";
+import { usePage } from "@inertiajs/react";
 
 type Props = {
     events: EventType[];
@@ -23,7 +23,7 @@ export default function EventsPage({
     search,
 }: Props) {
     const { auth } = usePage().props;
-    const isOrganizer = auth.user.role === 'organizer';
+    const isOrganizer = auth.user.role === "organizer";
     return (
         <>
             {isOrganizer ? (
