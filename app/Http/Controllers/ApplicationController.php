@@ -7,6 +7,7 @@ use App\Models\Application;
 use App\Models\Stand;
 use App\OntarioCity;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Inertia\Response;
 
 class ApplicationController extends Controller
@@ -24,6 +25,8 @@ class ApplicationController extends Controller
      */
     public function create(Request $request): Response
     {
+        Gate::authorize('create', Application::class);
+
         $stand = Stand::with('event')->findOrFail($request->integer('stand_id'));
         $event = $stand->event;
 
@@ -61,7 +64,14 @@ class ApplicationController extends Controller
      */
     public function store(Request $request): void
     {
-        //
+        Gate::authorize('create', Application::class);
+
+        $validatedData = $request->validate([
+            'stand_id' => 'required|integer|exists:stands,id',
+            'message' => 'required|string|max:1000',
+        ]);
+
+        dd($validatedData);
     }
 
     /**

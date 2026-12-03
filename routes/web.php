@@ -54,4 +54,6 @@ Route::middleware('auth')->group(function () {
         ->name('applications.create');
     Route::get('/applications/{application}', [ApplicationController::class, 'show'])
         ->name('applications.show');
+    Route::post('/applications', [ApplicationController::class, 'store'])
+        ->name('applications.store');
 });
