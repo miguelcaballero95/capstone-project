@@ -27,8 +27,11 @@ enum EventCategory: string
         };
     }
 
-    public static function values(): mixed
+    public static function getArray(): mixed
     {
-        return array_map(fn (EventCategory $category) => $category->value, EventCategory::cases());
+        return array_map(fn (EventCategory $category) => [
+            'value' => $category->value,
+            'label' => $category->label(),
+        ], self::cases());
     }
 }

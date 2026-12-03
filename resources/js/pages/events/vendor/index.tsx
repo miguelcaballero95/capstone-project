@@ -22,7 +22,7 @@ export default function VendorEvents(params: Props) {
     } = params;
 
     return (
-        <div className="space-y-8">
+        <div className="space-y-4">
             <div className="flex items-end justify-between">
                 <h1 className="text-2xl font-bold tracking-tight">
                     Upcoming Events

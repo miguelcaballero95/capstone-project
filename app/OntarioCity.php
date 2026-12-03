@@ -43,8 +43,11 @@ enum OntarioCity: string
         };
     }
 
-    public static function values(): mixed
+    public static function getArray(): mixed
     {
-        return array_map(fn (OntarioCity $city) => $city->value, OntarioCity::cases());
+        return array_map(fn (OntarioCity $city) => [
+            'value' => $city->value,
+            'label' => $city->label(),
+        ], self::cases());
     }
 }

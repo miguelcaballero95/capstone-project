@@ -60,14 +60,8 @@ class EventController extends Controller
 
             return inertia('events/vendor/index', [
                 'events' => $events,
-                'categories' => array_map(fn ($category) => [
-                    'value' => $category->value,
-                    'label' => $category->label()], EventCategory::cases()
-                ),
-                'cities' => array_map(fn ($city) => [
-                    'value' => $city->value,
-                    'label' => $city->label()], OntarioCity::cases()
-                ),
+                'categories' => EventCategory::getArray(),
+                'cities' => OntarioCity::getArray(),
                 'selectedCategory' => $category,
                 'selectedCity' => $city,
                 'search' => $search,
