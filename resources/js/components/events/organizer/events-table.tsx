@@ -64,7 +64,7 @@ export const OrganizerEventsTable = ({ events, pastEvents = false }: Props) => {
                                         <div className="min-w-0">
                                             <p className="truncate font-bold text-blue-700 underline">
                                                 <Link
-                                                    href={`/events/${event.id}/edit`}
+                                                    href={`/events/${event.id}`}
                                                 >
                                                     {event.name}
                                                 </Link>
@@ -127,7 +127,7 @@ export const OrganizerEventsTable = ({ events, pastEvents = false }: Props) => {
                                     <td className="px-5 py-4">
                                         <div className="flex justify-end gap-1">
                                             <Link
-                                                href="#"
+                                                href={`/events/${event.id}`}
                                                 className={buttonVariants({
                                                     variant: "ghost",
                                                     size: "sm",

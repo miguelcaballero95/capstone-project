@@ -47,6 +47,8 @@ class EventController extends Controller
 
     public function past(): Response
     {
+        Gate::authorize('create', Event::class);
+
         $user = Auth::user();
 
         $pastEvents = $user->events()
