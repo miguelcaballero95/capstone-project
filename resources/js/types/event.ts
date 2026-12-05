@@ -6,6 +6,7 @@ export type EventSummary = {
     category: string;
     description?: string;
     image_path?: string;
+    is_complete: boolean;
 };
 
 export type Category = {

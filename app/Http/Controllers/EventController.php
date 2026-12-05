@@ -29,6 +29,7 @@ class EventController extends Controller
                 ->where('end_date', '>=', now())
                 ->orderBy('start_date', 'asc')
                 ->get()
+                ->load('stands')
                 ->toArray();
 
             $events = array_map(function ($event) {
@@ -399,6 +400,24 @@ class EventController extends Controller
             'description' => $event['description'],
             'image_path' => $image,
             'category' => $category,
+            'is_complete' => $this->isCompleteEvent($event),
         ];
+    }
+
+    /**
+     * @param  array<string, mixed>  $event
+     */
+    private function isCompleteEvent(array $event): bool
+    {
+        return ! empty($event['name']) &&
+            ! empty($event['location']) &&
+            ! empty($event['city']) &&
+            ! empty($event['start_date']) &&
+            ! empty($event['end_date']) &&
+            ! empty($event['category']) &&
+            ! empty($event['description']) &&
+            ! empty($event['image_path']) &&
+            ! empty($event['stands']) &&
+            ! empty($event['map_path']);
     }
 }
