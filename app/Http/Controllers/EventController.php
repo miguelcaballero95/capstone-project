@@ -52,22 +52,15 @@ class EventController extends Controller
         $pastEvents = $user->events()
             ->where('end_date', '<', now())
             ->orderBy('start_date', 'desc')
-            ->get();
+            ->get()
+            ->load('stands')
+            ->toArray();
 
         $events = array_map(function ($event) {
-            return [
-                'id' => $event['id'],
-                'name' => $event['name'],
-                'location' => $event['location'],
-                'city' => $event['city'],
-                'start_date' => $event['start_date'],
-                'end_date' => $event['end_date'],
-                'description' => $event['description'],
-                'image_path' => $event['image_path'],
-            ];
-        }, $pastEvents->toArray());
+            return $this->mapEventSummary($event);
+        }, $pastEvents);
 
-        return inertia('events/past', [
+        return inertia('events/organizer/past-events', [
             'events' => $events,
         ]);
     }

@@ -13,9 +13,10 @@ import {
 
 type Props = {
     events: EventSummary[];
+    pastEvents?: boolean;
 };
 
-export const OrganizerEventsTable = ({ events }: Props) => {
+export const OrganizerEventsTable = ({ events, pastEvents = false }: Props) => {
     return (
         <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
             <div className="overflow-x-auto">
@@ -28,7 +29,9 @@ export const OrganizerEventsTable = ({ events }: Props) => {
                             <th className="px-5 py-4">Event</th>
                             <th className="w-56 px-5 py-4">Date</th>
                             <th className="w-52 px-5 py-4">Location</th>
-                            <th className="w-64 px-5 py-4">Details</th>
+                            {!pastEvents && (
+                                <th className="w-64 px-5 py-4">Details</th>
+                            )}
                             <th className="w-48 px-5 py-4 text-right">
                                 <span className="sr-only">Actions</span>
                             </th>
@@ -93,31 +96,34 @@ export const OrganizerEventsTable = ({ events }: Props) => {
                                             </span>
                                         </div>
                                     </td>
-                                    <td className="px-5 py-4">
-                                        {event.is_complete ? (
-                                            <span className="inline-flex items-center gap-1.5 rounded-full bg-green-50 px-2.5 py-1 text-sm font-medium text-green-800 ring-1 ring-green-600/20 ring-inset">
-                                                <CircleCheck
-                                                    className="size-4"
-                                                    aria-hidden="true"
-                                                />
-                                                All details added
-                                            </span>
-                                        ) : (
-                                            <div className="text-sm">
-                                                <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 font-medium text-amber-800 ring-1 ring-amber-600/20 ring-inset">
-                                                    <TriangleAlert
+                                    {!pastEvents && (
+                                        <td className="px-5 py-4">
+                                            {event.is_complete ? (
+                                                <span className="inline-flex items-center gap-1.5 rounded-full bg-green-50 px-2.5 py-1 text-sm font-medium text-green-800 ring-1 ring-green-600/20 ring-inset">
+                                                    <CircleCheck
                                                         className="size-4"
                                                         aria-hidden="true"
                                                     />
-                                                    Details missing
+                                                    All details added
                                                 </span>
-                                                <p className="mt-1 text-slate-500">
-                                                    Edit the event to add all
-                                                    details.
-                                                </p>
-                                            </div>
-                                        )}
-                                    </td>
+                                            ) : (
+                                                <div className="text-sm">
+                                                    <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 font-medium text-amber-800 ring-1 ring-amber-600/20 ring-inset">
+                                                        <TriangleAlert
+                                                            className="size-4"
+                                                            aria-hidden="true"
+                                                        />
+                                                        Details missing
+                                                    </span>
+                                                    <p className="mt-1 text-slate-500">
+                                                        Edit the event to add
+                                                        all details.
+                                                    </p>
+                                                </div>
+                                            )}
+                                        </td>
+                                    )}
+
                                     <td className="px-5 py-4">
                                         <div className="flex justify-end gap-1">
                                             <Link
@@ -130,16 +136,18 @@ export const OrganizerEventsTable = ({ events }: Props) => {
                                                 <Eye />
                                                 View
                                             </Link>
-                                            <Link
-                                                href={`/events/${event.id}/edit`}
-                                                className={buttonVariants({
-                                                    variant: "ghost",
-                                                    size: "sm",
-                                                })}
-                                            >
-                                                <Pencil />
-                                                Edit
-                                            </Link>
+                                            {!pastEvents && (
+                                                <Link
+                                                    href={`/events/${event.id}/edit`}
+                                                    className={buttonVariants({
+                                                        variant: "ghost",
+                                                        size: "sm",
+                                                    })}
+                                                >
+                                                    <Pencil />
+                                                    Edit
+                                                </Link>
+                                            )}
                                         </div>
                                     </td>
                                 </tr>
