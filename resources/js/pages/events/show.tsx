@@ -2,7 +2,7 @@ import { EventSidebar } from "@/components/events/event-sidebar";
 import { MissingDetails } from "@/components/events/organizer/missing-details";
 import { buttonVariants } from "@/components/ui/button";
 import type { EventDetails } from "@/types/event";
-import { Link } from "@inertiajs/react";
+import { Link, usePage } from "@inertiajs/react";
 import { ArrowLeft, Ruler, Store } from "lucide-react";
 
 type Props = {
@@ -10,6 +10,9 @@ type Props = {
 };
 
 export default function EventShowPage({ event }: Props) {
+    const { auth } = usePage().props;
+    const isOrganizer = auth.user.role === "organizer";
+
     const stands = event.stands ?? [];
     return (
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[380px_1fr] lg:items-start">
@@ -25,7 +28,7 @@ export default function EventShowPage({ event }: Props) {
                     <ArrowLeft aria-hidden="true" />
                     Back to events
                 </Link>
-                <MissingDetails event={event} />
+                {isOrganizer && <MissingDetails event={event} />}
                 <h1 className="text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
                     {event.name}
                 </h1>
