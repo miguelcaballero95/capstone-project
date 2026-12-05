@@ -28,18 +28,20 @@ class EventController extends Controller
             $events = $user->events()
                 ->where('end_date', '>=', now())
                 ->orderBy('start_date', 'asc')
-                ->get();
+                ->get()
+                ->toArray();
 
-            $response = [
+            $events = array_map(function ($event) {
+                return $this->mapEventSummary($event);
+            }, $events);
+
+            return inertia('events/organizer/index', [
                 'events' => $events,
-                'success' => session('success'),
-            ];
+            ]);
 
         } else {
             return inertia('events/vendor/index', $this->vendorEvents($request));
         }
-
-        return inertia('events/index', $response);
     }
 
     public function past(): Response
@@ -361,24 +363,7 @@ class EventController extends Controller
             ->get()->toArray();
 
         $events = array_map(function ($event) {
-            $city = OntarioCity::tryFrom($event['city'])?->label() ?? $event['city'];
-            $category = EventCategory::tryFrom($event['category'])?->label() ?? $event['category'];
-            $image = $event['image_path'] ? "/storage/{$event['image_path']}" : null;
-
-            $startDate = date('M j, Y', strtotime($event['start_date']));
-            $endDate = date('M j, Y', strtotime($event['end_date']));
-
-            $dates = $startDate === $endDate ? $startDate : "$startDate - $endDate";
-
-            return [
-                'id' => $event['id'],
-                'name' => $event['name'],
-                'dates' => $dates,
-                'city' => $city,
-                'description' => $event['description'],
-                'image_path' => $image,
-                'category' => $category,
-            ];
+            return $this->mapEventSummary($event);
         }, $events);
 
         return [
@@ -388,6 +373,32 @@ class EventController extends Controller
             'selectedCategory' => $category,
             'selectedCity' => $city,
             'search' => $search,
+        ];
+    }
+
+    /**
+     * @param  array<string, mixed>  $event
+     * @return array<string, mixed>
+     */
+    private function mapEventSummary(array $event): array
+    {
+        $city = OntarioCity::tryFrom($event['city'])?->label() ?? $event['city'];
+        $category = EventCategory::tryFrom($event['category'])?->label() ?? $event['category'];
+        $image = $event['image_path'] ? "/storage/{$event['image_path']}" : null;
+
+        $startDate = date('M j, Y', strtotime($event['start_date']));
+        $endDate = date('M j, Y', strtotime($event['end_date']));
+
+        $dates = $startDate === $endDate ? $startDate : "$startDate - $endDate";
+
+        return [
+            'id' => $event['id'],
+            'name' => $event['name'],
+            'dates' => $dates,
+            'city' => $city,
+            'description' => $event['description'],
+            'image_path' => $image,
+            'category' => $category,
         ];
     }
 }

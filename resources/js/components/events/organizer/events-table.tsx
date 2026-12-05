@@ -1,11 +1,10 @@
-import { buttonVariants } from '@/components/ui/button';
-import { formatDate, imageSrc } from '@/lib/utils';
-import { EventType } from '@/types/event';
-import { Link } from '@inertiajs/react';
-import { CalendarDays, ImageOff, MapPin, Pencil } from 'lucide-react';
+import { buttonVariants } from "@/components/ui/button";
+import { EventSummary } from "@/types/event";
+import { Link } from "@inertiajs/react";
+import { CalendarDays, ImageOff, MapPin, Pencil } from "lucide-react";
 
 type Props = {
-    events: EventType[];
+    events: EventSummary[];
 };
 
 export const OrganizerEventsTable = ({ events }: Props) => {
@@ -28,11 +27,6 @@ export const OrganizerEventsTable = ({ events }: Props) => {
                     </thead>
                     <tbody className="divide-y divide-slate-200">
                         {events.map((event) => {
-                            const dates = formatDate(
-                                event.start_date,
-                                event.end_date,
-                            );
-
                             return (
                                 <tr
                                     key={event.id}
@@ -42,14 +36,8 @@ export const OrganizerEventsTable = ({ events }: Props) => {
                                         <div className="flex size-16 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-linear-to-br from-blue-100 via-indigo-50 to-slate-100">
                                             {event.image_path ? (
                                                 <img
-                                                    src={imageSrc(
-                                                        event.image_path,
-                                                    )}
-                                                    alt={
-                                                        event.name
-                                                            ? `${event.name} cover`
-                                                            : 'Event cover'
-                                                    }
+                                                    src={event.image_path}
+                                                    alt={`${event.name} cover`}
                                                     className="size-full object-cover"
                                                 />
                                             ) : (
@@ -82,7 +70,7 @@ export const OrganizerEventsTable = ({ events }: Props) => {
                                                 className="mt-0.5 size-4 shrink-0 text-blue-700"
                                                 aria-hidden="true"
                                             />
-                                            <span>{dates}</span>
+                                            <span>{event.dates}</span>
                                         </div>
                                     </td>
                                     <td className="px-5 py-4">
@@ -92,8 +80,7 @@ export const OrganizerEventsTable = ({ events }: Props) => {
                                                 aria-hidden="true"
                                             />
                                             <span className="line-clamp-2">
-                                                {event.location ||
-                                                    'Location to be announced'}
+                                                {event.city}
                                             </span>
                                         </div>
                                     </td>
@@ -102,8 +89,8 @@ export const OrganizerEventsTable = ({ events }: Props) => {
                                             <Link
                                                 href={`/events/${event.id}/edit`}
                                                 className={buttonVariants({
-                                                    variant: 'ghost',
-                                                    size: 'icon-sm',
+                                                    variant: "ghost",
+                                                    size: "icon-sm",
                                                 })}
                                                 aria-label={`Edit ${event.name}`}
                                                 title={`Edit ${event.name}`}
