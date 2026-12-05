@@ -70,22 +70,12 @@ class EventController extends Controller
     public function show(Event $event): Response
     {
 
-        $featuredImageUrl = $event->image_path ? "/storage/$event->image_path" : null;
-        $mapImageUrl = $event->map_path ? "/storage/$event->map_path" : null;
-        $startDateFormatted = $event->start_date;
-        $endDateFormatted = $event->end_date;
+        $mapImage = $event->map_path ? "/storage/$event->map_path" : null;
 
-        $eventMapped = [
-            'id' => $event->id,
-            'name' => $event->name,
+        $event = [
+            ...$this->mapEventSummary($event->toArray()),
+            'map_path' => $mapImage,
             'location' => $event->location,
-            'city' => OntarioCity::tryFrom($event->city)?->label() ?? $event->city,
-            'start_date' => $startDateFormatted,
-            'end_date' => $endDateFormatted,
-            'description' => $event->description,
-            'image_path' => $featuredImageUrl,
-            'map_path' => $mapImageUrl,
-            'category' => EventCategory::tryFrom($event->category)?->label() ?? $event->category,
             'stands' => $event->stands->map(function ($stand) {
                 return [
                     'id' => $stand->id,
@@ -97,7 +87,7 @@ class EventController extends Controller
         ];
 
         return inertia('events/show', [
-            'event' => $eventMapped,
+            'event' => $event,
         ]);
     }
 

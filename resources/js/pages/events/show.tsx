@@ -1,92 +1,31 @@
-import { buttonVariants } from '@/components/ui/button';
-import { EventType } from '@/types/event';
-import { Link } from '@inertiajs/react';
-import {
-    ArrowLeft,
-    CalendarDays,
-    ImageOff,
-    MapPin,
-    Ruler,
-    Store,
-    Tag,
-} from 'lucide-react';
+import { EventSidebar } from "@/components/events/event-sidebar";
+import { MissingDetails } from "@/components/events/organizer/missing-details";
+import { buttonVariants } from "@/components/ui/button";
+import type { EventDetails } from "@/types/event";
+import { Link } from "@inertiajs/react";
+import { ArrowLeft, Ruler, Store } from "lucide-react";
 
 type Props = {
-    event: EventType;
+    event: EventDetails;
 };
 
 export default function EventShowPage({ event }: Props) {
     const stands = event.stands ?? [];
-    const place = [event.location, event.city].filter(Boolean).join(', ');
-
     return (
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[380px_1fr] lg:items-start">
-            <div className="space-y-6 lg:sticky lg:top-6">
-                <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-                    {event.image_path ? (
-                        <img
-                            src={event.image_path}
-                            alt={`${event.name} poster`}
-                            className="mx-auto max-h-[80vh] w-full object-contain"
-                        />
-                    ) : (
-                        <div className="flex aspect-3/4 flex-col items-center justify-center gap-3 bg-linear-to-br from-blue-100 via-indigo-50 to-slate-100 text-blue-700">
-                            <ImageOff className="size-8" aria-hidden="true" />
-                            <span className="text-sm font-semibold">
-                                Event image coming soon
-                            </span>
-                        </div>
-                    )}
-                </div>
-
-                <header className="space-y-4">
-                    <dl className="flex flex-col gap-3 text-slate-600 sm:flex-row sm:flex-wrap sm:gap-x-8">
-                        <div className="flex items-center gap-2">
-                            <dt className="sr-only">Date</dt>
-                            <CalendarDays
-                                className="size-4 shrink-0 text-blue-700"
-                                aria-hidden="true"
-                            />
-                            <dd>
-                                {event.start_date}
-                                {event.end_date && ` – ${event.end_date}`}
-                            </dd>
-                        </div>
-                        {place && (
-                            <div className="flex items-center gap-2">
-                                <dt className="sr-only">Location</dt>
-                                <MapPin
-                                    className="size-4 shrink-0 text-blue-700"
-                                    aria-hidden="true"
-                                />
-                                <dd>{place}</dd>
-                            </div>
-                        )}
-                        {event.category && (
-                            <div className="flex items-center gap-2">
-                                <dt className="sr-only">Category</dt>
-                                <Tag
-                                    className="size-4 shrink-0 text-blue-700"
-                                    aria-hidden="true"
-                                />
-                                <dd>{event.category}</dd>
-                            </div>
-                        )}
-                    </dl>
-                </header>
-            </div>
-
+            <EventSidebar event={event} />
             <div className="space-y-4">
                 <Link
                     href="/events"
                     className={
-                        buttonVariants({ size: 'sm', variant: 'ghost' }) +
-                        ' text-primary'
+                        buttonVariants({ size: "sm", variant: "ghost" }) +
+                        " text-primary"
                     }
                 >
                     <ArrowLeft aria-hidden="true" />
                     Back to events
                 </Link>
+                <MissingDetails event={event} />
                 <h1 className="text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
                     {event.name}
                 </h1>
@@ -145,7 +84,7 @@ export default function EventShowPage({ event }: Props) {
                                         <a
                                             href={`/applications/create?stand_id=${stand.id}`}
                                             className={buttonVariants({
-                                                size: 'sm',
+                                                size: "sm",
                                             })}
                                         >
                                             Apply for this stand

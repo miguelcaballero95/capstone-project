@@ -9,6 +9,12 @@ export type EventSummary = {
     is_complete: boolean;
 };
 
+export type EventDetails = EventSummary & {
+    location?: string;
+    map_path?: string;
+    stands?: Stand[];
+};
+
 export type Category = {
     value: string;
     label: string;
