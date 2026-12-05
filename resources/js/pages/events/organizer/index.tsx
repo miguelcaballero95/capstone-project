@@ -12,9 +12,9 @@ export default function OrganizerEvents({ events }: Props) {
     return (
         <div className="space-y-8">
             <div className="flex items-end justify-between">
-                <h1 className="text-2xl font-bold tracking-tight">My Events</h1>
+                <h1 className="text-2xl font-bold tracking-tight">My events</h1>
                 <Link href="/events/create" className={buttonVariants()}>
-                    New Event
+                    New event
                 </Link>
             </div>
             {events.length === 0 ? (
@@ -27,7 +27,7 @@ export default function OrganizerEvents({ events }: Props) {
                             className={buttonVariants({ variant: "link" })}
                             href="/events/past"
                         >
-                            View Past Events
+                            View past events
                         </Link>
                     </div>
                 </div>
