@@ -77,11 +77,14 @@ class EventController extends Controller
             'map_path' => $mapImage,
             'location' => $event->location,
             'stands' => $event->stands->map(function ($stand) {
+                $stand->load('applications');
+
                 return [
                     'id' => $stand->id,
                     'label' => $stand->label,
                     'size' => $stand->size,
                     'description' => $stand->description,
+                    'applications_count' => $stand->applications->count(),
                 ];
             })->toArray(),
         ];
