@@ -1,9 +1,10 @@
 export type EventSummary = {
     id: number;
     name: string;
-    start_date: string;
-    end_date: string;
+    dates: string;
     city: string;
+    category: string;
+    description?: string;
     image_path?: string;
 };
 

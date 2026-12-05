@@ -1,52 +1,19 @@
-import { Link } from '@inertiajs/react';
-import { format, isValid, parseISO } from 'date-fns';
-import { CalendarDays, ImageOff, MapPin, Sparkles } from 'lucide-react';
+import { EventSummary } from "@/types/event";
+import { Link } from "@inertiajs/react";
+import { CalendarDays, ImageOff, MapPin, Sparkles } from "lucide-react";
 
 type Props = {
-    event: {
-        id: number;
-        name: string;
-        description?: string;
-        start_date?: string;
-        end_date?: string;
-        location?: string;
-        city?: string;
-        category?: string;
-        image_path?: string;
-    };
+    event: EventSummary;
 };
 
 export const EventCard = ({ event }: Props) => {
-    const startDate = event.start_date ? parseISO(event.start_date) : null;
-    const endDate = event.end_date ? parseISO(event.end_date) : null;
-    const hasValidStartDate = startDate && isValid(startDate);
-    const hasValidEndDate = endDate && isValid(endDate);
-    const sameDate =
-        hasValidStartDate &&
-        hasValidEndDate &&
-        format(startDate, 'yyyy-MM-dd') === format(endDate, 'yyyy-MM-dd');
-    const dateLabel = sameDate
-        ? format(startDate, 'MMM d, yyyy')
-        : hasValidStartDate && hasValidEndDate
-          ? `${format(startDate, 'MMM d, yyyy')} – ${format(endDate, 'MMM d, yyyy')}`
-          : hasValidStartDate
-            ? format(startDate, 'MMM d, yyyy')
-            : 'Date to be announced';
-
-    const imageUrl = event.image_path
-        ? event.image_path.startsWith('http') ||
-          event.image_path.startsWith('/')
-            ? event.image_path
-            : `/storage/${event.image_path}`
-        : null;
-
     return (
         <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
             <div className="h-52 overflow-hidden bg-linear-to-br from-blue-100 via-indigo-50 to-slate-100">
-                {imageUrl ? (
+                {event.image_path ? (
                     <img
-                        src={imageUrl}
-                        alt={event.name ? `${event.name} cover` : 'Event cover'}
+                        src={event.image_path}
+                        alt={event.name ? `${event.name} cover` : "Event cover"}
                         className="size-full object-cover transition duration-500 group-hover:scale-105"
                     />
                 ) : (
@@ -80,7 +47,7 @@ export const EventCard = ({ event }: Props) => {
                             className="mt-0.5 size-4 shrink-0 text-blue-700"
                             aria-hidden="true"
                         />
-                        <span>{dateLabel}</span>
+                        <span>{event.dates}</span>
                     </div>
                     <div className="flex items-start gap-3">
                         <MapPin

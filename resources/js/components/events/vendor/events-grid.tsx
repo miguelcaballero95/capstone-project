@@ -1,9 +1,9 @@
-import { EventType } from "@/types/event";
+import { EventSummary } from "@/types/event";
 import { EmptyEvents } from "../empty-events";
 import { EventCard } from "./event-card";
 
 type Props = {
-    events: EventType[];
+    events: EventSummary[];
 };
 export const EventsGrid = ({ events }: Props) => {
     if (events.length === 0) {

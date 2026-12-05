@@ -36,36 +36,7 @@ class EventController extends Controller
             ];
 
         } else {
-
-            // Getting filters and search params from the request
-            $category = $request->query('category');
-            $city = $request->query('city');
-            $search = $request->query('search');
-
-            $events = Event::where('end_date', '>=', now())
-                ->when($category, function ($query) use ($category) {
-                    $query->where('category', $category);
-                })
-                ->when($city, function ($query) use ($city) {
-                    $query->where('city', $city);
-                })
-                ->when($search, function ($query) use ($search) {
-                    $query->where(function ($query) use ($search) {
-                        $query->where('name', 'like', "%$search%")
-                            ->orWhere('description', 'like', "%$search%");
-                    });
-                })
-                ->orderBy('start_date', 'asc')
-                ->get();
-
-            return inertia('events/vendor/index', [
-                'events' => $events,
-                'categories' => EventCategory::getArray(),
-                'cities' => OntarioCity::getArray(),
-                'selectedCategory' => $category,
-                'selectedCity' => $city,
-                'search' => $search,
-            ]);
+            return inertia('events/vendor/index', $this->vendorEvents($request));
         }
 
         return inertia('events/index', $response);
@@ -363,5 +334,60 @@ class EventController extends Controller
         if ($previousPath && $previousPath !== $newPath) {
             Storage::disk('public')->delete($previousPath);
         }
+    }
+
+    /** @return array<string, mixed> */
+    private function vendorEvents(Request $request): array
+    {
+        // Getting filters and search params from the request
+        $category = $request->query('category');
+        $city = $request->query('city');
+        $search = $request->query('search');
+
+        $events = Event::where('end_date', '>=', now())
+            ->when($category, function ($query) use ($category) {
+                $query->where('category', $category);
+            })
+            ->when($city, function ($query) use ($city) {
+                $query->where('city', $city);
+            })
+            ->when($search, function ($query) use ($search) {
+                $query->where(function ($query) use ($search) {
+                    $query->where('name', 'like', "%$search%")
+                        ->orWhere('description', 'like', "%$search%");
+                });
+            })
+            ->orderBy('start_date', 'asc')
+            ->get()->toArray();
+
+        $events = array_map(function ($event) {
+            $city = OntarioCity::tryFrom($event['city'])?->label() ?? $event['city'];
+            $category = EventCategory::tryFrom($event['category'])?->label() ?? $event['category'];
+            $image = $event['image_path'] ? "/storage/{$event['image_path']}" : null;
+
+            $startDate = date('M j, Y', strtotime($event['start_date']));
+            $endDate = date('M j, Y', strtotime($event['end_date']));
+
+            $dates = $startDate === $endDate ? $startDate : "$startDate - $endDate";
+
+            return [
+                'id' => $event['id'],
+                'name' => $event['name'],
+                'dates' => $dates,
+                'city' => $city,
+                'description' => $event['description'],
+                'image_path' => $image,
+                'category' => $category,
+            ];
+        }, $events);
+
+        return [
+            'events' => $events,
+            'categories' => EventCategory::getArray(),
+            'cities' => OntarioCity::getArray(),
+            'selectedCategory' => $category,
+            'selectedCity' => $city,
+            'search' => $search,
+        ];
     }
 }
