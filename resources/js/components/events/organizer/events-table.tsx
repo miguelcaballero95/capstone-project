@@ -1,7 +1,15 @@
 import { buttonVariants } from "@/components/ui/button";
 import { EventSummary } from "@/types/event";
 import { Link } from "@inertiajs/react";
-import { CalendarDays, ImageOff, MapPin, Pencil } from "lucide-react";
+import {
+    CalendarDays,
+    CircleCheck,
+    Eye,
+    ImageOff,
+    MapPin,
+    Pencil,
+    TriangleAlert,
+} from "lucide-react";
 
 type Props = {
     events: EventSummary[];
@@ -20,7 +28,8 @@ export const OrganizerEventsTable = ({ events }: Props) => {
                             <th className="px-5 py-4">Event</th>
                             <th className="w-56 px-5 py-4">Date</th>
                             <th className="w-52 px-5 py-4">Location</th>
-                            <th className="w-28 px-5 py-4 text-right">
+                            <th className="w-64 px-5 py-4">Details</th>
+                            <th className="w-48 px-5 py-4 text-right">
                                 <span className="sr-only">Actions</span>
                             </th>
                         </tr>
@@ -85,17 +94,51 @@ export const OrganizerEventsTable = ({ events }: Props) => {
                                         </div>
                                     </td>
                                     <td className="px-5 py-4">
+                                        {event.is_complete ? (
+                                            <span className="inline-flex items-center gap-1.5 rounded-full bg-green-50 px-2.5 py-1 text-sm font-medium text-green-800 ring-1 ring-green-600/20 ring-inset">
+                                                <CircleCheck
+                                                    className="size-4"
+                                                    aria-hidden="true"
+                                                />
+                                                All details added
+                                            </span>
+                                        ) : (
+                                            <div className="text-sm">
+                                                <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 font-medium text-amber-800 ring-1 ring-amber-600/20 ring-inset">
+                                                    <TriangleAlert
+                                                        className="size-4"
+                                                        aria-hidden="true"
+                                                    />
+                                                    Details missing
+                                                </span>
+                                                <p className="mt-1 text-slate-500">
+                                                    Edit the event to add all
+                                                    details.
+                                                </p>
+                                            </div>
+                                        )}
+                                    </td>
+                                    <td className="px-5 py-4">
                                         <div className="flex justify-end gap-1">
+                                            <Link
+                                                href="#"
+                                                className={buttonVariants({
+                                                    variant: "ghost",
+                                                    size: "sm",
+                                                })}
+                                            >
+                                                <Eye />
+                                                View
+                                            </Link>
                                             <Link
                                                 href={`/events/${event.id}/edit`}
                                                 className={buttonVariants({
                                                     variant: "ghost",
-                                                    size: "icon-sm",
+                                                    size: "sm",
                                                 })}
-                                                aria-label={`Edit ${event.name}`}
-                                                title={`Edit ${event.name}`}
                                             >
                                                 <Pencil />
+                                                Edit
                                             </Link>
                                         </div>
                                     </td>
