@@ -1,11 +1,10 @@
 import { EventDetails } from "@/types/event";
-import { CalendarDays, ImageOff, MapPin, Tag } from "lucide-react";
+import { Building2, CalendarDays, ImageOff, MapPin, Tag } from "lucide-react";
 
 type Props = {
     event: EventDetails;
 };
 export const EventSidebar = ({ event }: Props) => {
-    const place = [event.location, event.city].filter(Boolean).join(", ");
     return (
         <aside className="space-y-6 lg:sticky lg:top-6">
             <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
@@ -34,14 +33,24 @@ export const EventSidebar = ({ event }: Props) => {
                     />
                     <dd>{event.dates}</dd>
                 </div>
-                {place && (
+                {event.location && (
                     <div className="flex items-center gap-2">
                         <dt className="sr-only">Location</dt>
                         <MapPin
                             className="size-4 shrink-0 text-blue-700"
                             aria-hidden="true"
                         />
-                        <dd>{place}</dd>
+                        <dd>{event.location}</dd>
+                    </div>
+                )}
+                {event.city && (
+                    <div className="flex items-center gap-2">
+                        <dt className="sr-only">City</dt>
+                        <Building2
+                            className="size-4 shrink-0 text-blue-700"
+                            aria-hidden="true"
+                        />
+                        <dd>{event.city}</dd>
                     </div>
                 )}
 
