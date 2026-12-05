@@ -1,6 +1,6 @@
-import { EventSummary } from "@/types/event";
-import { EmptyEvents } from "../empty-events";
-import { EventCard } from "./event-card";
+import { EventSummary } from '@/types/event';
+import { EmptyEvents } from '../empty-events';
+import { EventCard } from './event-card';
 
 type Props = {
     events: EventSummary[];

@@ -1,5 +1,5 @@
-import type { EventDetails } from "@/types/event";
-import { TriangleAlert } from "lucide-react";
+import type { EventDetails } from '@/types/event';
+import { TriangleAlert } from 'lucide-react';
 
 type Props = {
     event: EventDetails;
@@ -7,15 +7,15 @@ type Props = {
 
 export const MissingDetails = ({ event }: Props) => {
     const missing = [
-        !event.name && "Name",
-        !event.dates && "Dates",
-        !event.city && "City",
-        !event.category && "Category",
-        !event.description && "Description",
-        !event.image_path && "Featured image",
-        !event.location && "Location",
-        !event.map_path && "Venue map image",
-        !event.stands?.length && "Stands",
+        !event.name && 'Name',
+        !event.dates && 'Dates',
+        !event.city && 'City',
+        !event.category && 'Category',
+        !event.description && 'Description',
+        !event.image_path && 'Featured image',
+        !event.location && 'Location',
+        !event.map_path && 'Venue map image',
+        !event.stands?.length && 'Stands',
     ].filter((label) => label !== false);
 
     if (missing.length === 0) return null;
@@ -41,7 +41,7 @@ export const MissingDetails = ({ event }: Props) => {
                     <li key={label}>
                         <span className="font-semibold text-slate-950">
                             {label}
-                        </span>{" "}
+                        </span>{' '}
                         is missing
                     </li>
                 ))}

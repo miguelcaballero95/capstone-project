@@ -1,6 +1,6 @@
-import { buttonVariants } from "@/components/ui/button";
-import { EventSummary } from "@/types/event";
-import { Link } from "@inertiajs/react";
+import { buttonVariants } from '@/components/ui/button';
+import { EventSummary } from '@/types/event';
+import { Link } from '@inertiajs/react';
 import {
     CalendarDays,
     CircleCheck,
@@ -9,7 +9,7 @@ import {
     MapPin,
     Pencil,
     TriangleAlert,
-} from "lucide-react";
+} from 'lucide-react';
 
 type Props = {
     events: EventSummary[];
@@ -129,8 +129,8 @@ export const OrganizerEventsTable = ({ events, pastEvents = false }: Props) => {
                                             <Link
                                                 href={`/events/${event.id}`}
                                                 className={buttonVariants({
-                                                    variant: "ghost",
-                                                    size: "sm",
+                                                    variant: 'ghost',
+                                                    size: 'sm',
                                                 })}
                                             >
                                                 <Eye />
@@ -140,8 +140,8 @@ export const OrganizerEventsTable = ({ events, pastEvents = false }: Props) => {
                                                 <Link
                                                     href={`/events/${event.id}/edit`}
                                                     className={buttonVariants({
-                                                        variant: "ghost",
-                                                        size: "sm",
+                                                        variant: 'ghost',
+                                                        size: 'sm',
                                                     })}
                                                 >
                                                     <Pencil />

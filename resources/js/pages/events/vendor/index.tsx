@@ -1,6 +1,6 @@
-import { EventFilters } from "@/components/events/vendor/event-filters";
-import { EventsGrid } from "@/components/events/vendor/events-grid";
-import type { Category, City, EventSummary } from "@/types/event";
+import { EventFilters } from '@/components/events/vendor/event-filters';
+import { EventsGrid } from '@/components/events/vendor/events-grid';
+import type { Category, City, EventSummary } from '@/types/event';
 
 type Props = {
     events: EventSummary[];

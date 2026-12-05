@@ -1,5 +1,5 @@
-import { EventDetails } from "@/types/event";
-import { Building2, CalendarDays, ImageOff, MapPin, Tag } from "lucide-react";
+import { EventDetails } from '@/types/event';
+import { Building2, CalendarDays, ImageOff, MapPin, Tag } from 'lucide-react';
 
 type Props = {
     event: EventDetails;

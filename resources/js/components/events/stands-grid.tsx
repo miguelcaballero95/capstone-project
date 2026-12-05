@@ -1,6 +1,6 @@
-import { Stand } from "@/types/event";
-import { Ruler, Store } from "lucide-react";
-import { buttonVariants } from "../ui/button";
+import { Stand } from '@/types/event';
+import { Ruler, Store } from 'lucide-react';
+import { buttonVariants } from '../ui/button';
 
 type Props = {
     stands: Stand[];
@@ -57,7 +57,7 @@ export const StandsGrid = ({ stands, isOrganizer = false }: Props) => {
                                     <a
                                         href={`/applications/create?stand_id=${stand.id}`}
                                         className={buttonVariants({
-                                            size: "sm",
+                                            size: 'sm',
                                         })}
                                     >
                                         Apply for this stand

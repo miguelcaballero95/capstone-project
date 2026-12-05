@@ -65,6 +65,6 @@ export type ApplicationType = {
     stand_id: number;
     user_id: number;
     message: string;
-    status: "pending" | "approved" | "rejected";
+    status: 'pending' | 'approved' | 'rejected';
     submitted_at: string;
 };

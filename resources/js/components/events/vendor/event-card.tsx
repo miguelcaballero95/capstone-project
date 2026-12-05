@@ -1,6 +1,6 @@
-import { EventSummary } from "@/types/event";
-import { Link } from "@inertiajs/react";
-import { CalendarDays, ImageOff, MapPin, Sparkles } from "lucide-react";
+import { EventSummary } from '@/types/event';
+import { Link } from '@inertiajs/react';
+import { CalendarDays, ImageOff, MapPin, Sparkles } from 'lucide-react';
 
 type Props = {
     event: EventSummary;
@@ -13,7 +13,7 @@ export const EventCard = ({ event }: Props) => {
                 {event.image_path ? (
                     <img
                         src={event.image_path}
-                        alt={event.name ? `${event.name} cover` : "Event cover"}
+                        alt={event.name ? `${event.name} cover` : 'Event cover'}
                         className="size-full object-cover transition duration-500 group-hover:scale-105"
                     />
                 ) : (
