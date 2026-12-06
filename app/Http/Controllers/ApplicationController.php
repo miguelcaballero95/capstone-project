@@ -19,28 +19,58 @@ class ApplicationController extends Controller
      */
     public function index(): Response
     {
-        $applications = Auth::user()->applications()->get();
-        $response = [];
+        $user = Auth::user();
 
-        foreach ($applications as $application) {
-            $response[] = [
-                'id' => $application->id,
-                'stand_id' => $application->stand_id,
-                'user_id' => $application->user_id,
-                'message' => $application->message,
-                'status' => $application->status,
-                'submitted_at' => $application->created_at,
-                'stand' => [
-                    'id' => $application->stand->id,
-                    'label' => $application->stand->label,
-                    'size' => $application->stand->size,
-                    'description' => $application->stand->description,
-                ],
-                'event' => [
-                    'id' => $application->stand->event->id,
-                    'name' => $application->stand->event->name,
-                ],
-            ];
+        if ($user->role === 'vendor') {
+            $applications = Auth::user()->applications()->get();
+            $response = [];
+
+            foreach ($applications as $application) {
+                $response[] = [
+                    'id' => $application->id,
+                    'stand_id' => $application->stand_id,
+                    'user_id' => $application->user_id,
+                    'message' => $application->message,
+                    'status' => $application->status,
+                    'submitted_at' => $application->created_at,
+                    'stand' => [
+                        'id' => $application->stand->id,
+                        'label' => $application->stand->label,
+                        'size' => $application->stand->size,
+                        'description' => $application->stand->description,
+                    ],
+                    'event' => [
+                        'id' => $application->stand->event->id,
+                        'name' => $application->stand->event->name,
+                    ],
+                ];
+            }
+
+        } else {
+            $applications = Application::with('stand.event')
+                ->whereHas('stand.event', fn ($query) => $query->where('user_id', $user->id))
+                ->get();
+            $response = [];
+            foreach ($applications as $application) {
+                $response[] = [
+                    'id' => $application->id,
+                    'stand_id' => $application->stand_id,
+                    'user_id' => $application->user_id,
+                    'message' => $application->message,
+                    'status' => $application->status,
+                    'submitted_at' => $application->created_at,
+                    'stand' => [
+                        'id' => $application->stand->id,
+                        'label' => $application->stand->label,
+                        'size' => $application->stand->size,
+                        'description' => $application->stand->description,
+                    ],
+                    'event' => [
+                        'id' => $application->stand->event->id,
+                        'name' => $application->stand->event->name,
+                    ],
+                ];
+            }
         }
 
         return inertia('applications/index', [
@@ -113,6 +143,13 @@ class ApplicationController extends Controller
             'id' => $application->id,
             'stand_id' => $application->stand_id,
             'user_id' => $application->user_id,
+            'user' => [
+                'id' => $application->user->id,
+                'first_name' => $application->user->first_name,
+                'last_name' => $application->user->last_name,
+                'business_name' => $application->user->business_name,
+                'email' => $application->user->email,
+            ],
             'message' => $application->message,
             'status' => $application->status,
             'submitted_at' => $application->created_at,

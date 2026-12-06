@@ -1,46 +1,47 @@
-import { index } from '@/actions/App/Http/Controllers/ApplicationController';
-import { show as showEvent } from '@/actions/App/Http/Controllers/EventController';
-import { buttonVariants } from '@/components/ui/button';
-import { formatDate } from '@/lib/utils';
-import { ApplicationType } from '@/types/event';
-import { Link } from '@inertiajs/react';
-import { ArrowLeftIcon, InfoIcon, PencilIcon, Trash2Icon } from 'lucide-react';
+import { index } from "@/actions/App/Http/Controllers/ApplicationController";
+import { show as showEvent } from "@/actions/App/Http/Controllers/EventController";
+import { buttonVariants } from "@/components/ui/button";
+import { formatDate } from "@/lib/utils";
+import { ApplicationType } from "@/types/event";
+import { Link } from "@inertiajs/react";
+import { ArrowLeftIcon, InfoIcon, PencilIcon, Trash2Icon } from "lucide-react";
 
 type Props = {
     application: ApplicationType;
 };
 
 const statusStyles: Record<
-    ApplicationType['status'],
+    ApplicationType["status"],
     { label: string; badge: string; dot: string }
 > = {
     pending: {
-        label: 'Pending',
-        badge: 'bg-amber-50 text-amber-800 ring-amber-600/20',
-        dot: 'bg-amber-500',
+        label: "Pending",
+        badge: "bg-amber-50 text-amber-800 ring-amber-600/20",
+        dot: "bg-amber-500",
     },
     approved: {
-        label: 'Approved',
-        badge: 'bg-emerald-50 text-emerald-800 ring-emerald-600/20',
-        dot: 'bg-emerald-500',
+        label: "Approved",
+        badge: "bg-emerald-50 text-emerald-800 ring-emerald-600/20",
+        dot: "bg-emerald-500",
     },
     rejected: {
-        label: 'Rejected',
-        badge: 'bg-red-50 text-red-800 ring-red-600/20',
-        dot: 'bg-red-500',
+        label: "Rejected",
+        badge: "bg-red-50 text-red-800 ring-red-600/20",
+        dot: "bg-red-500",
     },
 };
 
 export default function ShowApplicationPage({ application }: Props) {
     const status = statusStyles[application.status];
+    console.log("application", application);
 
     return (
         <div className="space-y-8">
             <Link
                 href={index()}
                 className={
-                    buttonVariants({ size: 'sm', variant: 'ghost' }) +
-                    ' text-primary'
+                    buttonVariants({ size: "sm", variant: "ghost" }) +
+                    " text-primary"
                 }
             >
                 <ArrowLeftIcon aria-hidden="true" />
@@ -68,15 +69,15 @@ export default function ShowApplicationPage({ application }: Props) {
                     </h1>
                 </div>
 
-                {application.status === 'pending' && (
+                {application.status === "pending" && (
                     <div className="flex shrink-0 gap-2">
                         <Link
                             href="#"
                             aria-label="Edit application"
                             title="Edit application"
                             className={buttonVariants({
-                                variant: 'outline',
-                                size: 'icon-lg',
+                                variant: "outline",
+                                size: "icon-lg",
                             })}
                         >
                             <PencilIcon aria-hidden="true" />
@@ -86,8 +87,8 @@ export default function ShowApplicationPage({ application }: Props) {
                             aria-label="Delete application"
                             title="Delete application"
                             className={buttonVariants({
-                                variant: 'destructive',
-                                size: 'icon-lg',
+                                variant: "destructive",
+                                size: "icon-lg",
                             })}
                         >
                             <Trash2Icon aria-hidden="true" />
@@ -96,7 +97,7 @@ export default function ShowApplicationPage({ application }: Props) {
                 )}
             </header>
 
-            {application.status === 'approved' && (
+            {application.status === "approved" && (
                 <div
                     role="note"
                     className="flex items-start gap-3 rounded-2xl border border-blue-100 bg-blue-50 p-4 text-sm leading-6 text-slate-700"
