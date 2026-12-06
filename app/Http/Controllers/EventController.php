@@ -212,7 +212,7 @@ class EventController extends Controller
             })->toArray(),
         ];
 
-        return inertia('events/edit', [
+        return inertia('events/organizer/edit', [
             'event' => $eventMapped,
             'cities' => $cities,
             'categories' => $categories,

@@ -2,15 +2,15 @@ import {
     destroy,
     index,
     update,
-} from '@/actions/App/Http/Controllers/EventController';
-import { EventDetails } from '@/components/events/form/event-details';
-import { EventMedia } from '@/components/events/form/event-media';
-import { EventStands } from '@/components/events/form/event-stands';
-import { Button, buttonVariants } from '@/components/ui/button';
-import { Separator } from '@/components/ui/separator';
-import type { EventCategoryType, EventType } from '@/types/event';
-import { Form, Head, Link } from '@inertiajs/react';
-import { Check, Trash } from 'lucide-react';
+} from "@/actions/App/Http/Controllers/EventController";
+import { EventDetails } from "@/components/events/form/event-details";
+import { EventMedia } from "@/components/events/form/event-media";
+import { EventStands } from "@/components/events/form/event-stands";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
+import type { EventCategoryType, EventType } from "@/types/event";
+import { Form, Head, Link } from "@inertiajs/react";
+import { Check, Trash } from "lucide-react";
 
 type Props = {
     event: EventType;
@@ -31,7 +31,7 @@ export default function EditEventPage({
     return (
         <>
             <Head title="Edit Event" />
-            <div className="mx-auto max-w-4xl space-y-4">
+            <div className="mx-auto max-w-5xl space-y-4">
                 <div className="flex items-center justify-between">
                     <div>
                         <h1 className="text-2xl font-bold tracking-tight">
@@ -84,7 +84,7 @@ export default function EditEventPage({
                                 <Link
                                     href={index()}
                                     className={buttonVariants({
-                                        variant: 'outline',
+                                        variant: "outline",
                                     })}
                                 >
                                     Cancel
@@ -94,7 +94,7 @@ export default function EditEventPage({
                                     disabled={processing}
                                     data-test="edit-event"
                                 >
-                                    {processing ? 'Saving...' : 'Edit Event'}
+                                    {processing ? "Saving..." : "Edit Event"}
                                 </Button>
                             </div>
                         </>
