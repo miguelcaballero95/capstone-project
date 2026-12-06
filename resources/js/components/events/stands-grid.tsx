@@ -1,4 +1,6 @@
+import { index } from "@/actions/App/Http/Controllers/ApplicationController";
 import { Stand } from "@/types/event";
+import { Link } from "@inertiajs/react";
 import { Ruler, Store } from "lucide-react";
 import { buttonVariants } from "../ui/button";
 
@@ -52,6 +54,9 @@ export const StandsGrid = ({ stands, isOrganizer = false }: Props) => {
                                 <p>
                                     This stand has {stand.applications_count}{" "}
                                     applications.
+                                    <Link href={index()}>
+                                        View applications
+                                    </Link>
                                 </p>
                             )}
                             {!isOrganizer && (
