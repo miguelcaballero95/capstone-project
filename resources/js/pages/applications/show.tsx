@@ -1,18 +1,35 @@
 import { index } from "@/actions/App/Http/Controllers/ApplicationController";
 import { show as showEvent } from "@/actions/App/Http/Controllers/EventController";
 import { ApplicationStatus } from "@/components/applications/application-status";
-import { buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { Field } from "@/components/ui/field";
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from "@/components/ui/select";
 import { ApplicationType } from "@/types/event";
-import { Link, usePage } from "@inertiajs/react";
-import { ArrowLeftIcon, InfoIcon, PencilIcon, Trash2Icon } from "lucide-react";
+import { Form, Link, usePage } from "@inertiajs/react";
+import {
+    ArrowLeftIcon,
+    InfoIcon,
+    PencilIcon,
+    Trash2Icon,
+    TriangleAlertIcon,
+} from "lucide-react";
 
 type Props = {
     application: ApplicationType;
 };
 
-export default function ShowApplicationPage({ application }: Props) {
-    console.log("application", application);
+const reviewOptions = [
+    { value: "approved", label: "Approve application" },
+    { value: "rejected", label: "Reject application" },
+];
 
+export default function ShowApplicationPage({ application }: Props) {
     const { auth } = usePage().props;
     const isOrganizer = auth.user.role === "organizer";
 
@@ -136,6 +153,56 @@ export default function ShowApplicationPage({ application }: Props) {
                     </dd>
                 </div>
             </dl>
+
+            {isOrganizer && application.status === "pending" && (
+                <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                    <h2 className="text-lg font-bold text-slate-950">Review</h2>
+
+                    <div
+                        role="alert"
+                        className="flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-900"
+                    >
+                        <TriangleAlertIcon
+                            aria-hidden="true"
+                            className="mt-0.5 size-4 shrink-0 text-amber-700"
+                        />
+                        <p>
+                            This action is irreversible. Once submitted, the
+                            stand will no longer accept applications and all
+                            other applications for it will be marked as
+                            rejected.
+                        </p>
+                    </div>
+
+                    <Form action="#" method="post" className="space-y-4">
+                        <Field>
+                            <Select
+                                name="status"
+                                items={reviewOptions}
+                                required
+                            >
+                                <SelectTrigger
+                                    id="review"
+                                    className="w-full sm:w-72"
+                                >
+                                    <SelectValue placeholder="Approve or reject" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    {reviewOptions.map((option) => (
+                                        <SelectItem
+                                            key={option.value}
+                                            value={option.value}
+                                        >
+                                            {option.label}
+                                        </SelectItem>
+                                    ))}
+                                </SelectContent>
+                            </Select>
+                        </Field>
+                        <Button type="submit">Submit review</Button>
+                    </Form>
+                </section>
+            )}
         </div>
     );
 }
