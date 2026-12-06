@@ -54,13 +54,16 @@ class ApplicationController extends Controller
                 ->get();
             $response = [];
             foreach ($applications as $application) {
+
+                $submittedAt = $application->created_at->format('M j, Y');
+
                 $response[] = [
                     'id' => $application->id,
                     'stand_id' => $application->stand_id,
                     'user_id' => $application->user_id,
                     'message' => $application->message,
                     'status' => $application->status,
-                    'submitted_at' => $application->created_at,
+                    'submitted_at' => $submittedAt,
                     'stand' => [
                         'id' => $application->stand->id,
                         'label' => $application->stand->label,
