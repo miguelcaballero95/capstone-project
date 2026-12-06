@@ -144,6 +144,7 @@ class ApplicationController extends Controller
      */
     public function show(Application $application): Response
     {
+        $submittedAt = $application->created_at->format('M j, Y');
         $response = [
             'id' => $application->id,
             'stand_id' => $application->stand_id,
@@ -157,7 +158,7 @@ class ApplicationController extends Controller
             ],
             'message' => $application->message,
             'status' => $application->status,
-            'submitted_at' => $application->created_at,
+            'submitted_at' => $submittedAt,
             'stand' => [
                 'id' => $application->stand->id,
                 'label' => $application->stand->label,

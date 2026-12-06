@@ -68,4 +68,11 @@ export type ApplicationType = {
     message: string;
     status: "pending" | "approved" | "rejected";
     submitted_at: string;
+    user: {
+        business_name?: string;
+        first_name: string;
+        last_name: string;
+        email: string;
+        id: number;
+    };
 };
