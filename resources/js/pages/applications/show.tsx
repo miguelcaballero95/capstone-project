@@ -87,6 +87,30 @@ export default function ShowApplicationPage({ application }: Props) {
             )}
 
             <dl className="divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+                {isOrganizer && (
+                    <div className="grid gap-1 px-6 py-5 sm:grid-cols-[10rem_1fr] sm:gap-6">
+                        <dt className="text-sm font-semibold text-slate-500">
+                            Applicant
+                        </dt>
+                        <dd className="space-y-0.5">
+                            <p className="font-bold text-slate-950">
+                                {application.user.first_name}{" "}
+                                {application.user.last_name}
+                            </p>
+                            {application.user.business_name && (
+                                <p className="text-slate-600">
+                                    {application.user.business_name}
+                                </p>
+                            )}
+                            <a
+                                href={`mailto:${application.user.email}`}
+                                className="text-primary underline-offset-4 hover:underline"
+                            >
+                                {application.user.email}
+                            </a>
+                        </dd>
+                    </div>
+                )}
                 <div className="grid gap-1 px-6 py-5 sm:grid-cols-[10rem_1fr] sm:gap-6">
                     <dt className="text-sm font-semibold text-slate-500">
                         Stand
