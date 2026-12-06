@@ -17,6 +17,7 @@ import { ApplicationType } from "@/types/event";
 import { Form, Link, usePage } from "@inertiajs/react";
 import {
     ArrowLeftIcon,
+    CircleCheckIcon,
     InfoIcon,
     PencilIcon,
     Trash2Icon,
@@ -51,6 +52,19 @@ export default function ShowApplicationPage({ application }: Props) {
                 <ArrowLeftIcon aria-hidden="true" />
                 Back to applications
             </Link>
+
+            {flash.success && (
+                <div
+                    role="status"
+                    className="flex items-start gap-3 rounded-2xl border border-green-200 bg-green-50 p-4 text-sm leading-6 text-green-900"
+                >
+                    <CircleCheckIcon
+                        aria-hidden="true"
+                        className="mt-0.5 size-4 shrink-0 text-green-700"
+                    />
+                    <p>{flash.success}</p>
+                </div>
+            )}
 
             <header className="flex items-start justify-between gap-4">
                 <div className="space-y-3">

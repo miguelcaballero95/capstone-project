@@ -201,7 +201,7 @@ class ApplicationController extends Controller
             'status' => 'required|string|in:approved,rejected',
         ]);
 
-        // $application->update($validated);
+        $application->update($validated);
 
         Inertia::flash('success', 'Application status updated successfully.');
 
