@@ -1,6 +1,6 @@
-import { index } from "@/actions/App/Http/Controllers/EventController";
-import { Link } from "@inertiajs/react";
-import { ArrowRightIcon, FileTextIcon } from "lucide-react";
+import { index } from '@/actions/App/Http/Controllers/EventController';
+import { Link } from '@inertiajs/react';
+import { ArrowRightIcon, FileTextIcon } from 'lucide-react';
 
 export const EmptyApplications = () => {
     return (

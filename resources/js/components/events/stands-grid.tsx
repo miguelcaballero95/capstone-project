@@ -1,14 +1,14 @@
-import { index } from "@/actions/App/Http/Controllers/ApplicationController";
-import { Stand } from "@/types/event";
-import { Link } from "@inertiajs/react";
+import { index } from '@/actions/App/Http/Controllers/ApplicationController';
+import { Stand } from '@/types/event';
+import { Link } from '@inertiajs/react';
 import {
     ChevronRight,
     CircleCheck,
     FileText,
     Ruler,
     Store,
-} from "lucide-react";
-import { buttonVariants } from "../ui/button";
+} from 'lucide-react';
+import { buttonVariants } from '../ui/button';
 
 type Props = {
     stands: Stand[];
@@ -68,8 +68,8 @@ export const StandsGrid = ({ stands, isOrganizer = false }: Props) => {
                                         </p>
                                         <p className="text-sm text-emerald-800">
                                             {isOrganizer
-                                                ? "One application has been approved for this stand."
-                                                : "This stand has been taken and is no longer available."}
+                                                ? 'One application has been approved for this stand.'
+                                                : 'This stand has been taken and is no longer available.'}
                                         </p>
                                     </div>
                                 </div>
@@ -108,7 +108,7 @@ export const StandsGrid = ({ stands, isOrganizer = false }: Props) => {
                                         <a
                                             href={`/applications/create?stand_id=${stand.id}`}
                                             className={buttonVariants({
-                                                size: "sm",
+                                                size: 'sm',
                                             })}
                                         >
                                             Apply for this stand

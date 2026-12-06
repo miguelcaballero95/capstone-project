@@ -1,20 +1,20 @@
 import {
     index,
     updateStatus,
-} from "@/actions/App/Http/Controllers/ApplicationController";
-import { show as showEvent } from "@/actions/App/Http/Controllers/EventController";
-import { ApplicationStatus } from "@/components/applications/application-status";
-import { Button, buttonVariants } from "@/components/ui/button";
-import { Field, FieldDescription } from "@/components/ui/field";
+} from '@/actions/App/Http/Controllers/ApplicationController';
+import { show as showEvent } from '@/actions/App/Http/Controllers/EventController';
+import { ApplicationStatus } from '@/components/applications/application-status';
+import { Button, buttonVariants } from '@/components/ui/button';
+import { Field, FieldDescription } from '@/components/ui/field';
 import {
     Select,
     SelectContent,
     SelectItem,
     SelectTrigger,
     SelectValue,
-} from "@/components/ui/select";
-import { ApplicationType } from "@/types/event";
-import { Form, Link, usePage } from "@inertiajs/react";
+} from '@/components/ui/select';
+import { ApplicationType } from '@/types/event';
+import { Form, Link, usePage } from '@inertiajs/react';
 import {
     ArrowLeftIcon,
     CircleCheckIcon,
@@ -22,15 +22,15 @@ import {
     PencilIcon,
     Trash2Icon,
     TriangleAlertIcon,
-} from "lucide-react";
+} from 'lucide-react';
 
 type Props = {
     application: ApplicationType;
 };
 
 const reviewOptions = [
-    { value: "approved", label: "Approve application" },
-    { value: "rejected", label: "Reject application" },
+    { value: 'approved', label: 'Approve application' },
+    { value: 'rejected', label: 'Reject application' },
 ];
 
 export default function ShowApplicationPage({ application }: Props) {
@@ -38,15 +38,15 @@ export default function ShowApplicationPage({ application }: Props) {
     const auth = page.props.auth;
     const flash = page.flash;
 
-    const isOrganizer = auth.user.role === "organizer";
+    const isOrganizer = auth.user.role === 'organizer';
 
     return (
         <div className="space-y-4">
             <Link
                 href={index()}
                 className={
-                    buttonVariants({ size: "sm", variant: "ghost" }) +
-                    " text-primary"
+                    buttonVariants({ size: 'sm', variant: 'ghost' }) +
+                    ' text-primary'
                 }
             >
                 <ArrowLeftIcon aria-hidden="true" />
@@ -79,15 +79,15 @@ export default function ShowApplicationPage({ application }: Props) {
                     </h1>
                 </div>
 
-                {!isOrganizer && application.status === "pending" && (
+                {!isOrganizer && application.status === 'pending' && (
                     <div className="flex shrink-0 gap-2">
                         <Link
                             href="#"
                             aria-label="Edit application"
                             title="Edit application"
                             className={buttonVariants({
-                                variant: "outline",
-                                size: "icon-lg",
+                                variant: 'outline',
+                                size: 'icon-lg',
                             })}
                         >
                             <PencilIcon aria-hidden="true" />
@@ -97,8 +97,8 @@ export default function ShowApplicationPage({ application }: Props) {
                             aria-label="Delete application"
                             title="Delete application"
                             className={buttonVariants({
-                                variant: "destructive",
-                                size: "icon-lg",
+                                variant: 'destructive',
+                                size: 'icon-lg',
                             })}
                         >
                             <Trash2Icon aria-hidden="true" />
@@ -107,7 +107,7 @@ export default function ShowApplicationPage({ application }: Props) {
                 )}
             </header>
 
-            {!isOrganizer && application.status === "approved" && (
+            {!isOrganizer && application.status === 'approved' && (
                 <div
                     role="note"
                     className="flex items-start gap-3 rounded-2xl border border-blue-100 bg-blue-50 p-4 text-sm leading-6 text-slate-700"
@@ -131,7 +131,7 @@ export default function ShowApplicationPage({ application }: Props) {
                         </dt>
                         <dd className="space-y-0.5">
                             <p className="font-bold text-slate-950">
-                                {application.user.first_name}{" "}
+                                {application.user.first_name}{' '}
                                 {application.user.last_name}
                             </p>
                             {application.user.business_name && (
@@ -174,7 +174,7 @@ export default function ShowApplicationPage({ application }: Props) {
                 </div>
             </dl>
 
-            {isOrganizer && application.status === "pending" && (
+            {isOrganizer && application.status === 'pending' && (
                 <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
                     <h2 className="text-lg font-bold text-slate-950">Review</h2>
 
@@ -233,8 +233,8 @@ export default function ShowApplicationPage({ application }: Props) {
                                 </Field>
                                 <Button type="submit" disabled={processing}>
                                     {processing
-                                        ? "Submitting..."
-                                        : "Submit review"}
+                                        ? 'Submitting...'
+                                        : 'Submit review'}
                                 </Button>
                             </>
                         )}
