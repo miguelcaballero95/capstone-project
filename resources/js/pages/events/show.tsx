@@ -4,7 +4,7 @@ import { StandsGrid } from "@/components/events/stands-grid";
 import { buttonVariants } from "@/components/ui/button";
 import type { EventDetails } from "@/types/event";
 import { Link, usePage } from "@inertiajs/react";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Pencil } from "lucide-react";
 
 type Props = {
     event: EventDetails;
@@ -28,9 +28,25 @@ export default function EventShowPage({ event }: Props) {
                     Back to events
                 </Link>
                 {isOrganizer && <MissingDetails event={event} />}
-                <h1 className="text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
-                    {event.name}
-                </h1>
+                <header className="flex items-start justify-between gap-4">
+                    <h1 className="text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
+                        {event.name}
+                    </h1>
+                    {isOrganizer && (
+                        <Link
+                            href={`/events/${event.id}/edit`}
+                            className={
+                                buttonVariants({
+                                    variant: "secondary",
+                                    size: "lg",
+                                }) + " shrink-0"
+                            }
+                        >
+                            <Pencil aria-hidden="true" />
+                            Edit event
+                        </Link>
+                    )}
+                </header>
                 {event.description && (
                     <section className="space-y-3">
                         <p className="max-w-prose leading-7 whitespace-pre-line text-slate-600">
