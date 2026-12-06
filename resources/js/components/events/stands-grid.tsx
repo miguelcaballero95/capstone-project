@@ -83,7 +83,7 @@ export const StandsGrid = ({ stands, isOrganizer = false }: Props) => {
                                                 className="size-4 text-blue-700"
                                                 aria-hidden="true"
                                             />
-                                            Review applications (
+                                            Applications (
                                             {stand.applications.pending})
                                         </p>
                                         <Link
