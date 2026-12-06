@@ -56,4 +56,6 @@ Route::middleware('auth')->group(function () {
         ->name('applications.show');
     Route::post('/applications', [ApplicationController::class, 'store'])
         ->name('applications.store');
+    Route::patch('/applications/{application}/status', [ApplicationController::class, 'updateStatus'])
+        ->name('applications.updateStatus');
 });

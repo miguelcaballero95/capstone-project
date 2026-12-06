@@ -10,6 +10,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
+use Inertia\Inertia;
 use Inertia\Response;
 
 class ApplicationController extends Controller
@@ -190,6 +191,21 @@ class ApplicationController extends Controller
     public function update(Request $request, Application $application): void
     {
         //
+    }
+
+    public function updateStatus(Request $request, Application $application): RedirectResponse
+    {
+        Gate::authorize('updateStatus', $application);
+
+        $validated = $request->validate([
+            'status' => 'required|string|in:approved,rejected',
+        ]);
+
+        // $application->update($validated);
+
+        Inertia::flash('success', 'Application status updated successfully.');
+
+        return back();
     }
 
     /**

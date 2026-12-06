@@ -1,8 +1,11 @@
-import { index } from "@/actions/App/Http/Controllers/ApplicationController";
+import {
+    index,
+    updateStatus,
+} from "@/actions/App/Http/Controllers/ApplicationController";
 import { show as showEvent } from "@/actions/App/Http/Controllers/EventController";
 import { ApplicationStatus } from "@/components/applications/application-status";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { Field } from "@/components/ui/field";
+import { Field, FieldDescription } from "@/components/ui/field";
 import {
     Select,
     SelectContent,
@@ -30,7 +33,10 @@ const reviewOptions = [
 ];
 
 export default function ShowApplicationPage({ application }: Props) {
-    const { auth } = usePage().props;
+    const page = usePage();
+    const auth = page.props.auth;
+    const flash = page.flash;
+
     const isOrganizer = auth.user.role === "organizer";
 
     return (
@@ -174,32 +180,50 @@ export default function ShowApplicationPage({ application }: Props) {
                         </p>
                     </div>
 
-                    <Form action="#" method="post" className="space-y-4">
-                        <Field>
-                            <Select
-                                name="status"
-                                items={reviewOptions}
-                                required
-                            >
-                                <SelectTrigger
-                                    id="review"
-                                    className="w-full sm:w-72"
-                                >
-                                    <SelectValue placeholder="Approve or reject" />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    {reviewOptions.map((option) => (
-                                        <SelectItem
-                                            key={option.value}
-                                            value={option.value}
+                    <Form
+                        {...updateStatus.form({
+                            application: application.id,
+                        })}
+                        className="space-y-4"
+                    >
+                        {({ errors, processing }) => (
+                            <>
+                                <Field>
+                                    <Select
+                                        name="status"
+                                        items={reviewOptions}
+                                        required
+                                    >
+                                        <SelectTrigger
+                                            id="review"
+                                            className="w-full sm:w-72"
                                         >
-                                            {option.label}
-                                        </SelectItem>
-                                    ))}
-                                </SelectContent>
-                            </Select>
-                        </Field>
-                        <Button type="submit">Submit review</Button>
+                                            <SelectValue placeholder="Approve or reject" />
+                                        </SelectTrigger>
+                                        <SelectContent>
+                                            {reviewOptions.map((option) => (
+                                                <SelectItem
+                                                    key={option.value}
+                                                    value={option.value}
+                                                >
+                                                    {option.label}
+                                                </SelectItem>
+                                            ))}
+                                        </SelectContent>
+                                    </Select>
+                                    {errors.status && (
+                                        <FieldDescription className="text-destructive">
+                                            {errors.status}
+                                        </FieldDescription>
+                                    )}
+                                </Field>
+                                <Button type="submit" disabled={processing}>
+                                    {processing
+                                        ? "Submitting..."
+                                        : "Submit review"}
+                                </Button>
+                            </>
+                        )}
                     </Form>
                 </section>
             )}

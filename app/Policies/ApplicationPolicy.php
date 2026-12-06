@@ -39,6 +39,11 @@ class ApplicationPolicy
         return false;
     }
 
+     public function updateStatus(User $user, Application $application): bool
+    {
+        return $user->role === 'organizer' && $application->stand->event->user_id === $user->id;
+    }
+
     /**
      * Determine whether the user can delete the model.
      */
