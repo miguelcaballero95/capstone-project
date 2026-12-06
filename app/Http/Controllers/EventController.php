@@ -84,7 +84,10 @@ class EventController extends Controller
                     'label' => $stand->label,
                     'size' => $stand->size,
                     'description' => $stand->description,
-                    'applications_count' => $stand->applications->count(),
+                    'applications' => [
+                        'approved' => $stand->applications->where('status', 'approved')->count(),
+                        'pending' => $stand->applications->where('status', 'pending')->count(),
+                    ],
                 ];
             })->toArray(),
         ];

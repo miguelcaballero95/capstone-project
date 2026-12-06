@@ -53,7 +53,10 @@ export type Stand = {
     label: string;
     size: string;
     description: string;
-    applications_count: number;
+    applications: {
+        approved: number;
+        pending: number;
+    };
 };
 
 export type ApplicationType = {

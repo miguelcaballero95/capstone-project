@@ -50,15 +50,15 @@ export const StandsGrid = ({ stands, isOrganizer = false }: Props) => {
                                     {stand.description}
                                 </p>
                             )}
-                            {isOrganizer && stand.applications_count > 0 && (
+                            {isOrganizer && stand.applications.pending > 0 && (
                                 <div className="mt-4 flex items-center justify-between gap-3 border-t border-slate-100 pt-4">
                                     <p className="flex items-center gap-2 text-sm font-semibold text-slate-950">
                                         <FileText
                                             className="size-4 text-blue-700"
                                             aria-hidden="true"
                                         />
-                                        {stand.applications_count}{" "}
-                                        {stand.applications_count === 1
+                                        {stand.applications.pending}{" "}
+                                        {stand.applications.pending === 1
                                             ? "application"
                                             : "applications"}
                                     </p>
