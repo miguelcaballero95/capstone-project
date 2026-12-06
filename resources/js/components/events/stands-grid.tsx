@@ -1,7 +1,7 @@
 import { index } from "@/actions/App/Http/Controllers/ApplicationController";
 import { Stand } from "@/types/event";
 import { Link } from "@inertiajs/react";
-import { Ruler, Store } from "lucide-react";
+import { ChevronRight, FileText, Ruler, Store } from "lucide-react";
 import { buttonVariants } from "../ui/button";
 
 type Props = {
@@ -51,13 +51,28 @@ export const StandsGrid = ({ stands, isOrganizer = false }: Props) => {
                                 </p>
                             )}
                             {isOrganizer && stand.applications_count > 0 && (
-                                <p>
-                                    This stand has {stand.applications_count}{" "}
-                                    applications.
-                                    <Link href={index()}>
-                                        View applications
+                                <div className="mt-4 flex items-center justify-between gap-3 border-t border-slate-100 pt-4">
+                                    <p className="flex items-center gap-2 text-sm font-semibold text-slate-950">
+                                        <FileText
+                                            className="size-4 text-blue-700"
+                                            aria-hidden="true"
+                                        />
+                                        {stand.applications_count}{" "}
+                                        {stand.applications_count === 1
+                                            ? "application"
+                                            : "applications"}
+                                    </p>
+                                    <Link
+                                        href={index()}
+                                        className="inline-flex items-center gap-1 rounded-md text-sm font-semibold text-blue-700 hover:text-blue-800 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+                                    >
+                                        Review
+                                        <ChevronRight
+                                            className="size-4"
+                                            aria-hidden="true"
+                                        />
                                     </Link>
-                                </p>
+                                </div>
                             )}
                             {!isOrganizer && (
                                 <div className="mt-4 flex flex-col gap-2 border-t border-slate-100 pt-4">

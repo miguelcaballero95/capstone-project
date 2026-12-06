@@ -14,7 +14,7 @@ export default function EventShowPage({ event }: Props) {
     const { auth } = usePage().props;
     const isOrganizer = auth.user.role === "organizer";
     return (
-        <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[380px_1fr] lg:items-start">
+        <div className="mx-auto grid  gap-8 lg:grid-cols-[380px_1fr] lg:items-start">
             <EventSidebar event={event} />
             <div className="space-y-4">
                 <Link

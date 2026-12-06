@@ -47,6 +47,8 @@ class ApplicationController extends Controller
             }
 
         } else {
+
+            // Get all applications for stands that belong to events created by the current organizer user
             $applications = Application::with('stand.event')
                 ->whereHas('stand.event', fn ($query) => $query->where('user_id', $user->id))
                 ->get();
