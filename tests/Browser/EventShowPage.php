@@ -137,3 +137,40 @@ it('shows review text for organizers when a stand has applications', function ()
         ->click('Review')
         ->assertPathIs('/applications');
 });
+
+it('shows apply button for vendors', function () {
+    $organizer = User::factory()->organizer()->create();
+    $vendor = User::factory()->vendor()->create();
+    $event = createCompleteEventTest($organizer);
+
+    $this->actingAs($vendor);
+
+    visit("/events/{$event->id}")
+        ->assertSee('Interested in this stand?')
+        ->assertSee('Apply for this stand')
+        ->assertPathIs("/events/{$event->id}");
+});
+
+it('does not show apply button for organizers', function () {
+    $organizer = User::factory()->organizer()->create();
+    $event = createCompleteEventTest($organizer);
+
+    $this->actingAs($organizer);
+
+    visit("/events/{$event->id}")
+        ->assertDontSee('Interested in this stand?')
+        ->assertDontSee('Apply for this stand')
+        ->assertPathIs("/events/{$event->id}");
+});
+
+it('redirects to application create page when vendor clicks apply button', function () {
+    $organizer = User::factory()->organizer()->create();
+    $vendor = User::factory()->vendor()->create();
+    $event = createCompleteEventTest($organizer);
+
+    $this->actingAs($vendor);
+
+    visit("/events/{$event->id}")
+        ->click('Apply for this stand')
+        ->assertPathIs('/applications/create');
+});
