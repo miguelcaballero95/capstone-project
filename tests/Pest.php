@@ -1,5 +1,7 @@
 <?php
 
+use App\Models\Event;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -44,7 +46,37 @@ expect()->extend('toBeOne', function () {
 |
 */
 
-function something()
+function createEventTest(User $user, bool $past = false): Event
 {
-    // ..
+    return $past ?
+        Event::factory()->past()->create([
+            'user_id' => $user->id,
+        ]) :
+        Event::factory()->create([
+            'user_id' => $user->id,
+        ]);
+
+}
+
+function createCompleteEventTest(User $user): Event
+{
+    $event = createEventTest($user);
+    $event->update([
+        'image_path' => '/storage/events/default.jpg',
+        'map_path' => '/storage/events/default-map.jpg',
+    ]);
+    $event->stands()->createMany([
+        [
+            'label' => 'Stand 1',
+            'description' => 'Description for Stand 1',
+            'size' => '10x10ft',
+        ],
+        [
+            'label' => 'Stand 2',
+            'description' => 'Description for Stand 2',
+            'size' => '15x15ft',
+        ],
+    ]);
+
+    return $event;
 }
