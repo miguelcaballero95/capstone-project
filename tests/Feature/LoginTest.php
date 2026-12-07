@@ -24,13 +24,13 @@ it('shows validation errors when required fields are missing', function () {
         'email',
         'password',
     ]);
+
+    $this->assertGuest();
 });
 
 it('does not log in a user with invalid credentials', function () {
 
-    $user = User::factory()->create([
-        'password' => 'Password123!',
-    ]);
+    $user = User::factory()->create();
 
     $response = $this->post('/login', [
         'email' => $user->email,
