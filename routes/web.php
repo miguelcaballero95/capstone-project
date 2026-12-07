@@ -40,11 +40,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/events/past', [EventController::class, 'past'])
         ->can('create', Event::class)
         ->name('events.past');
-    Route::get('/events/{event}', [EventController::class, 'show'])
-        ->name('events.show');
     Route::get('/events/create', [EventController::class, 'create'])
         ->can('create', Event::class)
         ->name('events.create');
+    Route::get('/events/{event}', [EventController::class, 'show'])
+        ->name('events.show');
     Route::post('/events', [EventController::class, 'store'])
         ->can('create', Event::class)
         ->name('events.store');
@@ -57,10 +57,10 @@ Route::middleware('auth')->group(function () {
     // Applications
     Route::get('/applications', [ApplicationController::class, 'index'])
         ->name('applications.index');
-    Route::get('/applications/{application}', [ApplicationController::class, 'show'])
-        ->name('applications.show');
     Route::get('/applications/create', [ApplicationController::class, 'create'])
         ->name('applications.create');
+    Route::get('/applications/{application}', [ApplicationController::class, 'show'])
+        ->name('applications.show');
     Route::post('/applications', [ApplicationController::class, 'store'])
         ->name('applications.store');
     Route::patch('/applications/{application}/status', [ApplicationController::class, 'updateStatus'])
