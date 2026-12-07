@@ -61,6 +61,18 @@ it('shows past events link', function () {
         ->assertPathIs('/events');
 });
 
+it('redirects to past events page when clicking past events link', function () {
+
+    $user = User::factory()->organizer()->create();
+    $this->actingAs($user);
+
+    createEventTest($user);
+
+    visit('/events')
+        ->click('View past events')
+        ->assertPathIs('/events/past');
+});
+
 it('shows empty message when no events', function () {
 
     $user = User::factory()->organizer()->create();
@@ -113,4 +125,47 @@ it('shows events table with an event complete', function () {
         ->assertSee('View')
         ->assertSee('All details added')
         ->assertPathIs('/events');
+});
+
+it('redirects to create event page when clicking new event', function () {
+
+    $user = User::factory()->organizer()->create();
+    $this->actingAs($user);
+
+    visit('/events')
+        ->click('New event')
+        ->assertPathIs('/events/create');
+});
+
+it('redirects to edit event page when clicking edit event', function () {
+
+    $user = User::factory()->organizer()->create();
+    $event = createEventTest($user);
+    $this->actingAs($user);
+
+    visit('/events')
+        ->click('Edit')
+        ->assertPathIs("/events/{$event->id}/edit");
+});
+
+it('redirects to view event page when clicking view event', function () {
+
+    $user = User::factory()->organizer()->create();
+    $event = createEventTest($user);
+    $this->actingAs($user);
+
+    visit('/events')
+        ->click('View')
+        ->assertPathIs("/events/{$event->id}");
+});
+
+it('redirects to view event page when clicking name of event', function () {
+
+    $user = User::factory()->organizer()->create();
+    $event = createEventTest($user);
+    $this->actingAs($user);
+
+    visit('/events')
+        ->click($event->name)
+        ->assertPathIs("/events/{$event->id}");
 });
