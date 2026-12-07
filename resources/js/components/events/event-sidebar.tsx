@@ -1,5 +1,12 @@
 import { EventDetails } from "@/types/event";
-import { Building2, CalendarDays, ImageOff, MapPin, Tag } from "lucide-react";
+import {
+    Building2,
+    CalendarDays,
+    ImageOff,
+    Mail,
+    MapPin,
+    Tag,
+} from "lucide-react";
 
 type Props = {
     event: EventDetails;
@@ -25,45 +32,75 @@ export const EventSidebar = ({ event, isOrganizer }: Props) => {
                 )}
             </div>
 
-            <dl className="flex flex-col gap-3 text-slate-600 sm:flex-row sm:flex-wrap sm:gap-x-8 lg:flex-col">
-                <div className="flex items-center gap-2">
-                    <dt className="sr-only">Date</dt>
-                    <CalendarDays
-                        className="size-4 shrink-0 text-blue-700"
-                        aria-hidden="true"
-                    />
-                    <dd>{event.dates}</dd>
-                </div>
-                {event.location && (
+            {!isOrganizer && (
+                <section className="space-y-3">
+                    <h2 className="text-xl font-extrabold tracking-tight text-slate-950">
+                        Organizer
+                    </h2>
+                    {event.organizer.business_name && (
+                        <div className="flex items-center gap-2">
+                            <dt className="sr-only">Business Name</dt>
+                            <Building2
+                                className="size-4 shrink-0 text-blue-700"
+                                aria-hidden="true"
+                            />
+                            <dd>{event.organizer.business_name}</dd>
+                        </div>
+                    )}
                     <div className="flex items-center gap-2">
-                        <dt className="sr-only">Location</dt>
-                        <MapPin
+                        <dt className="sr-only">Organizer email</dt>
+                        <Mail
                             className="size-4 shrink-0 text-blue-700"
                             aria-hidden="true"
                         />
-                        <dd>{event.location}</dd>
+                        <dd>{event.organizer.email}</dd>
                     </div>
-                )}
-                {event.city && (
+                </section>
+            )}
+            <section className="space-y-3">
+                <h2 className="text-xl font-extrabold tracking-tight text-slate-950">
+                    Event details
+                </h2>
+                <dl className="flex flex-col gap-3 text-slate-600 sm:flex-row sm:flex-wrap sm:gap-x-8 lg:flex-col">
                     <div className="flex items-center gap-2">
-                        <dt className="sr-only">City</dt>
-                        <Building2
+                        <dt className="sr-only">Date</dt>
+                        <CalendarDays
                             className="size-4 shrink-0 text-blue-700"
                             aria-hidden="true"
                         />
-                        <dd>{event.city}</dd>
+                        <dd>{event.dates}</dd>
                     </div>
-                )}
+                    {event.location && (
+                        <div className="flex items-center gap-2">
+                            <dt className="sr-only">Location</dt>
+                            <MapPin
+                                className="size-4 shrink-0 text-blue-700"
+                                aria-hidden="true"
+                            />
+                            <dd>{event.location}</dd>
+                        </div>
+                    )}
+                    {event.city && (
+                        <div className="flex items-center gap-2">
+                            <dt className="sr-only">City</dt>
+                            <Building2
+                                className="size-4 shrink-0 text-blue-700"
+                                aria-hidden="true"
+                            />
+                            <dd>{event.city}</dd>
+                        </div>
+                    )}
 
-                <div className="flex items-center gap-2">
-                    <dt className="sr-only">Category</dt>
-                    <Tag
-                        className="size-4 shrink-0 text-blue-700"
-                        aria-hidden="true"
-                    />
-                    <dd>{event.category}</dd>
-                </div>
-            </dl>
+                    <div className="flex items-center gap-2">
+                        <dt className="sr-only">Category</dt>
+                        <Tag
+                            className="size-4 shrink-0 text-blue-700"
+                            aria-hidden="true"
+                        />
+                        <dd>{event.category}</dd>
+                    </div>
+                </dl>
+            </section>
 
             {event.map_path && (
                 <section className="space-y-3">
