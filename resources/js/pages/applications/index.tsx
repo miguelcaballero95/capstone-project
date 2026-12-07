@@ -1,10 +1,10 @@
-import { show } from "@/actions/App/Http/Controllers/ApplicationController";
-import { ApplicationStatus } from "@/components/applications/application-status";
-import { EmptyApplications } from "@/components/applications/empty-applications";
-import { buttonVariants } from "@/components/ui/button";
-import { ApplicationType } from "@/types/event";
-import { Link, usePage } from "@inertiajs/react";
-import { EyeIcon } from "lucide-react";
+import { show } from '@/actions/App/Http/Controllers/ApplicationController';
+import { ApplicationStatus } from '@/components/applications/application-status';
+import { EmptyApplications } from '@/components/applications/empty-applications';
+import { buttonVariants } from '@/components/ui/button';
+import { ApplicationType } from '@/types/event';
+import { Link, usePage } from '@inertiajs/react';
+import { EyeIcon } from 'lucide-react';
 
 type Props = {
     applications: ApplicationType[];
@@ -12,7 +12,7 @@ type Props = {
 
 export default function IndexApplicationPage({ applications }: Props) {
     const { auth } = usePage().props;
-    const isOrganizer = auth.user.role === "organizer";
+    const isOrganizer = auth.user.role === 'organizer';
 
     return (
         <div className="space-y-8">
@@ -89,8 +89,8 @@ export default function IndexApplicationPage({ applications }: Props) {
                                                 <Link
                                                     href={show(application.id)}
                                                     className={buttonVariants({
-                                                        variant: "ghost",
-                                                        size: "sm",
+                                                        variant: 'ghost',
+                                                        size: 'sm',
                                                     })}
                                                 >
                                                     <EyeIcon aria-hidden="true" />

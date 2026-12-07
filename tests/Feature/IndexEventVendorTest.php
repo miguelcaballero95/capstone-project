@@ -41,7 +41,7 @@ it('returns all upcoming events', function () {
         ->get(route('events.index'))
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
-            ->component('events/index')
+            ->component('events/vendor/index')
             ->has('events', 2)
             ->where('events.0.id', $firstEvent->id)
             ->where('events.1.id', $secondEvent->id));
@@ -60,7 +60,7 @@ it('returns all upcoming events filtered by category', function () {
         ->get(route('events.index', ['category' => EventCategory::ARTS_CRAFTS->value]))
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
-            ->component('events/index')
+            ->component('events/vendor/index')
             ->has('events', 1)
             ->where('events.0.id', $matchingEvent->id)
             ->where('selectedCategory', EventCategory::ARTS_CRAFTS->value));
@@ -79,7 +79,7 @@ it('returns all upcoming events filtered by city', function () {
         ->get(route('events.index', ['city' => OntarioCity::HAMILTON->value]))
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
-            ->component('events/index')
+            ->component('events/vendor/index')
             ->has('events', 1)
             ->where('events.0.id', $matchingEvent->id)
             ->where('selectedCity', OntarioCity::HAMILTON->value));
@@ -107,7 +107,7 @@ it('returns all upcoming events filtered by category and city', function () {
         ]))
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
-            ->component('events/index')
+            ->component('events/vendor/index')
             ->has('events', 1)
             ->where('events.0.id', $matchingEvent->id)
             ->where('selectedCategory', EventCategory::ARTS_CRAFTS->value)
@@ -140,7 +140,7 @@ it('returns all upcoming events filtered by search term', function () {
         ->get(route('events.index', ['search' => 'festival']))
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
-            ->component('events/index')
+            ->component('events/vendor/index')
             ->has('events', 2)
             ->where('events.0.id', $nameMatch->id)
             ->where('events.1.id', $descriptionMatch->id)

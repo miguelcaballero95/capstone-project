@@ -15,7 +15,7 @@ it('returns only organizer events', function () {
         ->get(route('events.index'))
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
-            ->component('events/index')
+            ->component('events/organizer/index')
             ->has('events', 1)
             ->where('events.0.id', $organizerEvent->id));
 });
@@ -37,7 +37,7 @@ it('returns only upcoming events', function () {
         ->get(route('events.index'))
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
-            ->component('events/index')
+            ->component('events/organizer/index')
             ->has('events', 1)
             ->where('events.0.id', $upcomingEvent->id));
 });

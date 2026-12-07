@@ -1,6 +1,6 @@
-import { index } from "@/actions/App/Http/Controllers/EventController";
-import { Link } from "@inertiajs/react";
-import { ArrowRightIcon, FileTextIcon } from "lucide-react";
+import { index } from '@/actions/App/Http/Controllers/EventController';
+import { Link } from '@inertiajs/react';
+import { ArrowRightIcon, FileTextIcon } from 'lucide-react';
 
 type Props = {
     isOrganizer: boolean;
@@ -27,7 +27,7 @@ export const EmptyApplications = ({ isOrganizer }: Props) => {
                     href={index()}
                     className="bg-primary text-primary-foreground mt-7 inline-flex items-center justify-center gap-2.5 rounded-xl px-5 py-3 text-sm font-bold shadow-lg transition hover:-translate-y-0.5"
                 >
-                    {isOrganizer ? "Manage events" : "Browse events"}
+                    {isOrganizer ? 'Manage events' : 'Browse events'}
                     <ArrowRightIcon className="size-4" aria-hidden="true" />
                 </Link>
             </div>
