@@ -23,3 +23,10 @@ it('existing users can request a password reset link', function () {
         ->assertSee('Email sent');
 
 });
+
+it('redirects to login page when clicking the log in link', function () {
+
+    visit('/forgot-password')
+        ->click('Log in')
+        ->assertPathIs('/login');
+});

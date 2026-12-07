@@ -4,6 +4,11 @@ use App\Models\User;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Support\Facades\Notification;
 
+it('loads the forgot password page', function () {
+    $this->get('/forgot-password')
+        ->assertStatus(200);
+});
+
 it('existing users can request a password reset link', function () {
 
     $user = User::factory()->create();
@@ -14,7 +19,7 @@ it('existing users can request a password reset link', function () {
 
 });
 
-it('existing user requests a password reset link and email is sent', function () {
+it('email is sent when a valid user requests a password reset', function () {
 
     Notification::fake();
     $user = User::factory()->create();
