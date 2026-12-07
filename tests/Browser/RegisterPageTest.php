@@ -1,5 +1,13 @@
 <?php
 
+use App\Models\User;
+
+it('loads the register page', function () {
+    visit('/register')
+        ->assertSee('Create your account')
+        ->assertPathIs('/register');
+});
+
 it('registers a new vendor user', function () {
     visit('/register')
         ->click('@role-vendor')
@@ -104,4 +112,22 @@ it('shows validation errors when password does not contain a number', function (
         ->press('Create account')
         ->assertPathIs('/register')
         ->assertSee('The password field must contain at least one number.');
+});
+
+it('shows validation errors when email is already taken', function () {
+
+    User::factory()->create([
+        'email' => 'john.doe@example.com',
+    ]);
+
+    visit('/register')
+        ->click('@role-vendor')
+        ->fill('firstName', 'John')
+        ->fill('lastName', 'Doe')
+        ->fill('businessName', 'Doe Enterprises')
+        ->fill('email', 'john.doe@example.com')
+        ->fill('password', 'Password123!')
+        ->press('Create account')
+        ->assertSee('The email has already been taken.')
+        ->assertPathIs('/register');
 });
