@@ -32,12 +32,18 @@ class EventController extends Controller
                 ->load('stands')
                 ->toArray();
 
+            $pastEvents = $user->events()
+                ->where('end_date', '<', now())
+                ->get()
+                ->toArray();
+
             $events = array_map(function ($event) {
                 return $this->mapEventSummary($event);
             }, $events);
 
             return inertia('events/organizer/index', [
                 'events' => $events,
+                'hasPastEvents' => count($pastEvents) > 0,
             ]);
 
         } else {

@@ -49,12 +49,13 @@ it('does not show past events', function () {
 
 });
 
-it('shows past events link', function () {
+it('shows past events link if there are past events', function () {
 
     $user = User::factory()->organizer()->create();
     $this->actingAs($user);
 
     createEventTest($user);
+    createEventTest($user, true);
 
     visit('/events')
         ->assertSee('View past events')
@@ -67,10 +68,23 @@ it('redirects to past events page when clicking past events link', function () {
     $this->actingAs($user);
 
     createEventTest($user);
+    createEventTest($user, true);
 
     visit('/events')
         ->click('View past events')
         ->assertPathIs('/events/past');
+});
+
+it('does not show past events link if there are no past events', function () {
+
+    $user = User::factory()->organizer()->create();
+    $this->actingAs($user);
+
+    createEventTest($user);
+
+    visit('/events')
+        ->assertDontSee('View past events')
+        ->assertPathIs('/events');
 });
 
 it('shows empty message when no events', function () {
