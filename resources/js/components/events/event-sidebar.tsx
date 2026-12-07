@@ -3,8 +3,9 @@ import { Building2, CalendarDays, ImageOff, MapPin, Tag } from "lucide-react";
 
 type Props = {
     event: EventDetails;
+    isOrganizer: boolean;
 };
-export const EventSidebar = ({ event }: Props) => {
+export const EventSidebar = ({ event, isOrganizer }: Props) => {
     return (
         <aside className="space-y-6 lg:sticky lg:top-6">
             <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
