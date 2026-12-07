@@ -3,6 +3,11 @@
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 
+it('loads the register page', function () {
+    $this->get('/register')
+        ->assertStatus(200);
+});
+
 it('registers a new vendor user', function () {
 
     $this->post('/register', [
@@ -21,6 +26,8 @@ it('registers a new vendor user', function () {
         'email' => 'john.doe@example.com',
         'role' => 'vendor',
     ]);
+
+    $this->assertAuthenticated();
 });
 
 it('registers a new organizer user', function () {
@@ -41,6 +48,8 @@ it('registers a new organizer user', function () {
         'email' => 'john.doe@example.com',
         'role' => 'organizer',
     ]);
+
+    $this->assertAuthenticated();
 });
 
 it('password is hashed when registering a new user', function () {
@@ -65,6 +74,8 @@ it('shows validation errors when required fields are missing', function () {
         'email',
         'password',
     ]);
+
+    $this->assertGuest();
 });
 
 it('shows validation errors when a password is less than 8 characters', function () {
@@ -81,6 +92,8 @@ it('shows validation errors when a password is less than 8 characters', function
     $response->assertSessionHasErrors([
         'password',
     ]);
+
+    $this->assertGuest();
 });
 
 it('shows validation errors when a password does not contain a number', function () {
@@ -97,6 +110,8 @@ it('shows validation errors when a password does not contain a number', function
     $response->assertSessionHasErrors([
         'password',
     ]);
+
+    $this->assertGuest();
 });
 
 it('shows validation errors when a password does not contain an uppercase letter', function () {
@@ -113,6 +128,8 @@ it('shows validation errors when a password does not contain an uppercase letter
     $response->assertSessionHasErrors([
         'password',
     ]);
+
+    $this->assertGuest();
 });
 
 it('shows validation errors when a password does not contain a special character', function () {
@@ -129,4 +146,6 @@ it('shows validation errors when a password does not contain a special character
     $response->assertSessionHasErrors([
         'password',
     ]);
+
+    $this->assertGuest();
 });

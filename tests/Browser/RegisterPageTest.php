@@ -60,6 +60,8 @@ it('shows validation errors when required fields are missing', function () {
         ->assertSee('The email field is required.')
         ->assertSee('The password field is required.')
         ->assertPathIs('/register');
+
+    $this->assertGuest();
 });
 
 it('shows validation errors when a password is less than 8 characters', function () {
@@ -73,6 +75,8 @@ it('shows validation errors when a password is less than 8 characters', function
         ->press('Create account')
         ->assertPathIs('/register')
         ->assertSee('The password field must be at least 8 characters.');
+
+    $this->assertGuest();
 });
 
 it('shows validation errors when password does not contain one uppercase letter', function () {
@@ -86,6 +90,8 @@ it('shows validation errors when password does not contain one uppercase letter'
         ->press('Create account')
         ->assertPathIs('/register')
         ->assertSee('The password field must contain at least one uppercase and one lowercase letter.');
+
+    $this->assertGuest();
 });
 
 it('shows validation errors when password does not contain one symbol', function () {
@@ -99,6 +105,8 @@ it('shows validation errors when password does not contain one symbol', function
         ->press('Create account')
         ->assertPathIs('/register')
         ->assertSee('The password field must contain at least one symbol.');
+
+    $this->assertGuest();
 });
 
 it('shows validation errors when password does not contain a number', function () {
@@ -112,6 +120,8 @@ it('shows validation errors when password does not contain a number', function (
         ->press('Create account')
         ->assertPathIs('/register')
         ->assertSee('The password field must contain at least one number.');
+
+    $this->assertGuest();
 });
 
 it('shows validation errors when email is already taken', function () {
@@ -130,4 +140,22 @@ it('shows validation errors when email is already taken', function () {
         ->press('Create account')
         ->assertSee('The email has already been taken.')
         ->assertPathIs('/register');
+
+    $this->assertGuest();
+});
+
+it('redirects to events page if user is already logged in', function () {
+
+    $user = User::factory()->create();
+
+    $this->actingAs($user);
+
+    visit('/register')
+        ->assertPathIs('/events');
+});
+
+it('redirects to login page when clicking on the login link', function () {
+    visit('/register')
+        ->click('Log in')
+        ->assertPathIs('/login');
 });
