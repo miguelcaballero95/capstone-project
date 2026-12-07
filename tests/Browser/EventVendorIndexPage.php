@@ -161,3 +161,15 @@ it('shows event details', function () {
         ->assertSee($category)
         ->assertSee($city);
 });
+
+it('redirects to event details page when clicking on an event', function () {
+    $organizer = User::factory()->organizer()->create();
+    $event = createEventTest($organizer);
+
+    $vendor = User::factory()->vendor()->create();
+    $this->actingAs($vendor);
+
+    visit('/events')
+        ->click($event->name)
+        ->assertPathIs("/events/{$event->id}");
+});
