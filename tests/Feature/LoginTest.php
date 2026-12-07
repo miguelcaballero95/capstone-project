@@ -2,6 +2,11 @@
 
 use App\Models\User;
 
+it('loads the login page', function () {
+    $this->get('/login')
+        ->assertStatus(200);
+});
+
 it('logs in a user with valid credentials', function () {
 
     $user = User::factory()->create([
