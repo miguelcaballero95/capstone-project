@@ -51,7 +51,7 @@ class EventController extends Controller
         }
     }
 
-    public function past(): Response
+    public function past(): Response|RedirectResponse
     {
         Gate::authorize('create', Event::class);
 
@@ -63,6 +63,10 @@ class EventController extends Controller
             ->get()
             ->load('stands')
             ->toArray();
+
+        if (empty($pastEvents)) {
+            return redirect()->route('events.index');
+        }
 
         $events = array_map(function ($event) {
             return $this->mapEventSummary($event);

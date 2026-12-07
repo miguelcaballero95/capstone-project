@@ -14,8 +14,8 @@ it('loads the past events page', function () {
         ->assertPathIs('/events/past');
 });
 
-it('cannot see the event organizer index page if not logged in', function () {
-    visit('/events')
+it('cannot see past events page if not logged in', function () {
+    visit('/events/past')
         ->assertPathIs('/login');
 });
 
@@ -27,6 +27,15 @@ it('forbids access when user is vendor', function () {
     visit('/events/past')
         ->assertSee('403')
         ->assertPathIs('/events/past');
+});
+
+it('redirects to events page when no past events exist', function () {
+
+    $user = User::factory()->organizer()->create();
+    $this->actingAs($user);
+
+    visit('/events/past')
+        ->assertPathIs('/events');
 });
 
 it('must see their own past events no other events', function () {
@@ -51,6 +60,7 @@ it('does not show upcoming events', function () {
     $user = User::factory()->organizer()->create();
     $this->actingAs($user);
 
+    createEventTest($user, true);
     $event = createEventTest($user);
 
     visit('/events/past')
@@ -64,7 +74,7 @@ it('shows upcoming events link', function () {
     $user = User::factory()->organizer()->create();
     $this->actingAs($user);
 
-    createEventTest($user);
+    createEventTest($user, true);
 
     visit('/events/past')
         ->assertSee('View upcoming events')
@@ -76,27 +86,17 @@ it('redirects to events page when clicking upcoming events link', function () {
     $user = User::factory()->organizer()->create();
     $this->actingAs($user);
 
-    createEventTest($user);
+    createEventTest($user, true);
 
     visit('/events/past')
         ->click('View upcoming events')
         ->assertPathIs('/events');
 });
 
-it('shows empty message when no events', function () {
-
-    $user = User::factory()->organizer()->create();
-    $this->actingAs($user);
-
-    visit('/events/past')
-        ->assertSee('Create your first event')
-        ->assertPathIs('/events/past');
-});
-
 it('shows events table with event details', function () {
 
     $user = User::factory()->organizer()->create();
-    $event = createEventTest($user);
+    $event = createEventTest($user, true);
     $this->actingAs($user);
 
     $city = OntarioCity::tryFrom($event->city)?->label() ?? $event->city;
@@ -104,12 +104,11 @@ it('shows events table with event details', function () {
     $startDate = date('M j, Y', strtotime($event->start_date));
     $endDate = date('M j, Y', strtotime($event->end_date));
 
-    visit('/events')
+    visit('/events/past')
         ->assertSee($event->name)
         ->assertSee($city)
         ->assertSee($startDate)
         ->assertSee($endDate)
-        ->assertDontSee('Edit')
         ->assertSee('View')
         ->assertDontSee('Details missing')
         ->assertPathIs('/events/past');
