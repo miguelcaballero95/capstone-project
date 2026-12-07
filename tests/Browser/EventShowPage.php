@@ -174,3 +174,17 @@ it('redirects to application create page when vendor clicks apply button', funct
         ->click('Apply for this stand')
         ->assertPathIs('/applications/create');
 });
+
+it('shows organizer information for vendors', function () {
+    $organizer = User::factory()->organizer()->create();
+    $vendor = User::factory()->vendor()->create();
+    $event = createCompleteEventTest($organizer);
+
+    $this->actingAs($vendor);
+
+    visit("/events/{$event->id}")
+        ->assertSee('Organizer')
+        ->assertSee($organizer->business_name)
+        ->assertSee($organizer->email)
+        ->assertPathIs("/events/{$event->id}");
+});
