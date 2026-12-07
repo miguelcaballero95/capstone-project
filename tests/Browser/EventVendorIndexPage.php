@@ -1,155 +1,113 @@
 <?php
 
 use App\EventCategory;
+use App\Models\Event;
 use App\Models\User;
 use App\OntarioCity;
-use Illuminate\Support\Facades\Auth;
 
-it('can visit the event index page', function () {
-    $user = User::factory()->create(['role' => 'vendor']);
-    Auth::login($user);
+it('loads the event index page', function () {
+    $user = User::factory()->vendor()->create();
+    $this->actingAs($user);
     visit('/events')
         ->assertSee('Upcoming Events');
 });
 
-it('can see the filters form', function () {
-    $user = User::factory()->create(['role' => 'vendor']);
-    Auth::login($user);
+it('shows the filters form', function () {
+    $user = User::factory()->vendor()->create();
+    $this->actingAs($user);
     visit('/events')
         ->assertSee('Category')
         ->assertSee('Location')
         ->assertSee('Filter');
 });
 
-it('can see the search form', function () {
-    $user = User::factory()->create(['role' => 'vendor']);
-    Auth::login($user);
+it('shows the search form', function () {
+    $user = User::factory()->vendor()->create();
+    $this->actingAs($user);
     visit('/events')
         ->assertSee('Search');
 });
 
-it('must show all events created by many organizers', function () {
-    $organizer1 = User::factory()->create(['role' => 'organizer']);
-    $organizer2 = User::factory()->create(['role' => 'organizer']);
-    $organizer1->events()->create([
-        'name' => 'Event 1',
-        'description' => 'Description for Event 1',
-        'location' => 'Location 1',
-        'category' => EventCategory::OTHER->value,
-        'city' => OntarioCity::HAMILTON->value,
-        'start_date' => now()->addDays(5),
-        'end_date' => now()->addDays(6),
-    ]);
-    $organizer2->events()->create([
-        'name' => 'Event 2',
-        'description' => 'Description for Event 1',
-        'location' => 'Location 1',
-        'category' => EventCategory::OTHER->value,
-        'city' => OntarioCity::HAMILTON->value,
-        'start_date' => now()->addDays(5),
-        'end_date' => now()->addDays(6),
-    ]);
-
-    $vendor = User::factory()->create(['role' => 'vendor']);
-    Auth::login($vendor);
+it('shows all events created by many organizers', function () {
+    $organizer1 = User::factory()->organizer()->create();
+    $organizer2 = User::factory()->organizer()->create();
+    $event1 = createEventTest($organizer1);
+    $event2 = createEventTest($organizer2);
+    $vendor = User::factory()->vendor()->create();
+    $this->actingAs($vendor);
 
     visit('/events')
-        ->assertSee('Event 1')
-        ->assertSee('Event 2');
+        ->assertSee($event1->name)
+        ->assertSee($event2->name);
 });
 
 it('must filter events by category', function () {
-    $organizer1 = User::factory()->create(['role' => 'organizer']);
-    $organizer2 = User::factory()->create(['role' => 'organizer']);
-    $organizer1->events()->create([
-        'name' => 'Event 1',
-        'description' => 'Description for Event 1',
-        'location' => 'Location 1',
+    $organizer1 = User::factory()->organizer()->create();
+    $organizer2 = User::factory()->organizer()->create();
+
+    $event1 = Event::factory()->create([
+        'user_id' => $organizer1->id,
         'category' => EventCategory::ARTS_CRAFTS->value,
-        'city' => OntarioCity::HAMILTON->value,
-        'start_date' => now()->addDays(5),
-        'end_date' => now()->addDays(6),
     ]);
-    $organizer2->events()->create([
-        'name' => 'Event 2',
-        'description' => 'Description for Event 1',
-        'location' => 'Location 1',
+    $event2 = Event::factory()->create([
+        'user_id' => $organizer2->id,
         'category' => EventCategory::OTHER->value,
-        'city' => OntarioCity::HAMILTON->value,
-        'start_date' => now()->addDays(5),
-        'end_date' => now()->addDays(6),
     ]);
 
-    $vendor = User::factory()->create(['role' => 'vendor']);
-    Auth::login($vendor);
+    $vendor = User::factory()->vendor()->create();
+    $this->actingAs($vendor);
 
     visit('/events')
         ->click('#category')
         ->click('[role="option"]:has-text("Arts & Crafts")')
         ->click('Filter')
         ->assertPathIs('/events')
-        ->assertSee('Event 1')
-        ->assertDontSee('Event 2');
+        ->assertSee($event1->name)
+        ->assertDontSee($event2->name);
 });
 
 it('must filter events by city', function () {
-    $organizer1 = User::factory()->create(['role' => 'organizer']);
-    $organizer2 = User::factory()->create(['role' => 'organizer']);
-    $organizer1->events()->create([
-        'name' => 'Event 1',
-        'description' => 'Description for Event 1',
-        'location' => 'Location 1',
-        'category' => EventCategory::ARTS_CRAFTS->value,
-        'city' => OntarioCity::HAMILTON->value,
-        'start_date' => now()->addDays(5),
-        'end_date' => now()->addDays(6),
-    ]);
-    $organizer2->events()->create([
-        'name' => 'Event 2',
-        'description' => 'Description for Event 1',
-        'location' => 'Location 1',
-        'category' => EventCategory::OTHER->value,
+    $organizer1 = User::factory()->organizer()->create();
+    $organizer2 = User::factory()->organizer()->create();
+
+    $event1 = Event::factory()->create([
+        'user_id' => $organizer1->id,
         'city' => OntarioCity::TORONTO->value,
-        'start_date' => now()->addDays(5),
-        'end_date' => now()->addDays(6),
+    ]);
+    $event2 = Event::factory()->create([
+        'user_id' => $organizer2->id,
+        'city' => OntarioCity::HAMILTON->value,
     ]);
 
-    $vendor = User::factory()->create(['role' => 'vendor']);
-    Auth::login($vendor);
+    $vendor = User::factory()->vendor()->create();
+    $this->actingAs($vendor);
 
     visit('/events')
         ->click('#city')
         ->click('[role="option"]:has-text("Hamilton")')
         ->click('Filter')
         ->assertPathIs('/events')
-        ->assertSee('Event 1')
-        ->assertDontSee('Event 2');
+        ->assertSee($event2->name)
+        ->assertDontSee($event1->name);
 });
 
 it('must filter events by category and city', function () {
-    $organizer1 = User::factory()->create(['role' => 'organizer']);
-    $organizer2 = User::factory()->create(['role' => 'organizer']);
-    $organizer1->events()->create([
-        'name' => 'Event 1',
-        'description' => 'Description for Event 1',
-        'location' => 'Location 1',
+    $organizer1 = User::factory()->organizer()->create();
+    $organizer2 = User::factory()->organizer()->create();
+
+    $event1 = Event::factory()->create([
+        'user_id' => $organizer1->id,
+        'category' => EventCategory::ARTS_CRAFTS->value,
+        'city' => OntarioCity::TORONTO->value,
+    ]);
+    $event2 = Event::factory()->create([
+        'user_id' => $organizer2->id,
         'category' => EventCategory::ARTS_CRAFTS->value,
         'city' => OntarioCity::HAMILTON->value,
-        'start_date' => now()->addDays(5),
-        'end_date' => now()->addDays(6),
-    ]);
-    $organizer2->events()->create([
-        'name' => 'Event 2',
-        'description' => 'Description for Event 1',
-        'location' => 'Location 1',
-        'category' => EventCategory::OTHER->value,
-        'city' => OntarioCity::TORONTO->value,
-        'start_date' => now()->addDays(5),
-        'end_date' => now()->addDays(6),
     ]);
 
-    $vendor = User::factory()->create(['role' => 'vendor']);
-    Auth::login($vendor);
+    $vendor = User::factory()->vendor()->create();
+    $this->actingAs($vendor);
 
     visit('/events')
         ->click('#category')
@@ -158,46 +116,48 @@ it('must filter events by category and city', function () {
         ->click('[role="option"]:has-text("Hamilton")')
         ->click('Filter')
         ->assertPathIs('/events')
-        ->assertSee('Event 1')
-        ->assertDontSee('Event 2');
+        ->assertSee($event2->name)
+        ->assertDontSee($event1->name);
 });
 
 it('must filter events by search', function () {
-    $organizer1 = User::factory()->create(['role' => 'organizer']);
-    $organizer2 = User::factory()->create(['role' => 'organizer']);
-    $organizer1->events()->create([
-        'name' => 'Event 1',
-        'description' => 'Description for Event 1',
-        'location' => 'Location 1',
-        'category' => EventCategory::ARTS_CRAFTS->value,
-        'city' => OntarioCity::HAMILTON->value,
-        'start_date' => now()->addDays(5),
-        'end_date' => now()->addDays(6),
-    ]);
-    $organizer2->events()->create([
-        'name' => 'Event 2',
-        'description' => 'Description for Event 2',
-        'location' => 'Location 1',
-        'category' => EventCategory::OTHER->value,
-        'city' => OntarioCity::TORONTO->value,
-        'start_date' => now()->addDays(5),
-        'end_date' => now()->addDays(6),
-    ]);
+    $organizer1 = User::factory()->organizer()->create();
+    $organizer2 = User::factory()->organizer()->create();
 
-    $vendor = User::factory()->create(['role' => 'vendor']);
-    Auth::login($vendor);
+    $event1 = createEventTest($organizer1);
+    $event2 = createEventTest($organizer2);
+
+    $vendor = User::factory()->vendor()->create();
+    $this->actingAs($vendor);
 
     visit('/events')
-        ->fill('search', 'Event 1')
+        ->fill('search', $event1->name)
         ->click('Search')
-        ->assertSee('Event 1')
-        ->assertDontSee('Event 2');
+        ->assertSee($event1->name)
+        ->assertDontSee($event2->name);
 });
 
 it('shows a message when no events are found', function () {
-    $vendor = User::factory()->create(['role' => 'vendor']);
-    Auth::login($vendor);
+    $vendor = User::factory()->vendor()->create();
+    $this->actingAs($vendor);
 
     visit('/events')
         ->assertSee('No events yet');
+});
+
+it('shows event details', function () {
+    $organizer = User::factory()->organizer()->create();
+    $event = createEventTest($organizer);
+
+    $vendor = User::factory()->vendor()->create();
+    $this->actingAs($vendor);
+
+    $category = EventCategory::tryFrom($event->category)?->label() ?? $event->category;
+    $city = OntarioCity::tryFrom($event->city)?->label() ?? $event->city;
+
+    visit('/events')
+        ->assertSee($event->name)
+        ->assertSee(date('M j, Y', strtotime($event->start_date)))
+        ->assertSee($category)
+        ->assertSee($city);
 });
