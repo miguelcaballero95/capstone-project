@@ -90,29 +90,27 @@ export default function ShowApplicationPage({ application }: Props) {
                 </div>
 
                 {!isOrganizer && application.status === "pending" && (
-                    <div className="flex shrink-0 gap-2">
+                    <div className="flex shrink-0 flex-wrap justify-end gap-2">
                         <Link
-                            href="#"
-                            aria-label="Edit application"
-                            title="Edit application"
+                            href={`/applications/${application.id}/edit`}
                             className={buttonVariants({
                                 variant: "outline",
-                                size: "icon-lg",
+                                size: "lg",
                             })}
                         >
                             <PencilIcon aria-hidden="true" />
+                            Edit application
                         </Link>
-                        <Link
-                            href="#"
-                            aria-label="Delete application"
-                            title="Delete application"
-                            className={buttonVariants({
-                                variant: "destructive",
-                                size: "icon-lg",
-                            })}
-                        >
-                            <Trash2Icon aria-hidden="true" />
-                        </Link>
+                        <Form action="#" method="DELETE">
+                            <Button
+                                type="submit"
+                                variant="destructive"
+                                size="lg"
+                            >
+                                <Trash2Icon aria-hidden="true" />
+                                Delete application
+                            </Button>
+                        </Form>
                     </div>
                 )}
             </header>
