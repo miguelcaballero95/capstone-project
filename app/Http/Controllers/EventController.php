@@ -122,7 +122,7 @@ class EventController extends Controller
         ], OntarioCity::cases()
         );
 
-        return inertia('events/create', [
+        return inertia('events/organizer/create', [
             'categories' => $categories,
             'cities' => $cities,
         ]);
