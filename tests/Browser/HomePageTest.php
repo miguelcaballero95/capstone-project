@@ -1,7 +1,6 @@
 <?php
 
 use App\Models\User;
-use Illuminate\Support\Facades\Auth;
 
 it('loads the home page', function () {
     visit('/')
@@ -34,7 +33,7 @@ it('redirects to events page if user is logged in', function () {
 
     $user = User::factory()->create();
 
-    Auth::login($user);
+    $this->actingAs($user);
 
     visit('/')
         ->assertPathIs('/events');
