@@ -53,9 +53,8 @@ it('shows validation error when email is already taken', function () {
         'lastName' => 'Smith',
         'email' => $user1->email,
         'businessName' => 'Jane Smith Inc.',
-    ])
-        ->assertSessionHasErrors([
-            'email' => 'The email has already been taken.',
-        ]);
+    ])->assertSessionHasErrors([
+        'email' => 'The email has already been taken.',
+    ]);
 
 });

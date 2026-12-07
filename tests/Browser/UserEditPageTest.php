@@ -3,10 +3,20 @@
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 
+it('loads the user edit page', function () {
+
+    $user = User::factory()->create();
+    $this->actingAs($user);
+
+    visit('/profile')
+        ->assertSee('Edit Profile')
+        ->assertSee('Save Changes');
+
+});
 it('updates the user profile', function () {
 
     $user = User::factory()->create();
-    Auth::login($user);
+    $this->actingAs($user);
 
     visit('/profile')
         ->fill('firstName', 'Jane')
@@ -22,7 +32,7 @@ it('updates the user profile', function () {
 it('shows validation errors when required fields are missing', function () {
 
     $user = User::factory()->create();
-    Auth::login($user);
+    $this->actingAs($user);
 
     visit('/profile')
         ->fill('firstName', '')

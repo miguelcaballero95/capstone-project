@@ -6,15 +6,14 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
+use Inertia\Inertia;
 use Inertia\Response;
 
 class ProfileController extends Controller
 {
     public function edit(): Response
     {
-        return inertia('profile/edit', [
-            'success' => session('success'),
-        ]);
+        return inertia('profile/edit');
     }
 
     public function update(Request $request): RedirectResponse
@@ -37,6 +36,8 @@ class ProfileController extends Controller
             'description' => $request->description,
         ]);
 
-        return redirect()->route('profile.edit')->with('success', 'Profile updated successfully.');
+        Inertia::flash('success', 'Profile updated successfully.');
+
+        return redirect()->route('profile.edit');
     }
 }

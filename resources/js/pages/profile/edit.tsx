@@ -1,11 +1,13 @@
-import { FormField } from '@/components/shared/form-field';
-import { FormSection } from '@/components/shared/form-section';
-import { Button } from '@/components/ui/button';
-import { Field, FieldDescription, FieldLabel } from '@/components/ui/field';
-import { Separator } from '@/components/ui/separator';
-import { Textarea } from '@/components/ui/textarea';
-import { Form, Head, usePage } from '@inertiajs/react';
-import { Building2, CircleCheck, UserRound } from 'lucide-react';
+import { update } from "@/actions/App/Http/Controllers/ProfileController";
+import { SuccessAlert } from "@/components/shared/alerts/success";
+import { FormField } from "@/components/shared/form-field";
+import { FormSection } from "@/components/shared/form-section";
+import { Button } from "@/components/ui/button";
+import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
+import { Separator } from "@/components/ui/separator";
+import { Textarea } from "@/components/ui/textarea";
+import { Form, Head, usePage } from "@inertiajs/react";
+import { Building2, UserRound } from "lucide-react";
 
 interface Props {
     success?: string;
@@ -15,6 +17,8 @@ export default function EditProfilePage({ success }: Props) {
     const {
         auth: { user },
     } = usePage().props;
+
+    const isOrganizer = user.role === "organizer";
 
     return (
         <>
@@ -27,23 +31,11 @@ export default function EditProfilePage({ success }: Props) {
                     <p className="text-sm text-slate-500">
                         Keep your details up to date.
                     </p>
-                    {success && (
-                        <div
-                            role="status"
-                            className="mt-4 flex items-center gap-3 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm font-medium text-green-800 shadow-sm"
-                        >
-                            <CircleCheck
-                                size={18}
-                                className="shrink-0 text-green-600"
-                            />
-                            <p>{success}</p>
-                        </div>
-                    )}
+                    <SuccessAlert />
                 </div>
 
                 <Form
-                    action="/profile"
-                    method="patch"
+                    {...update.form()}
                     className="overflow-hidden rounded-xl bg-white shadow-md"
                 >
                     {({ errors, processing }) => (
@@ -87,7 +79,11 @@ export default function EditProfilePage({ success }: Props) {
                             <FormSection
                                 icon={<Building2 size={20} />}
                                 title="Business"
-                                description="How your business appears to organizers and visitors."
+                                description={
+                                    isOrganizer
+                                        ? "How your business information appears to vendors"
+                                        : "How your business information appears to organizers."
+                                }
                             >
                                 <FormField
                                     label="Business name"
@@ -103,19 +99,24 @@ export default function EditProfilePage({ success }: Props) {
                                     <Textarea
                                         id="description"
                                         name="description"
-                                        placeholder="Tell organizers what you sell and what makes your stall special..."
+                                        placeholder={
+                                            isOrganizer
+                                                ? "We organize events for local businesses..."
+                                                : "We are a local bakery specializing in artisan bread..."
+                                        }
                                         defaultValue={user.description}
                                     />
                                     <FieldDescription>
-                                        A short summary shown on your vendor
-                                        profile.
+                                        {isOrganizer
+                                            ? "A short summary shown on your organizer profile."
+                                            : "A short summary shown on your vendor profile."}
                                     </FieldDescription>
                                 </Field>
                             </FormSection>
 
                             <div className="flex flex-col-reverse gap-3 border-t border-slate-200 bg-slate-50 px-6 py-4 sm:flex-row sm:justify-end md:px-8">
                                 <Button type="submit" disabled={processing}>
-                                    {processing ? 'Saving...' : 'Save Changes'}
+                                    {processing ? "Saving..." : "Save Changes"}
                                 </Button>
                             </div>
                         </>
