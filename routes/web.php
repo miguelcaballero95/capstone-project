@@ -16,21 +16,32 @@ Route::get('/', fn () => auth()->check()
     : Inertia::render('home/index'))->name('home');
 
 Route::middleware('guest')->group(function () {
+    // Login
     Route::get('/login', [SessionController::class, 'create'])->name('login');
     Route::post('/login', [SessionController::class, 'store']);
+    // Register
     Route::get('/register', [RegisterUserController::class, 'create']);
     Route::post('/register', [RegisterUserController::class, 'store']);
+    // Forgot Password
     Route::get('/forgot-password', [PasswordResetLinkController::class, 'create'])->name('password.request');
     Route::post('/forgot-password', [PasswordResetLinkController::class, 'store'])->name('password.email');
+    // Reset Password
     Route::get('/reset-password/{token}', [NewPasswordController::class, 'create'])->name('password.reset');
     Route::post('/reset-password', [NewPasswordController::class, 'store'])->name('password.update');
 });
 
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [SessionController::class, 'destroy']);
+    // Profile
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    // Events
     Route::get('/events', [EventController::class, 'index'])->name('events.index');
+    Route::get('/events/past', [EventController::class, 'past'])
+        ->can('create', Event::class)
+        ->name('events.past');
+    Route::get('/events/{event}', [EventController::class, 'show'])
+        ->name('events.show');
     Route::get('/events/create', [EventController::class, 'create'])
         ->can('create', Event::class)
         ->name('events.create');
@@ -43,19 +54,21 @@ Route::middleware('auth')->group(function () {
         ->name('events.update');
     Route::delete('/events/{event}', [EventController::class, 'destroy'])
         ->name('events.destroy');
-    Route::get('/events/past', [EventController::class, 'past'])
-        ->can('create', Event::class)
-        ->name('events.past');
-    Route::get('/events/{event}', [EventController::class, 'show'])
-        ->name('events.show');
+    // Applications
     Route::get('/applications', [ApplicationController::class, 'index'])
         ->name('applications.index');
-    Route::get('/applications/create', [ApplicationController::class, 'create'])
-        ->name('applications.create');
     Route::get('/applications/{application}', [ApplicationController::class, 'show'])
         ->name('applications.show');
+    Route::get('/applications/create', [ApplicationController::class, 'create'])
+        ->name('applications.create');
     Route::post('/applications', [ApplicationController::class, 'store'])
         ->name('applications.store');
     Route::patch('/applications/{application}/status', [ApplicationController::class, 'updateStatus'])
         ->name('applications.updateStatus');
+    Route::get('/applications/{application}/edit', [ApplicationController::class, 'edit'])
+        ->name('applications.edit');
+    Route::patch('/applications/{application}', [ApplicationController::class, 'update'])
+        ->name('applications.update');
+    Route::delete('/applications/{application}', [ApplicationController::class, 'destroy'])
+        ->name('applications.destroy');
 });

@@ -118,7 +118,7 @@ class ApplicationController extends Controller
             ],
         ];
 
-        return inertia('applications/create', [
+        return inertia('applications/vendor/create', [
             'stand' => $stand,
         ]);
     }
@@ -187,9 +187,11 @@ class ApplicationController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Application $application): void
+    public function edit(Application $application): Response
     {
-        //
+        return inertia('applications/vendor/edit', [
+            'application' => $application,
+        ]);
     }
 
     /**
@@ -218,10 +220,11 @@ class ApplicationController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Application $application): Response
+    public function destroy(Application $application): RedirectResponse
     {
+        Gate::authorize('delete', $application);
         $application->delete();
 
-        return inertia('applications/index');
+        return redirect()->route('applications.index');
     }
 }
