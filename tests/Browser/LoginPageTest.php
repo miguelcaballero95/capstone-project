@@ -2,6 +2,12 @@
 
 use App\Models\User;
 
+it('loads the login page', function () {
+    visit('/login')
+        ->assertSee('Log in to your account')
+        ->assertPathIs('/login');
+});
+
 it('logs in a user with valid credentials', function () {
 
     $user = User::factory()->create([
@@ -39,4 +45,14 @@ it('does not log in a user with invalid credentials', function () {
         ->assertSee('The provided credentials do not match our records.');
 
     $this->assertGuest();
+});
+
+it('redirects to events page if user is already logged in', function () {
+
+    $user = User::factory()->create();
+
+    $this->actingAs($user);
+
+    visit('/login')
+        ->assertPathIs('/events');
 });
