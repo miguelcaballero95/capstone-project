@@ -40,6 +40,16 @@ export default function ShowApplicationPage({ application }: Props) {
 
     const isOrganizer = auth.user.role === "organizer";
 
+    const contactName = isOrganizer
+        ? `${application.user.first_name} ${application.user.last_name}`
+        : `${application.event.organizer.first_name} ${application.event.organizer.last_name}`;
+    const contactBusinessName = isOrganizer
+        ? application.user.business_name
+        : application.event.organizer.business_name;
+    const contactEmail = isOrganizer
+        ? application.user.email
+        : application.event.organizer.email;
+
     return (
         <div className="space-y-4">
             <Link
@@ -124,30 +134,28 @@ export default function ShowApplicationPage({ application }: Props) {
             )}
 
             <dl className="divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-                {isOrganizer && (
-                    <div className="grid gap-1 px-6 py-5 sm:grid-cols-[10rem_1fr] sm:gap-6">
-                        <dt className="text-sm font-semibold text-slate-500">
-                            Applicant
-                        </dt>
-                        <dd className="space-y-0.5">
-                            <p className="font-bold text-slate-950">
-                                {application.user.first_name}{" "}
-                                {application.user.last_name}
+                <div className="grid gap-1 px-6 py-5 sm:grid-cols-[10rem_1fr] sm:gap-6">
+                    <dt className="text-sm font-semibold text-slate-500">
+                        {isOrganizer ? "Applicant" : "Organizer"}
+                    </dt>
+                    <dd className="space-y-0.5">
+                        <p className="font-bold text-slate-950">
+                            {contactName}
+                        </p>
+                        {contactBusinessName && (
+                            <p className="text-slate-600">
+                                {contactBusinessName}
                             </p>
-                            {application.user.business_name && (
-                                <p className="text-slate-600">
-                                    {application.user.business_name}
-                                </p>
-                            )}
-                            <a
-                                href={`mailto:${application.user.email}`}
-                                className="text-primary underline-offset-4 hover:underline"
-                            >
-                                {application.user.email}
-                            </a>
-                        </dd>
-                    </div>
-                )}
+                        )}
+                        <a
+                            href={`mailto:${contactEmail}`}
+                            className="text-primary underline-offset-4 hover:underline"
+                        >
+                            {contactEmail}
+                        </a>
+                    </dd>
+                </div>
+
                 <div className="grid gap-1 px-6 py-5 sm:grid-cols-[10rem_1fr] sm:gap-6">
                     <dt className="text-sm font-semibold text-slate-500">
                         Stand

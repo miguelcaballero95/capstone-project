@@ -69,6 +69,13 @@ export type ApplicationType = {
     event: {
         id: number;
         name: string;
+        organizer: {
+            id: number;
+            first_name: string;
+            last_name: string;
+            business_name?: string;
+            email: string;
+        };
     };
     stand: Stand;
     stand_id: number;

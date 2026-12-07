@@ -33,7 +33,7 @@ class ApplicationController extends Controller
                     'user_id' => $application->user_id,
                     'message' => $application->message,
                     'status' => $application->status,
-                    'submitted_at' => $application->created_at,
+                    'submitted_at' => $application->created_at->format('M j, Y'),
                     'stand' => [
                         'id' => $application->stand->id,
                         'label' => $application->stand->label,
@@ -169,6 +169,13 @@ class ApplicationController extends Controller
             'event' => [
                 'id' => $application->stand->event->id,
                 'name' => $application->stand->event->name,
+                'organizer' => [
+                    'id' => $application->stand->event->user->id,
+                    'first_name' => $application->stand->event->user->first_name,
+                    'last_name' => $application->stand->event->user->last_name,
+                    'business_name' => $application->stand->event->user->business_name,
+                    'email' => $application->stand->event->user->email,
+                ],
             ],
         ];
 
