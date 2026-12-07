@@ -86,6 +86,11 @@ class EventController extends Controller
             ...$this->mapEventSummary($event->toArray()),
             'map_path' => $mapImage,
             'location' => $event->location,
+            'organizer' => [
+                'id' => $event->user_id,
+                'business_name' => $event->user->business_name,
+                'email' => $event->user->email,
+            ],
             'stands' => $event->stands->map(function ($stand) {
                 $stand->load('applications');
 
