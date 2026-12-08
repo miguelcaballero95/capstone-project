@@ -31,5 +31,10 @@ class UserSeeder extends Seeder
             'email' => 'vendor@example.com',
             'password' => 'Password!1',
         ]);
+
+        User::factory()->vendor()->create([
+            'email' => 'vendor2@example.com',
+            'password' => 'Password!1',
+        ]);
     }
 }
