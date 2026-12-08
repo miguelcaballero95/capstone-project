@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
+use Inertia\Inertia;
 use Inertia\Response;
 
 class EventController extends Controller
@@ -191,7 +192,9 @@ class EventController extends Controller
             }, $validatedData['stands'] ?? []));
         });
 
-        return redirect()->route('events.index')->with('success', 'Event created successfully.');
+        Inertia::flash('success', 'Event created successfully.');
+
+        return redirect()->route('events.index');
     }
 
     public function edit(Event $event): Response

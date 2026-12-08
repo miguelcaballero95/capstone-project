@@ -1,10 +1,10 @@
-import { index, store } from '@/actions/App/Http/Controllers/EventController';
-import { EventDetails } from '@/components/events/form/event-details';
-import { EventMedia } from '@/components/events/form/event-media';
-import { EventStands } from '@/components/events/form/event-stands';
-import { Button, buttonVariants } from '@/components/ui/button';
-import { Separator } from '@/components/ui/separator';
-import { Form, Head, Link } from '@inertiajs/react';
+import { index, store } from "@/actions/App/Http/Controllers/EventController";
+import { EventDetails } from "@/components/events/form/event-details";
+import { EventMedia } from "@/components/events/form/event-media";
+import { EventStands } from "@/components/events/form/event-stands";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
+import { Form, Head, Link } from "@inertiajs/react";
 
 type Props = {
     categories: {
@@ -32,8 +32,7 @@ export default function CreateEventPage({ categories, cities }: Props) {
                 </div>
 
                 <Form
-                    action={store()}
-                    method="post"
+                    {...store.form()}
                     className="overflow-hidden rounded-xl bg-white shadow-md"
                     encType="multipart/form-data"
                 >
@@ -53,15 +52,15 @@ export default function CreateEventPage({ categories, cities }: Props) {
                                 <Link
                                     href={index()}
                                     className={buttonVariants({
-                                        variant: 'outline',
+                                        variant: "outline",
                                     })}
                                 >
                                     Cancel
                                 </Link>
                                 <Button type="submit" disabled={processing}>
                                     {processing
-                                        ? 'Creating...'
-                                        : 'Create Event'}
+                                        ? "Creating..."
+                                        : "Create Event"}
                                 </Button>
                             </div>
                         </>
