@@ -38,6 +38,18 @@ it('redirects to login if not logged in', function () {
 
 });
 
+it('returns 403 if organizer tries to view another organizer event', function () {
+
+    $organizer1 = User::factory()->organizer()->create();
+    $organizer2 = User::factory()->organizer()->create();
+    $event1 = createEventTest($organizer1);
+    $event2 = createEventTest($organizer2);
+    $this->actingAs($organizer1);
+    visit("/events/{$event2->id}")
+        ->assertSee('403')
+        ->assertPathIs("/events/{$event2->id}");
+});
+
 it('loads the event details', function () {
 
     $user = User::factory()->organizer()->create();
@@ -186,5 +198,15 @@ it('shows organizer information for vendors', function () {
         ->assertSee('Organizer')
         ->assertSee($organizer->business_name)
         ->assertSee($organizer->email)
+        ->assertPathIs("/events/{$event->id}");
+});
+
+it('hides edit button for organizers when the event is past', function () {
+    $organizer = User::factory()->organizer()->create();
+    $this->actingAs($organizer);
+    $event = createEventTest($organizer, true);
+
+    visit("/events/{$event->id}")
+        ->assertDontSee('Edit event')
         ->assertPathIs("/events/{$event->id}");
 });

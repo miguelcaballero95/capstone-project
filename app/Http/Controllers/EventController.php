@@ -82,6 +82,7 @@ class EventController extends Controller
         Gate::authorize('view', $event);
 
         $mapImage = $event->map_path ? "/storage/$event->map_path" : null;
+        $isPastEvent = $event->end_date < now();
 
         $event = [
             ...$this->mapEventSummary($event->toArray()),
@@ -92,6 +93,7 @@ class EventController extends Controller
                 'business_name' => $event->user->business_name,
                 'email' => $event->user->email,
             ],
+            'isPastEvent' => $isPastEvent,
             'stands' => $event->stands->map(function ($stand) {
                 $stand->load('applications');
 
