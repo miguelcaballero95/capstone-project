@@ -327,6 +327,20 @@ class EventController extends Controller
 
     }
 
+    public function delete(Event $event): Response
+    {
+        Gate::authorize('update', $event);
+
+        return inertia('events/organizer/delete', [
+            'event' => [
+                'id' => $event->id,
+                'name' => $event->name,
+                'stands' => $event->stands->count(),
+                'applications' => $event->stands->sum(fn ($stand) => $stand->applications->count()),
+            ],
+        ]);
+    }
+
     public function destroy(Event $event): RedirectResponse
     {
         Gate::authorize('update', $event);

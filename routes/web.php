@@ -52,6 +52,8 @@ Route::middleware('auth')->group(function () {
         ->name('events.edit');
     Route::patch('/events/{event}', [EventController::class, 'update'])
         ->name('events.update');
+    Route::get('/events/{event}/delete', [EventController::class, 'delete'])
+        ->name('events.delete');
     Route::delete('/events/{event}', [EventController::class, 'destroy'])
         ->name('events.destroy');
     // Applications
