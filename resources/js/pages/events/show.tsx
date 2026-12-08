@@ -1,10 +1,10 @@
-import { EventSidebar } from '@/components/events/event-sidebar';
-import { MissingDetails } from '@/components/events/organizer/missing-details';
-import { StandsGrid } from '@/components/events/stands-grid';
-import { buttonVariants } from '@/components/ui/button';
-import type { EventDetails } from '@/types/event';
-import { Link, usePage } from '@inertiajs/react';
-import { ArrowLeft, Pencil } from 'lucide-react';
+import { EventSidebar } from "@/components/events/event-sidebar";
+import { MissingDetails } from "@/components/events/organizer/missing-details";
+import { StandsGrid } from "@/components/events/stands-grid";
+import { buttonVariants } from "@/components/ui/button";
+import type { EventDetails } from "@/types/event";
+import { Head, Link, usePage } from "@inertiajs/react";
+import { ArrowLeft, Pencil } from "lucide-react";
 
 type Props = {
     event: EventDetails;
@@ -12,17 +12,18 @@ type Props = {
 
 export default function EventShowPage({ event }: Props) {
     const { auth } = usePage().props;
-    const isOrganizer = auth.user.role === 'organizer';
+    const isOrganizer = auth.user.role === "organizer";
 
     return (
         <div className="mx-auto grid gap-8 lg:grid-cols-[380px_1fr] lg:items-start">
+            <Head title="Event" />
             <EventSidebar event={event} isOrganizer={isOrganizer} />
             <div className="space-y-4">
                 <Link
                     href="/events"
                     className={
-                        buttonVariants({ size: 'sm', variant: 'ghost' }) +
-                        ' text-primary'
+                        buttonVariants({ size: "sm", variant: "ghost" }) +
+                        " text-primary"
                     }
                 >
                     <ArrowLeft aria-hidden="true" />
@@ -38,9 +39,9 @@ export default function EventShowPage({ event }: Props) {
                             href={`/events/${event.id}/edit`}
                             className={
                                 buttonVariants({
-                                    variant: 'secondary',
-                                    size: 'lg',
-                                }) + ' shrink-0'
+                                    variant: "secondary",
+                                    size: "lg",
+                                }) + " shrink-0"
                             }
                         >
                             <Pencil aria-hidden="true" />

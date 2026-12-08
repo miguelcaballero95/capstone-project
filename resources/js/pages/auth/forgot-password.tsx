@@ -1,8 +1,8 @@
-import { store } from '@/actions/App/Http/Controllers/PasswordResetLinkController';
-import { AuthHeader } from '@/components/auth/auth-header';
-import { FormField } from '@/components/shared/form-field';
-import { SuccessCard } from '@/components/shared/success-card';
-import { Form, Link } from '@inertiajs/react';
+import { store } from "@/actions/App/Http/Controllers/PasswordResetLinkController";
+import { AuthHeader } from "@/components/auth/auth-header";
+import { FormField } from "@/components/shared/form-field";
+import { SuccessCard } from "@/components/shared/success-card";
+import { Form, Head, Link } from "@inertiajs/react";
 
 interface Props {
     status?: string;
@@ -11,14 +11,15 @@ interface Props {
 export default function ForgotPasswordPage({ status }: Props) {
     return (
         <div className="mx-auto max-w-md">
+            <Head title="Forgot Password" />
             {status ? (
                 <SuccessCard
                     title="Email sent"
                     subtitle="Check your inbox"
                     message={status}
                     redirect={{
-                        to: '/login',
-                        text: 'Return to Login',
+                        to: "/login",
+                        text: "Return to Login",
                     }}
                 />
             ) : (
@@ -50,7 +51,7 @@ export default function ForgotPasswordPage({ status }: Props) {
                         )}
                     </Form>
                     <p className="mt-8 text-center text-sm text-slate-500">
-                        Remember your password?{' '}
+                        Remember your password?{" "}
                         <Link
                             href="/login"
                             className="text-primary font-bold hover:underline"

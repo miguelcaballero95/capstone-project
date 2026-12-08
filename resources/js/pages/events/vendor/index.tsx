@@ -1,6 +1,7 @@
-import { EventFilters } from '@/components/events/vendor/event-filters';
-import { EventsGrid } from '@/components/events/vendor/events-grid';
-import type { Category, City, EventSummary } from '@/types/event';
+import { EventFilters } from "@/components/events/vendor/event-filters";
+import { EventsGrid } from "@/components/events/vendor/events-grid";
+import type { Category, City, EventSummary } from "@/types/event";
+import { Head } from "@inertiajs/react";
 
 type Props = {
     events: EventSummary[];
@@ -23,6 +24,7 @@ export default function VendorEvents(params: Props) {
 
     return (
         <div className="space-y-4">
+            <Head title="Events" />
             <div className="flex items-end justify-between">
                 <h1 className="text-2xl font-bold tracking-tight">
                     Upcoming Events
