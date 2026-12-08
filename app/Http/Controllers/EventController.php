@@ -237,7 +237,6 @@ class EventController extends Controller
             'event' => $eventMapped,
             'cities' => $cities,
             'categories' => $categories,
-            'success' => session('success'),
         ]);
     }
 
@@ -322,7 +321,9 @@ class EventController extends Controller
         $this->deleteReplacedImage($prevFeaturedImagePath, $event->image_path);
         $this->deleteReplacedImage($prevMapImagePath, $event->map_path);
 
-        return redirect()->route('events.edit', ['event' => $event->id])->with('success', 'Event updated successfully.');
+        Inertia::flash('success', 'Event updated successfully.');
+
+        return redirect()->route('events.edit', ['event' => $event->id]);
 
     }
 
