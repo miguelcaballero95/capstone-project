@@ -1,5 +1,5 @@
-import { usePage } from "@inertiajs/react";
-import { CircleCheck } from "lucide-react";
+import { usePage } from '@inertiajs/react';
+import { CircleCheck } from 'lucide-react';
 
 export const SuccessAlert = () => {
     const { flash } = usePage();

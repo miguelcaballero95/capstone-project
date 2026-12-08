@@ -1,24 +1,20 @@
-import { update } from "@/actions/App/Http/Controllers/ProfileController";
-import { SuccessAlert } from "@/components/shared/alerts/success";
-import { FormField } from "@/components/shared/form-field";
-import { FormSection } from "@/components/shared/form-section";
-import { Button } from "@/components/ui/button";
-import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
-import { Separator } from "@/components/ui/separator";
-import { Textarea } from "@/components/ui/textarea";
-import { Form, Head, usePage } from "@inertiajs/react";
-import { Building2, UserRound } from "lucide-react";
+import { update } from '@/actions/App/Http/Controllers/ProfileController';
+import { SuccessAlert } from '@/components/shared/alerts/success';
+import { FormField } from '@/components/shared/form-field';
+import { FormSection } from '@/components/shared/form-section';
+import { Button } from '@/components/ui/button';
+import { Field, FieldDescription, FieldLabel } from '@/components/ui/field';
+import { Separator } from '@/components/ui/separator';
+import { Textarea } from '@/components/ui/textarea';
+import { Form, Head, usePage } from '@inertiajs/react';
+import { Building2, UserRound } from 'lucide-react';
 
-interface Props {
-    success?: string;
-}
-
-export default function EditProfilePage({ success }: Props) {
+export default function EditProfilePage() {
     const {
         auth: { user },
     } = usePage().props;
 
-    const isOrganizer = user.role === "organizer";
+    const isOrganizer = user.role === 'organizer';
 
     return (
         <>
@@ -81,8 +77,8 @@ export default function EditProfilePage({ success }: Props) {
                                 title="Business"
                                 description={
                                     isOrganizer
-                                        ? "How your business information appears to vendors"
-                                        : "How your business information appears to organizers."
+                                        ? 'How your business information appears to vendors'
+                                        : 'How your business information appears to organizers.'
                                 }
                             >
                                 <FormField
@@ -101,22 +97,22 @@ export default function EditProfilePage({ success }: Props) {
                                         name="description"
                                         placeholder={
                                             isOrganizer
-                                                ? "We organize events for local businesses..."
-                                                : "We are a local bakery specializing in artisan bread..."
+                                                ? 'We organize events for local businesses...'
+                                                : 'We are a local bakery specializing in artisan bread...'
                                         }
                                         defaultValue={user.description}
                                     />
                                     <FieldDescription>
                                         {isOrganizer
-                                            ? "A short summary shown on your organizer profile."
-                                            : "A short summary shown on your vendor profile."}
+                                            ? 'A short summary shown on your organizer profile.'
+                                            : 'A short summary shown on your vendor profile.'}
                                     </FieldDescription>
                                 </Field>
                             </FormSection>
 
                             <div className="flex flex-col-reverse gap-3 border-t border-slate-200 bg-slate-50 px-6 py-4 sm:flex-row sm:justify-end md:px-8">
                                 <Button type="submit" disabled={processing}>
-                                    {processing ? "Saving..." : "Save Changes"}
+                                    {processing ? 'Saving...' : 'Save Changes'}
                                 </Button>
                             </div>
                         </>
