@@ -347,7 +347,9 @@ class EventController extends Controller
 
         $event->delete();
 
-        return redirect()->route('events.index')->with('success', 'Event deleted successfully.');
+        Inertia::flash('success', 'Event deleted successfully.');
+
+        return redirect()->route('events.index');
     }
 
     private function resolveImagePath(?UploadedFile $file, bool $remove, ?string $currentPath): string|null|false
