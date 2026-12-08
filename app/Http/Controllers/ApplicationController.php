@@ -195,7 +195,28 @@ class ApplicationController extends Controller
      */
     public function edit(Application $application): Response
     {
+        $stand = [
+            'id' => $application->stand->id,
+            'label' => $application->stand->label,
+            'size' => $application->stand->size,
+            'description' => $application->stand->description,
+        ];
+
+        $event = [
+            'id' => $application->stand->event->id,
+            'name' => $application->stand->event->name,
+        ];
+
+        $application = [
+            'id' => $application->id,
+            'user_id' => $application->user_id,
+            'message' => $application->message,
+            'status' => $application->status,
+        ];
+
         return inertia('applications/vendor/edit', [
+            'stand' => $stand,
+            'event' => $event,
             'application' => $application,
         ]);
     }
