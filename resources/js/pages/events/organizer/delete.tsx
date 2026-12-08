@@ -1,6 +1,6 @@
-import { destroy } from "@/actions/App/Http/Controllers/EventController";
-import { Button } from "@/components/ui/button";
-import { Form } from "@inertiajs/react";
+import { destroy, edit } from "@/actions/App/Http/Controllers/EventController";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { Form, Head, Link } from "@inertiajs/react";
 import { Trash } from "lucide-react";
 
 type Props = {
@@ -11,17 +11,46 @@ type Props = {
         applications: number;
     };
 };
+
 export default function DeleteEventPage({ event }: Props) {
-    console.log(event);
     return (
-        <div>
-            Delete Event
-            <Form action={destroy(event.id)} method="delete">
-                <Button type="submit" variant="destructive">
-                    <Trash />
-                    Delete Event
-                </Button>
-            </Form>
-        </div>
+        <>
+            <Head title="Delete Event" />
+            <div className="mx-auto space-y-4">
+                <h1 className="text-2xl font-bold tracking-tight">
+                    Delete {event.name}?
+                </h1>
+                <p className="text-sm text-slate-600">
+                    This action is irreversible. The following will be
+                    permanently deleted:
+                </p>
+                <ul className="list-disc pl-5 text-sm">
+                    <li>{event.stands} stands</li>
+                    <li>{event.applications} applications</li>
+                </ul>
+                <Form {...destroy.form(event.id)} className="flex gap-2">
+                    {({ processing }) => (
+                        <>
+                            <Button
+                                type="submit"
+                                variant="destructive"
+                                disabled={processing}
+                            >
+                                <Trash />
+                                Delete event
+                            </Button>
+                            <Link
+                                href={edit(event.id)}
+                                className={buttonVariants({
+                                    variant: "outline",
+                                })}
+                            >
+                                Cancel
+                            </Link>
+                        </>
+                    )}
+                </Form>
+            </div>
+        </>
     );
 }
