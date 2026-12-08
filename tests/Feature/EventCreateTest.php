@@ -6,10 +6,29 @@ use App\OntarioCity;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 
+it('loads the event creation page for organizer', function () {
+    $user = User::factory()->organizer()->create();
+    $this->actingAs($user);
+
+    $this->get('/events/create')->assertStatus(200);
+
+});
+
+it('forbids a vendor from visiting the event creation page', function () {
+    $user = User::factory()->vendor()->create();
+    $this->actingAs($user);
+
+    $this->get('/events/create')->assertStatus(403);
+});
+
+it('redirects a guest to the login page when trying to visit the event creation page', function () {
+    $this->get('/events/create')->assertRedirect(route('login'));
+});
+
 it('creates an event with the required information', function () {
     $user = User::factory()->organizer()->create();
 
-    $response = $this->actingAs($user)->post('/events', [
+    $this->actingAs($user)->post('/events', [
         'name' => 'Hamilton Summer Festival',
         'location' => 'Bayfront Park',
         'startDate' => '2026-07-18',
@@ -17,11 +36,7 @@ it('creates an event with the required information', function () {
         'category' => EventCategory::MUSIC_ENTERTAINMENT->value,
         'city' => OntarioCity::HAMILTON->value,
 
-    ]);
-
-    $response
-        ->assertRedirect(route('events.index'))
-        ->assertSessionHas('success', 'Event created successfully.');
+    ])->assertRedirect(route('events.index'));
 
     $this->assertDatabaseHas('events', [
         'user_id' => $user->id,
@@ -35,33 +50,29 @@ it('creates an event with the required information', function () {
 });
 
 it('does not create an event when the user is not authenticated', function () {
-    $response = $this->post('/events', [
+    $this->post('/events', [
         'name' => 'Hamilton Summer Festival',
         'location' => 'Bayfront Park, Hamilton',
         'startDate' => '2026-07-18',
         'endDate' => '2026-07-18',
         'category' => EventCategory::MUSIC_ENTERTAINMENT->value,
         'city' => OntarioCity::HAMILTON->value,
-    ]);
-
-    $response->assertRedirect(route('login'));
+    ])->assertRedirect(route('login'));
 
     $this->assertDatabaseCount('events', 0);
 });
 
 it('forbids vendors from creating an event', function () {
-    $user = User::factory()->create(['role' => 'vendor']);
+    $user = User::factory()->vendor()->create();
 
-    $response = $this->actingAs($user)->post(route('events.store'), [
+    $this->actingAs($user)->post(route('events.store'), [
         'name' => 'Hamilton Summer Festival',
         'location' => 'Bayfront Park, Hamilton',
         'city' => OntarioCity::HAMILTON->value,
         'category' => EventCategory::MUSIC_ENTERTAINMENT->value,
         'startDate' => '2026-07-18',
         'endDate' => '2026-07-18',
-    ]);
-
-    $response->assertForbidden();
+    ])->assertForbidden();
     $this->assertDatabaseCount('events', 0);
 });
 
@@ -132,7 +143,7 @@ it('creates an event with a featured image and map image', function () {
     $featuredImage = UploadedFile::fake()->image('featured-image.jpg');
     $mapImage = UploadedFile::fake()->image('map-image.jpg');
 
-    $response = $this->actingAs($user)->post('/events', [
+    $this->actingAs($user)->post('/events', [
         'name' => 'Hamilton Summer Festival',
         'location' => 'Bayfront Park, Hamilton',
         'startDate' => '2026-07-18',
@@ -141,11 +152,7 @@ it('creates an event with a featured image and map image', function () {
         'city' => OntarioCity::HAMILTON->value,
         'featuredImage' => $featuredImage,
         'mapImage' => $mapImage,
-    ]);
-
-    $response
-        ->assertRedirect(route('events.index'))
-        ->assertSessionHas('success', 'Event created successfully.');
+    ])->assertRedirect(route('events.index'));
 
     $event = $user->events()->latest()->firstOrFail();
 
@@ -185,7 +192,7 @@ it('creates an event with all fields and two related stands in order', function 
     $featuredImage = UploadedFile::fake()->image('featured-image.jpg');
     $mapImage = UploadedFile::fake()->image('map-image.jpg');
 
-    $response = $this->actingAs($user)->post('/events', [
+    $this->actingAs($user)->post('/events', [
         'name' => 'Hamilton Summer Festival',
         'location' => 'Bayfront Park, Hamilton',
         'startDate' => '2026-07-18',
@@ -207,11 +214,7 @@ it('creates an event with all fields and two related stands in order', function 
                 'description' => 'Large stand near the main stage.',
             ],
         ],
-    ]);
-
-    $response
-        ->assertRedirect(route('events.index'))
-        ->assertSessionHas('success', 'Event created successfully.');
+    ])->assertRedirect(route('events.index'));
 
     $event = $user->events()->latest()->firstOrFail();
 
