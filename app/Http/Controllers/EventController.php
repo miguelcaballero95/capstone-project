@@ -79,6 +79,7 @@ class EventController extends Controller
 
     public function show(Event $event): Response
     {
+        Gate::authorize('view', $event);
 
         $mapImage = $event->map_path ? "/storage/$event->map_path" : null;
 
