@@ -1,11 +1,10 @@
 <?php
 
 use App\Models\User;
-use Illuminate\Support\Facades\Auth;
 
 it('allows an organizer to visit the event creation page', function () {
-    $user = User::factory()->create(['role' => 'organizer']);
-    Auth::login($user);
+    $user = User::factory()->organizer()->create();
+    $this->actingAs($user);
 
     visit('/events/create')
         ->assertPathIs('/events/create')
@@ -13,16 +12,16 @@ it('allows an organizer to visit the event creation page', function () {
 });
 
 it('forbids a vendor from visiting the event creation page', function () {
-    $user = User::factory()->create(['role' => 'vendor']);
-    Auth::login($user);
+    $user = User::factory()->vendor()->create();
+    $this->actingAs($user);
 
     visit('/events/create')
         ->assertSee('403');
 });
 
 it('allows an organizer to create an event with required information', function () {
-    $user = User::factory()->create(['role' => 'organizer']);
-    Auth::login($user);
+    $user = User::factory()->organizer()->create();
+    $this->actingAs($user);
     $eventDate = now()->format('n/j/Y');
 
     $page = visit('/events/create')
@@ -53,8 +52,8 @@ it('allows an organizer to create an event with required information', function 
 });
 
 it('shows validation errors when required event information is missing', function () {
-    $user = User::factory()->create(['role' => 'organizer']);
-    Auth::login($user);
+    $user = User::factory()->organizer()->create();
+    $this->actingAs($user);
 
     visit('/events/create')
         ->click('button[type="submit"]')
@@ -67,8 +66,8 @@ it('shows validation errors when required event information is missing', functio
 });
 
 it('allows an organizer to create an event with valid images', function () {
-    $user = User::factory()->create(['role' => 'organizer']);
-    Auth::login($user);
+    $user = User::factory()->organizer()->create();
+    $this->actingAs($user);
     $eventDate = now()->format('n/j/Y');
 
     visit('/events/create')
@@ -83,8 +82,8 @@ it('allows an organizer to create an event with valid images', function () {
 });
 
 it('allows an organizer to create an event with two stands', function () {
-    $user = User::factory()->create(['role' => 'organizer']);
-    Auth::login($user);
+    $user = User::factory()->organizer()->create();
+    $this->actingAs($user);
     $eventDate = now()->format('n/j/Y');
 
     $page = visit('/events/create')
@@ -129,8 +128,8 @@ it('allows an organizer to create an event with two stands', function () {
 });
 
 it('does not add a stand when its label is missing', function () {
-    $user = User::factory()->create(['role' => 'organizer']);
-    Auth::login($user);
+    $user = User::factory()->organizer()->create();
+    $this->actingAs($user);
 
     visit('/events/create')
         ->fill('#standSize', '10 x 10 ft')
@@ -140,8 +139,8 @@ it('does not add a stand when its label is missing', function () {
 });
 
 it('shows validation errors for invalid stand information', function () {
-    $user = User::factory()->create(['role' => 'organizer']);
-    Auth::login($user);
+    $user = User::factory()->organizer()->create();
+    $this->actingAs($user);
     $eventDate = now()->format('n/j/Y');
 
     visit('/events/create')

@@ -7,7 +7,7 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 
 it('creates an event with the required information', function () {
-    $user = User::factory()->create(['role' => 'organizer']);
+    $user = User::factory()->organizer()->create();
 
     $response = $this->actingAs($user)->post('/events', [
         'name' => 'Hamilton Summer Festival',
@@ -66,7 +66,7 @@ it('forbids vendors from creating an event', function () {
 });
 
 it('rejects an event when required fields are empty', function () {
-    $user = User::factory()->create(['role' => 'organizer']);
+    $user = User::factory()->organizer()->create();
 
     $response = $this->actingAs($user)->post('/events', [
         'name' => '',
@@ -90,7 +90,7 @@ it('rejects an event when required fields are empty', function () {
 });
 
 it('rejects invalid empty and oversized non-file fields', function () {
-    $user = User::factory()->create(['role' => 'organizer']);
+    $user = User::factory()->organizer()->create();
 
     $response = $this->actingAs($user)->post('/events', [
         'name' => str_repeat('N', 256),
@@ -128,7 +128,7 @@ it('rejects invalid empty and oversized non-file fields', function () {
 it('creates an event with a featured image and map image', function () {
     Storage::fake('public');
 
-    $user = User::factory()->create(['role' => 'organizer']);
+    $user = User::factory()->organizer()->create();
     $featuredImage = UploadedFile::fake()->image('featured-image.jpg');
     $mapImage = UploadedFile::fake()->image('map-image.jpg');
 
@@ -157,7 +157,7 @@ it('creates an event with a featured image and map image', function () {
 });
 
 it('rejects non-image files when creating an event', function () {
-    $user = User::factory()->create(['role' => 'organizer']);
+    $user = User::factory()->organizer()->create();
 
     $response = $this->actingAs($user)->post('/events', [
         'name' => 'Hamilton Summer Festival',
@@ -181,7 +181,7 @@ it('rejects non-image files when creating an event', function () {
 it('creates an event with all fields and two related stands in order', function () {
     Storage::fake('public');
 
-    $user = User::factory()->create(['role' => 'organizer']);
+    $user = User::factory()->organizer()->create();
     $featuredImage = UploadedFile::fake()->image('featured-image.jpg');
     $mapImage = UploadedFile::fake()->image('map-image.jpg');
 
