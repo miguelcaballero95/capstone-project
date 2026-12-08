@@ -97,8 +97,10 @@ class ApplicationController extends Controller
         $event = $stand->event;
         $featuredImageUrl = $event->image_path ? "/storage/$event->image_path" : null;
         $mapImageUrl = $event->map_path ? "/storage/$event->map_path" : null;
-        $startDateFormatted = $event->start_date;
-        $endDateFormatted = $event->end_date;
+        $startDate = date('M j, Y', strtotime($event['start_date']));
+        $endDate = date('M j, Y', strtotime($event['end_date']));
+
+        $dates = $startDate === $endDate ? $startDate : "$startDate - $endDate";
 
         $stand = [
             'id' => $stand->id,
@@ -108,13 +110,17 @@ class ApplicationController extends Controller
             'event' => [
                 'id' => $event->id,
                 'name' => $event->name,
-                'start_date' => $startDateFormatted,
-                'end_date' => $endDateFormatted,
+                'dates' => $dates,
                 'image_path' => $featuredImageUrl,
                 'map_path' => $mapImageUrl,
                 'location' => $event->location,
                 'city' => OntarioCity::tryFrom($event->city)?->label(),
                 'category' => EventCategory::tryFrom($event->category)?->label(),
+                'organizer' => [
+                    'id' => $event->user_id,
+                    'business_name' => $event->user->business_name,
+                    'email' => $event->user->email,
+                ],
             ],
         ];
 
