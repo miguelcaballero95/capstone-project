@@ -1,23 +1,15 @@
 import { store } from "@/actions/App/Http/Controllers/ApplicationController";
+import { EventSidebar } from "@/components/events/event-sidebar";
 import { buttonVariants } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { EventType, Stand } from "@/types/event";
+import { EventDetails, Stand } from "@/types/event";
 import { Form, Head, Link } from "@inertiajs/react";
-import {
-    ArrowLeft,
-    CalendarDays,
-    ImageOff,
-    MapPin,
-    Ruler,
-    Send,
-    Store,
-    Tag,
-} from "lucide-react";
+import { ArrowLeft, Ruler, Send, Store } from "lucide-react";
 
 type Props = {
     stand: Stand & {
-        event: EventType;
+        event: EventDetails;
     };
 };
 
@@ -28,73 +20,7 @@ export default function CreateApplicationPage({ stand }: Props) {
     return (
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[380px_1fr] lg:items-start">
             <Head title="Create Application" />
-            <aside className="space-y-6 lg:sticky lg:top-6">
-                <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-                    {event.image_path ? (
-                        <img
-                            src={event.image_path}
-                            alt={`${event.name} poster`}
-                            className="mx-auto max-h-[60vh] w-full object-contain"
-                        />
-                    ) : (
-                        <div className="flex aspect-3/4 flex-col items-center justify-center gap-3 bg-linear-to-br from-blue-100 via-indigo-50 to-slate-100 text-blue-700">
-                            <ImageOff className="size-8" aria-hidden="true" />
-                            <span className="text-sm font-semibold">
-                                Event image coming soon
-                            </span>
-                        </div>
-                    )}
-                </div>
-
-                <dl className="flex flex-col gap-3 text-slate-600 sm:flex-row sm:flex-wrap sm:gap-x-8 lg:flex-col">
-                    <div className="flex items-center gap-2">
-                        <dt className="sr-only">Date</dt>
-                        <CalendarDays
-                            className="size-4 shrink-0 text-blue-700"
-                            aria-hidden="true"
-                        />
-                        <dd>
-                            {event.start_date}
-                            {event.end_date && ` – ${event.end_date}`}
-                        </dd>
-                    </div>
-                    {place && (
-                        <div className="flex items-center gap-2">
-                            <dt className="sr-only">Location</dt>
-                            <MapPin
-                                className="size-4 shrink-0 text-blue-700"
-                                aria-hidden="true"
-                            />
-                            <dd>{place}</dd>
-                        </div>
-                    )}
-                    {event.category && (
-                        <div className="flex items-center gap-2">
-                            <dt className="sr-only">Category</dt>
-                            <Tag
-                                className="size-4 shrink-0 text-blue-700"
-                                aria-hidden="true"
-                            />
-                            <dd>{event.category}</dd>
-                        </div>
-                    )}
-                </dl>
-
-                {event.map_path && (
-                    <section className="space-y-3">
-                        <h2 className="text-xl font-extrabold tracking-tight text-slate-950">
-                            Venue map
-                        </h2>
-                        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 shadow-sm">
-                            <img
-                                src={event.map_path}
-                                alt={`${event.name} map`}
-                                className="w-full rounded-xl object-contain"
-                            />
-                        </div>
-                    </section>
-                )}
-            </aside>
+            <EventSidebar isOrganizer={false} event={event} />
 
             <div className="space-y-6">
                 <Link
