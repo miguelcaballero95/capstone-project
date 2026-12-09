@@ -1,4 +1,5 @@
 import { EventDetails } from "@/types/event";
+import { usePage } from "@inertiajs/react";
 import {
     Building2,
     CalendarDays,
@@ -10,9 +11,12 @@ import {
 
 type Props = {
     event: EventDetails;
-    isOrganizer: boolean;
 };
-export const EventSidebar = ({ event, isOrganizer }: Props) => {
+export const EventSidebar = ({ event }: Props) => {
+    const { auth } = usePage().props;
+
+    const isOrganizer = auth.user.role === "organizer";
+
     return (
         <aside className="space-y-6 lg:sticky lg:top-6">
             <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">

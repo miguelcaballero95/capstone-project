@@ -1,32 +1,19 @@
 import { EventSidebar } from "@/components/events/event-sidebar";
-import { buttonVariants } from "@/components/ui/button";
-import { Link, usePage } from "@inertiajs/react";
-import { ArrowLeft, Ruler, Store } from "lucide-react";
+import { usePage } from "@inertiajs/react";
+import { Ruler, Store } from "lucide-react";
 import { PropsWithChildren } from "react";
 
 export default function ApplicationsLayout({ children }: PropsWithChildren) {
-    const { event, stand } = usePage().props;
+    const { event, stand, application } = usePage().props;
     return (
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[380px_1fr] lg:items-start">
-            <EventSidebar isOrganizer={false} event={event} />
+            <EventSidebar event={event} />
             <div className="space-y-6">
-                <Link
-                    href={`/events/${event.id}`}
-                    className={
-                        buttonVariants({ size: "sm", variant: "ghost" }) +
-                        " text-primary"
-                    }
-                >
-                    <ArrowLeft aria-hidden="true" />
-                    Back to event
-                </Link>
-
                 <div className="space-y-2">
-                    <p className="text-sm font-semibold text-blue-700">
-                        {event.name}
-                    </p>
                     <h1 className="text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
-                        Apply for stand {stand.label}
+                        {application
+                            ? "Application details"
+                            : "Apply for stand " + stand.label}
                     </h1>
                 </div>
 

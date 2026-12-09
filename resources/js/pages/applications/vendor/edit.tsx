@@ -1,5 +1,4 @@
 import { update } from "@/actions/App/Http/Controllers/ApplicationController";
-import { ApplicationFormLayout } from "@/components/applications/application-form-layout";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -19,49 +18,44 @@ export default function EditApplicationPage({
     return (
         <>
             <Head title="Edit Application" />
-            <ApplicationFormLayout stand={stand} event={event}>
-                <Form
-                    {...update.form(application.id)}
-                    className="mt-5 space-y-5"
-                >
-                    {({ errors, processing }) => (
-                        <>
-                            <input
-                                type="hidden"
-                                name="stand_id"
-                                value={stand.id}
+            <h2 className="text-xl font-extrabold tracking-tight text-slate-950">
+                Your application
+            </h2>
+            <p className="mt-1 text-sm text-slate-600">
+                Tell the organizer why this stand is a good fit for you.
+            </p>
+            <Form {...update.form(application.id)} className="mt-5 space-y-5">
+                {({ errors, processing }) => (
+                    <>
+                        <input type="hidden" name="stand_id" value={stand.id} />
+                        <div className="space-y-2">
+                            <Label htmlFor="message">Message of interest</Label>
+                            <Textarea
+                                id="message"
+                                name="message"
+                                rows={6}
+                                required
+                                defaultValue={application.message}
+                                placeholder="Introduce yourself, what you'll showcase, and what you need from the stand."
+                                aria-invalid={!!errors.message}
+                                className="min-h-40 bg-white"
                             />
-                            <div className="space-y-2">
-                                <Label htmlFor="message">
-                                    Message of interest
-                                </Label>
-                                <Textarea
-                                    id="message"
-                                    name="message"
-                                    rows={6}
-                                    required
-                                    defaultValue={application.message}
-                                    placeholder="Introduce yourself, what you'll showcase, and what you need from the stand."
-                                    aria-invalid={!!errors.message}
-                                    className="min-h-40 bg-white"
-                                />
-                                {errors.message && (
-                                    <p className="text-destructive text-sm font-medium">
-                                        {errors.message}
-                                    </p>
-                                )}
-                            </div>
-                            <Button
-                                type="submit"
-                                disabled={processing}
-                                className="btn-primary flex items-center justify-center gap-2 sm:w-auto sm:px-6"
-                            >
-                                Update application
-                            </Button>
-                        </>
-                    )}
-                </Form>
-            </ApplicationFormLayout>
+                            {errors.message && (
+                                <p className="text-destructive text-sm font-medium">
+                                    {errors.message}
+                                </p>
+                            )}
+                        </div>
+                        <Button
+                            type="submit"
+                            disabled={processing}
+                            className="btn-primary flex items-center justify-center gap-2 sm:w-auto sm:px-6"
+                        >
+                            Update application
+                        </Button>
+                    </>
+                )}
+            </Form>
         </>
     );
 }
