@@ -21,7 +21,7 @@ class ApplicationController extends Controller
     public function index(Request $request): Response
     {
         $applications = Auth::user()->role === 'vendor'
-            ? $this->getVendorApplications()
+            ? $this->getVendorApplications($request)
             : $this->getOrganizerApplications($request);
 
         return inertia('applications/index', [
@@ -254,9 +254,15 @@ class ApplicationController extends Controller
     /**
      * @return list<array<string, mixed>>
      */
-    private function getVendorApplications(): array
+    private function getVendorApplications(Request $request): array
     {
-        $applications = Auth::user()->applications()->get();
+        $status = $request->query('status');
+        $status = in_array($status, ['pending', 'approved', 'rejected']) ? $status : null;
+
+        $applications = Auth::user()
+            ->applications()
+            ->when($status, fn ($query) => $query->where('status', $status))
+            ->get();
         $response = [];
 
         foreach ($applications as $application) {
