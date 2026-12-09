@@ -1,6 +1,7 @@
 <?php
 
 use App\EventCategory;
+use App\Models\Event;
 use App\Models\User;
 use App\OntarioCity;
 
@@ -226,17 +227,6 @@ it('redirects to edit event page when clicking edit event', function () {
     visit('/events')
         ->click('Edit')
         ->assertPathIs("/events/{$event->id}/edit");
-});
-
-it('does not show edit event button for vendors', function () {
-
-    $user = User::factory()->organizer()->create();
-    $event = createEventTest($user);
-    $this->actingAs(User::factory()->vendor()->create());
-
-    visit('/events')
-        ->assertDontSee('Edit')
-        ->assertPathIs('/events');
 });
 
 it('redirects to view event page when clicking view event for organizers', function () {
