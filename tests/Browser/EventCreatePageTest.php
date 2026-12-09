@@ -47,14 +47,6 @@ it('allows an organizer to create an event with required information', function 
         ->assertPathIs('/events')
         ->assertSee('Event created successfully.');
 
-    // $this->assertDatabaseHas('events', [
-    //     'user_id' => $user->id,
-    //     'name' => 'Hamilton Summer Festival',
-    //     'location' => 'Bayfront Park, Hamilton',
-    //     'start_date' => now()->toDateString(),
-    //     'end_date' => now()->toDateString(),
-    //     'category' => 'arts-crafts',
-    // ]);
 });
 
 it('shows validation errors when required event information is missing', function () {
@@ -72,7 +64,7 @@ it('shows validation errors when required event information is missing', functio
         ->assertPathIs('/events/create');
 });
 
-it('allows an organizer to attach images to an event', function () {
+it('shows images preview when they are attached', function () {
     $user = User::factory()->organizer()->create();
     $this->actingAs($user);
 
@@ -111,24 +103,9 @@ it('allows an organizer to create an event with two stands', function () {
         ->assertPathIs('/events')
         ->assertSee('Event created successfully.');
 
-    // $event = $user->events()->latest()->firstOrFail();
-
-    // $this->assertDatabaseHas('stands', [
-    //     'event_id' => $event->id,
-    //     'label' => 'A1',
-    //     'size' => '10 x 10 ft',
-    //     'description' => 'Corner spot near the entrance',
-    // ]);
-
-    // $this->assertDatabaseHas('stands', [
-    //     'event_id' => $event->id,
-    //     'label' => 'B2',
-    //     'size' => '10 x 20 ft',
-    //     'description' => 'Large stand near the main stage',
-    // ]);
 });
 
-it('does not add a stand when its label is missing', function () {
+it('shows validation errors when a stand label is missing', function () {
     $user = User::factory()->organizer()->create();
     $this->actingAs($user);
 

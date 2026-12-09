@@ -76,7 +76,7 @@ it('forbids vendors from creating an event', function () {
     $this->assertDatabaseCount('events', 0);
 });
 
-it('rejects an event when required fields are empty', function () {
+it('fails to create an event when required fields are empty', function () {
     $user = User::factory()->organizer()->create();
 
     $response = $this->actingAs($user)->post('/events', [
@@ -100,7 +100,7 @@ it('rejects an event when required fields are empty', function () {
     $this->assertDatabaseCount('events', 0);
 });
 
-it('rejects invalid empty and oversized non-file fields', function () {
+it('fails to create an event with invalid empty and oversized non-file fields', function () {
     $user = User::factory()->organizer()->create();
 
     $response = $this->actingAs($user)->post('/events', [
@@ -163,7 +163,7 @@ it('creates an event with a featured image and map image', function () {
     Storage::disk('public')->assertExists($event->map_path);
 });
 
-it('rejects non-image files when creating an event', function () {
+it('fails to create an event with non-image files', function () {
     $user = User::factory()->organizer()->create();
 
     $response = $this->actingAs($user)->post('/events', [
