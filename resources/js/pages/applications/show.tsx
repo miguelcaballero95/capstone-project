@@ -9,7 +9,7 @@ import {
     SelectValue,
 } from "@/components/ui/select";
 import { Application } from "@/types/event";
-import { Form, Head, setLayoutProps } from "@inertiajs/react";
+import { Form, Head, setLayoutProps, usePage } from "@inertiajs/react";
 import { TriangleAlert } from "lucide-react";
 
 type Props = {
@@ -21,6 +21,9 @@ export default function ShowApplicationPage({ application }: Props) {
         isShowPage: true,
     });
 
+    const { auth } = usePage().props;
+    const isOrganizer = auth.user.role === "organizer";
+
     return (
         <>
             <Head title="Application Details" />
@@ -28,7 +31,7 @@ export default function ShowApplicationPage({ application }: Props) {
                 Message of interest
             </h2>
             <p className="mt-4">{application.message}</p>
-            {application.status === "pending" && (
+            {isOrganizer && application.status === "pending" && (
                 <div className="mt-6 border-t border-slate-100 pt-6">
                     <h2 className="text-xl font-extrabold tracking-tight text-slate-950">
                         Review application
