@@ -12,7 +12,7 @@ export default function ShowApplicationPage({ application }: Props) {
             <h2 className="text-xl font-extrabold tracking-tight text-slate-950">
                 Message of interest
             </h2>
-            <p className="mt-1 text-sm text-slate-600">{application.message}</p>
+            <p className="mt-4">{application.message}</p>
         </>
     );
 }
