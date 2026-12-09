@@ -33,11 +33,18 @@ class ApplicationController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create(Request $request): Response
+    public function create(Request $request): Response|RedirectResponse
     {
         Gate::authorize('create', Application::class);
 
         $stand = Stand::with('event')->findOrFail($request->integer('stand_id'));
+
+        if (Auth::user()->applications()->where('stand_id', $stand->id)->exists()) {
+            $application = Auth::user()->applications()->where('stand_id', $stand->id)->first();
+
+            return redirect()->route('applications.show', $application);
+        }
+
         $event = $stand->event;
 
         $event = $stand->event;

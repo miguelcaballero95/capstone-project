@@ -1,10 +1,10 @@
-import { store } from '@/actions/App/Http/Controllers/ApplicationController';
-import { Button } from '@/components/ui/button';
-import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
-import { EventDetails, Stand } from '@/types/event';
-import { Form, Head } from '@inertiajs/react';
-import { Send } from 'lucide-react';
+import { store } from "@/actions/App/Http/Controllers/ApplicationController";
+import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { EventDetails, Stand } from "@/types/event";
+import { Form, Head } from "@inertiajs/react";
+import { Send } from "lucide-react";
 
 type Props = {
     stand: Stand;
@@ -31,7 +31,6 @@ export default function CreateApplicationPage({ stand }: Props) {
                                 id="message"
                                 name="message"
                                 rows={6}
-                                required
                                 placeholder="Introduce yourself, what you'll showcase, and what you need from the stand."
                                 aria-invalid={!!errors.message}
                                 className="min-h-40 bg-white"
@@ -45,6 +44,7 @@ export default function CreateApplicationPage({ stand }: Props) {
                         <Button
                             type="submit"
                             disabled={processing}
+                            data-test="submit-application-button"
                             className="btn-primary flex items-center justify-center gap-2 sm:w-auto sm:px-6"
                         >
                             <Send className="size-4" aria-hidden="true" />

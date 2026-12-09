@@ -1,27 +1,14 @@
-import {
-    destroy,
-    edit,
-} from '@/actions/App/Http/Controllers/ApplicationController';
-import { ApplicationStatus } from '@/components/applications/application-status';
-import { EventSidebar } from '@/components/events/event-sidebar';
-import { SuccessAlert } from '@/components/shared/alerts/success';
-import { Button, buttonVariants } from '@/components/ui/button';
-import { Form, Link, usePage } from '@inertiajs/react';
-import { Pencil, Ruler, Store, Ticket, Trash } from 'lucide-react';
-import { PropsWithChildren } from 'react';
+import { ApplicationStatus } from "@/components/applications/application-status";
+import { ApplicationVendorActions } from "@/components/applications/application-vendor-actions";
+import { EventSidebar } from "@/components/events/event-sidebar";
+import { SuccessAlert } from "@/components/shared/alerts/success";
+import { usePage } from "@inertiajs/react";
+import { Ruler, Store, Ticket } from "lucide-react";
+import { PropsWithChildren } from "react";
 
-type Props = {
-    isShowPage?: boolean;
-    isEditPage?: boolean;
-    isCreatePage?: boolean;
-};
-
-export default function ApplicationsLayout({
-    isShowPage = false,
-    children,
-}: PropsWithChildren<Props>) {
+export default function ApplicationsLayout({ children }: PropsWithChildren) {
     const { event, stand, application, auth } = usePage().props;
-    const isOrganizer = auth.user.role === 'organizer';
+    const isOrganizer = auth.user.role === "organizer";
     return (
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[380px_1fr] lg:items-start">
             <EventSidebar event={event} />
@@ -29,38 +16,13 @@ export default function ApplicationsLayout({
                 <header className="flex flex-wrap items-start justify-between gap-4">
                     <h1 className="text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
                         {application
-                            ? 'Application details'
-                            : 'Apply for stand ' + stand.label}
+                            ? "Application details"
+                            : "Apply for stand " + stand.label}
                     </h1>
-                    {!isOrganizer &&
-                        isShowPage &&
-                        application.status === 'pending' && (
-                            <div className="flex shrink-0 flex-wrap items-center gap-2">
-                                <Link
-                                    href={edit(application.id)}
-                                    type="button"
-                                    data-test="edit-application-button"
-                                    className={buttonVariants({
-                                        variant: 'secondary',
-                                        size: 'lg',
-                                    })}
-                                >
-                                    <Pencil aria-hidden="true" />
-                                    Edit application
-                                </Link>
-                                <Form {...destroy.form(application.id)}>
-                                    <Button
-                                        type="submit"
-                                        variant="destructive"
-                                        size="lg"
-                                        data-test="delete-application-button"
-                                    >
-                                        <Trash aria-hidden="true" />
-                                        Delete application
-                                    </Button>
-                                </Form>
-                            </div>
-                        )}
+                    <ApplicationVendorActions
+                        application={application}
+                        isOrganizer={isOrganizer}
+                    />
                 </header>
                 <SuccessAlert />
                 <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
@@ -100,11 +62,13 @@ export default function ApplicationsLayout({
                 </section>
 
                 <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-                    <p className="mb-4">
-                        <ApplicationStatus
-                            applicationStatus={application.status}
-                        />
-                    </p>
+                    {application && (
+                        <p className="mb-4">
+                            <ApplicationStatus
+                                applicationStatus={application.status}
+                            />
+                        </p>
+                    )}
                     {children}
                 </section>
             </div>
