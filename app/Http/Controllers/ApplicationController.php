@@ -20,67 +20,12 @@ class ApplicationController extends Controller
      */
     public function index(): Response
     {
-        $user = Auth::user();
-
-        if ($user->role === 'vendor') {
-            $applications = Auth::user()->applications()->get();
-            $response = [];
-
-            foreach ($applications as $application) {
-                $response[] = [
-                    'id' => $application->id,
-                    'stand_id' => $application->stand_id,
-                    'user_id' => $application->user_id,
-                    'message' => $application->message,
-                    'status' => $application->status,
-                    'submitted_at' => $application->created_at->format('M j, Y'),
-                    'stand' => [
-                        'id' => $application->stand->id,
-                        'label' => $application->stand->label,
-                        'size' => $application->stand->size,
-                        'description' => $application->stand->description,
-                    ],
-                    'event' => [
-                        'id' => $application->stand->event->id,
-                        'name' => $application->stand->event->name,
-                    ],
-                ];
-            }
-
-        } else {
-
-            // Get all applications for stands that belong to events created by the current organizer user
-            $applications = Application::with('stand.event')
-                ->whereHas('stand.event', fn ($query) => $query->where('user_id', $user->id))
-                ->get();
-            $response = [];
-            foreach ($applications as $application) {
-
-                $submittedAt = $application->created_at->format('M j, Y');
-
-                $response[] = [
-                    'id' => $application->id,
-                    'stand_id' => $application->stand_id,
-                    'user_id' => $application->user_id,
-                    'message' => $application->message,
-                    'status' => $application->status,
-                    'submitted_at' => $submittedAt,
-                    'stand' => [
-                        'id' => $application->stand->id,
-                        'label' => $application->stand->label,
-                        'size' => $application->stand->size,
-                        'description' => $application->stand->description,
-                    ],
-                    'event' => [
-                        'id' => $application->stand->event->id,
-                        'name' => $application->stand->event->name,
-                    ],
-                ];
-            }
-        }
+        $applications = Auth::user()->role === 'vendor'
+            ? $this->getVendorApplications()
+            : $this->getOrganizerApplications();
 
         return inertia('applications/index', [
-            'applications' => $response,
+            'applications' => $applications,
         ]);
     }
 
@@ -107,25 +52,26 @@ class ApplicationController extends Controller
             'label' => $stand->label,
             'size' => $stand->size,
             'description' => $stand->description,
-            'event' => [
-                'id' => $event->id,
-                'name' => $event->name,
-                'dates' => $dates,
-                'image_path' => $featuredImageUrl,
-                'map_path' => $mapImageUrl,
-                'location' => $event->location,
-                'city' => OntarioCity::tryFrom($event->city)?->label(),
-                'category' => EventCategory::tryFrom($event->category)?->label(),
-                'organizer' => [
-                    'id' => $event->user_id,
-                    'business_name' => $event->user->business_name,
-                    'email' => $event->user->email,
-                ],
+        ];
+        $event = [
+            'id' => $event->id,
+            'name' => $event->name,
+            'dates' => $dates,
+            'image_path' => $featuredImageUrl,
+            'map_path' => $mapImageUrl,
+            'location' => $event->location,
+            'city' => OntarioCity::tryFrom($event->city)?->label(),
+            'category' => EventCategory::tryFrom($event->category)?->label(),
+            'organizer' => [
+                'id' => $event->user_id,
+                'business_name' => $event->user->business_name,
+                'email' => $event->user->email,
             ],
         ];
 
         return inertia('applications/vendor/create', [
             'stand' => $stand,
+            'event' => $event,
         ]);
     }
 
@@ -253,5 +199,66 @@ class ApplicationController extends Controller
         $application->delete();
 
         return redirect()->route('applications.index');
+    }
+
+    /**
+     * @return list<array<string, mixed>>
+     */
+    private function getVendorApplications(): array
+    {
+        $applications = Auth::user()->applications()->get();
+        $response = [];
+
+        foreach ($applications as $application) {
+            $response[] = $this->formattedApplication($application);
+        }
+
+        return $response;
+    }
+
+    /**
+     * @return list<array<string, mixed>>
+     */
+    private function getOrganizerApplications(): array
+    {
+        // Get all applications for stands that belong to events created by the current organizer user
+        $applications = Application::with('stand.event')
+            ->whereHas('stand.event', fn ($query) => $query->where('user_id', Auth::id()))
+            ->get();
+
+        $response = [];
+
+        foreach ($applications as $application) {
+            $response[] = $this->formattedApplication($application);
+        }
+
+        return $response;
+    }
+
+    /**
+     * Summary of formattedApplication
+     *
+     * @return array<string, mixed>
+     */
+    private function formattedApplication(Application $application): array
+    {
+        return [
+            'id' => $application->id,
+            'stand_id' => $application->stand_id,
+            'user_id' => $application->user_id,
+            'message' => $application->message,
+            'status' => $application->status,
+            'submitted_at' => $application->created_at->format('M j, Y'),
+            'stand' => [
+                'id' => $application->stand->id,
+                'label' => $application->stand->label,
+                'size' => $application->stand->size,
+                'description' => $application->stand->description,
+            ],
+            'event' => [
+                'id' => $application->stand->event->id,
+                'name' => $application->stand->event->name,
+            ],
+        ];
     }
 }

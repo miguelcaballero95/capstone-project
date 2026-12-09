@@ -8,17 +8,15 @@ import { Form, Head } from "@inertiajs/react";
 import { Send } from "lucide-react";
 
 type Props = {
-    stand: Stand & {
-        event: EventDetails;
-    };
+    stand: Stand;
+    event: EventDetails;
 };
 
-export default function CreateApplicationPage({ stand }: Props) {
-    const { event } = stand;
+export default function CreateApplicationPage({ stand, event }: Props) {
     return (
         <>
             <Head title="Create Application" />
-            <ApplicationFormLayout stand={stand}>
+            <ApplicationFormLayout stand={stand} event={event}>
                 <Form action={store()} method="post" className="mt-5 space-y-5">
                     {({ errors, processing }) => (
                         <>

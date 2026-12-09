@@ -6,17 +6,15 @@ import { EventSidebar } from "../events/event-sidebar";
 import { buttonVariants } from "../ui/button";
 
 type Props = {
-    stand: Stand & {
-        event: EventDetails;
-    };
+    stand: Stand;
+    event: EventDetails;
 };
 
 export const ApplicationFormLayout = ({
     stand,
+    event,
     children,
 }: PropsWithChildren<Props>) => {
-    const { event } = stand;
-
     return (
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[380px_1fr] lg:items-start">
             <EventSidebar isOrganizer={false} event={event} />
