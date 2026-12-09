@@ -97,42 +97,52 @@ class ApplicationController extends Controller
      */
     public function show(Application $application): Response
     {
-        $submittedAt = $application->created_at->format('M j, Y');
-        $response = [
-            'id' => $application->id,
-            'stand_id' => $application->stand_id,
-            'user_id' => $application->user_id,
-            'user' => [
-                'id' => $application->user->id,
-                'first_name' => $application->user->first_name,
-                'last_name' => $application->user->last_name,
-                'business_name' => $application->user->business_name,
-                'email' => $application->user->email,
-            ],
-            'message' => $application->message,
-            'status' => $application->status,
-            'submitted_at' => $submittedAt,
-            'stand' => [
-                'id' => $application->stand->id,
-                'label' => $application->stand->label,
-                'size' => $application->stand->size,
-                'description' => $application->stand->description,
-            ],
-            'event' => [
-                'id' => $application->stand->event->id,
-                'name' => $application->stand->event->name,
-                'organizer' => [
-                    'id' => $application->stand->event->user->id,
-                    'first_name' => $application->stand->event->user->first_name,
-                    'last_name' => $application->stand->event->user->last_name,
-                    'business_name' => $application->stand->event->user->business_name,
-                    'email' => $application->stand->event->user->email,
-                ],
+        $stand = $application->stand;
+        $event = $stand->event;
+
+        $event = $stand->event;
+        $featuredImageUrl = $event->image_path ? "/storage/$event->image_path" : null;
+        $mapImageUrl = $event->map_path ? "/storage/$event->map_path" : null;
+        $startDate = date('M j, Y', strtotime($event['start_date']));
+        $endDate = date('M j, Y', strtotime($event['end_date']));
+
+        $dates = $startDate === $endDate ? $startDate : "$startDate - $endDate";
+
+        $stand = [
+            'id' => $stand->id,
+            'label' => $stand->label,
+            'size' => $stand->size,
+            'description' => $stand->description,
+        ];
+        $event = [
+            'id' => $event->id,
+            'name' => $event->name,
+            'dates' => $dates,
+            'image_path' => $featuredImageUrl,
+            'map_path' => $mapImageUrl,
+            'location' => $event->location,
+            'city' => OntarioCity::tryFrom($event->city)?->label(),
+            'category' => EventCategory::tryFrom($event->category)?->label(),
+            'organizer' => [
+                'id' => $event->user_id,
+                'business_name' => $event->user->business_name,
+                'email' => $event->user->email,
             ],
         ];
 
+        $application = [
+            'id' => $application->id,
+            'stand_id' => $application->stand_id,
+            'user_id' => $application->user_id,
+            'message' => $application->message,
+            'status' => $application->status,
+            'submitted_at' => $application->created_at->format('M j, Y'),
+        ];
+
         return inertia('applications/show', [
-            'application' => $response,
+            'application' => $application,
+            'stand' => $stand,
+            'event' => $event,
         ]);
     }
 
