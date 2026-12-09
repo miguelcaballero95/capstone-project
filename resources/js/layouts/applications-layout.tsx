@@ -1,23 +1,65 @@
+import {
+    destroy,
+    edit,
+} from "@/actions/App/Http/Controllers/ApplicationController";
 import { EventSidebar } from "@/components/events/event-sidebar";
-import { usePage } from "@inertiajs/react";
-import { Ruler, Store } from "lucide-react";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { Form, Link, usePage } from "@inertiajs/react";
+import { Pencil, Ruler, Store, Ticket, Trash } from "lucide-react";
 import { PropsWithChildren } from "react";
 
 export default function ApplicationsLayout({ children }: PropsWithChildren) {
-    const { event, stand, application } = usePage().props;
+    const { event, stand, application, auth } = usePage().props;
+    const isOrganizer = auth.user.role === "organizer";
     return (
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[380px_1fr] lg:items-start">
             <EventSidebar event={event} />
             <div className="space-y-6">
-                <div className="space-y-2">
+                <header className="flex flex-wrap items-start justify-between gap-4">
                     <h1 className="text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
                         {application
                             ? "Application details"
                             : "Apply for stand " + stand.label}
                     </h1>
-                </div>
+                    {!isOrganizer &&
+                        Boolean(application) &&
+                        application.status === "pending" && (
+                            <div className="flex shrink-0 flex-wrap items-center gap-2">
+                                <Link
+                                    href={edit(application.id)}
+                                    type="button"
+                                    data-test="edit-application-button"
+                                    className={buttonVariants({
+                                        variant: "secondary",
+                                        size: "lg",
+                                    })}
+                                >
+                                    <Pencil aria-hidden="true" />
+                                    Edit application
+                                </Link>
+                                <Form {...destroy.form(application.id)}>
+                                    <Button
+                                        type="button"
+                                        variant="destructive"
+                                        size="lg"
+                                        data-test="delete-application-button"
+                                    >
+                                        <Trash aria-hidden="true" />
+                                        Delete application
+                                    </Button>
+                                </Form>
+                            </div>
+                        )}
+                </header>
 
                 <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                    <p className="mb-4 flex items-center gap-1.5 border-b border-slate-100 pb-3 text-sm font-semibold text-slate-600">
+                        <Ticket
+                            className="size-4 shrink-0 text-blue-700"
+                            aria-hidden="true"
+                        />
+                        {event.name}
+                    </p>
                     <div className="flex items-start gap-3">
                         <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
                             <Store className="size-5" aria-hidden="true" />

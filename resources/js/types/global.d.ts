@@ -15,6 +15,7 @@ declare module "@inertiajs/core" {
             [key: string]: unknown;
             event: EventDetails;
             stand: Stand;
+            application: Application;
         };
         flashDataType: {
             success?: string;
