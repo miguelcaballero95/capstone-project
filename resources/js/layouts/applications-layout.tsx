@@ -3,6 +3,7 @@ import {
     edit,
 } from "@/actions/App/Http/Controllers/ApplicationController";
 import { EventSidebar } from "@/components/events/event-sidebar";
+import { SuccessAlert } from "@/components/shared/alerts/success";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Form, Link, usePage } from "@inertiajs/react";
 import { Pencil, Ruler, Store, Ticket, Trash } from "lucide-react";
@@ -62,7 +63,7 @@ export default function ApplicationsLayout({
                             </div>
                         )}
                 </header>
-
+                <SuccessAlert />
                 <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
                     <p className="mb-4 flex items-center gap-1.5 border-b border-slate-100 pb-3 text-sm font-semibold text-slate-600">
                         <Ticket

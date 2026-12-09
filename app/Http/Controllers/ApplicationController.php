@@ -203,9 +203,19 @@ class ApplicationController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Application $application): void
+    public function update(Request $request, Application $application): RedirectResponse
     {
-        dd($request->all());
+        Gate::authorize('update', $application);
+
+        $validatedData = $request->validate([
+            'message' => 'required|string|max:1000',
+        ]);
+
+        $application->update($validatedData);
+
+        Inertia::flash('success', 'Application updated successfully.');
+
+        return redirect()->route('applications.show', $application);
     }
 
     public function updateStatus(Request $request, Application $application): RedirectResponse
