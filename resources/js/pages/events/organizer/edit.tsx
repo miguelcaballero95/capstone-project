@@ -1,13 +1,13 @@
-import { index, update } from "@/actions/App/Http/Controllers/EventController";
-import { EventDetails } from "@/components/events/form/event-details";
-import { EventMedia } from "@/components/events/form/event-media";
-import { EventStands } from "@/components/events/form/event-stands";
-import { SuccessAlert } from "@/components/shared/alerts/success";
-import { Button, buttonVariants } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
-import type { EventCategoryType, EventType } from "@/types/event";
-import { Form, Head, Link } from "@inertiajs/react";
-import { Trash } from "lucide-react";
+import { index, update } from '@/actions/App/Http/Controllers/EventController';
+import { EventDetails } from '@/components/events/form/event-details';
+import { EventMedia } from '@/components/events/form/event-media';
+import { EventStands } from '@/components/events/form/event-stands';
+import { SuccessAlert } from '@/components/shared/alerts/success';
+import { Button, buttonVariants } from '@/components/ui/button';
+import { Separator } from '@/components/ui/separator';
+import type { EventCategoryType, EventType } from '@/types/event';
+import { Form, Head, Link } from '@inertiajs/react';
+import { Trash } from 'lucide-react';
 
 type Props = {
     event: EventType;
@@ -34,7 +34,7 @@ export default function EditEventPage({ event, categories, cities }: Props) {
                     </div>
                     <Link
                         href={`/events/${event.id}/delete`}
-                        className={buttonVariants({ variant: "destructive" })}
+                        className={buttonVariants({ variant: 'destructive' })}
                     >
                         <Trash />
                         Delete Event
@@ -66,7 +66,7 @@ export default function EditEventPage({ event, categories, cities }: Props) {
                                 <Link
                                     href={index()}
                                     className={buttonVariants({
-                                        variant: "outline",
+                                        variant: 'outline',
                                     })}
                                 >
                                     Cancel
@@ -76,7 +76,7 @@ export default function EditEventPage({ event, categories, cities }: Props) {
                                     disabled={processing}
                                     data-test="edit-event"
                                 >
-                                    {processing ? "Saving..." : "Edit Event"}
+                                    {processing ? 'Saving...' : 'Edit Event'}
                                 </Button>
                             </div>
                         </>

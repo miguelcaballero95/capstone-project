@@ -1,4 +1,4 @@
-import { Form, Head, Link, usePage } from "@inertiajs/react";
+import { Form, Head, Link, usePage } from '@inertiajs/react';
 
 interface Props {
     token: string;
@@ -132,7 +132,7 @@ export default function ResetPassword({ token, email }: Props) {
                         )}
                     </Form>
                     <p className="mt-8 text-center text-sm text-slate-500">
-                        Remember your password?{" "}
+                        Remember your password?{' '}
                         <Link
                             href="/login"
                             className="text-primary font-bold hover:underline"

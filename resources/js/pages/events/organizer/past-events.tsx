@@ -1,7 +1,7 @@
-import { OrganizerEventsTable } from "@/components/events/organizer/events-table";
-import { buttonVariants } from "@/components/ui/button";
-import { EventSummary } from "@/types/event";
-import { Head, Link } from "@inertiajs/react";
+import { OrganizerEventsTable } from '@/components/events/organizer/events-table';
+import { buttonVariants } from '@/components/ui/button';
+import { EventSummary } from '@/types/event';
+import { Head, Link } from '@inertiajs/react';
 
 type Props = {
     events: EventSummary[];
@@ -20,7 +20,7 @@ export default function PastEventsPage({ events }: Props) {
             <div className="mt-8">
                 <Link
                     className={
-                        buttonVariants({ variant: "link" }) + " ml-0 pl-0"
+                        buttonVariants({ variant: 'link' }) + ' ml-0 pl-0'
                     }
                     href="/events"
                 >

@@ -1,5 +1,5 @@
-import { EventDetails } from "@/types/event";
-import { usePage } from "@inertiajs/react";
+import { EventDetails } from '@/types/event';
+import { usePage } from '@inertiajs/react';
 import {
     Building2,
     CalendarDays,
@@ -7,7 +7,7 @@ import {
     Mail,
     MapPin,
     Tag,
-} from "lucide-react";
+} from 'lucide-react';
 
 type Props = {
     event: EventDetails;
@@ -15,7 +15,7 @@ type Props = {
 export const EventSidebar = ({ event }: Props) => {
     const { auth } = usePage().props;
 
-    const isOrganizer = auth.user.role === "organizer";
+    const isOrganizer = auth.user.role === 'organizer';
 
     return (
         <aside className="space-y-6 lg:sticky lg:top-6">

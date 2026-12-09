@@ -1,6 +1,6 @@
-import { AuthHeader } from "@/components/auth/auth-header";
-import { FormField } from "@/components/shared/form-field";
-import { Form, Head, Link } from "@inertiajs/react";
+import { AuthHeader } from '@/components/auth/auth-header';
+import { FormField } from '@/components/shared/form-field';
+import { Form, Head, Link } from '@inertiajs/react';
 
 interface Props {
     status?: string;
@@ -57,7 +57,7 @@ export default function LoginPage({ status }: Props) {
                 )}
             </Form>
             <p className="mt-8 text-center text-sm text-slate-500">
-                Don't have an account?{" "}
+                Don't have an account?{' '}
                 <Link
                     href="/register"
                     className="text-primary font-bold hover:underline"

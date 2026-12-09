@@ -1,14 +1,14 @@
 import {
     destroy,
     edit,
-} from "@/actions/App/Http/Controllers/ApplicationController";
-import { ApplicationStatus } from "@/components/applications/application-status";
-import { EventSidebar } from "@/components/events/event-sidebar";
-import { SuccessAlert } from "@/components/shared/alerts/success";
-import { Button, buttonVariants } from "@/components/ui/button";
-import { Form, Link, usePage } from "@inertiajs/react";
-import { Pencil, Ruler, Store, Ticket, Trash } from "lucide-react";
-import { PropsWithChildren } from "react";
+} from '@/actions/App/Http/Controllers/ApplicationController';
+import { ApplicationStatus } from '@/components/applications/application-status';
+import { EventSidebar } from '@/components/events/event-sidebar';
+import { SuccessAlert } from '@/components/shared/alerts/success';
+import { Button, buttonVariants } from '@/components/ui/button';
+import { Form, Link, usePage } from '@inertiajs/react';
+import { Pencil, Ruler, Store, Ticket, Trash } from 'lucide-react';
+import { PropsWithChildren } from 'react';
 
 type Props = {
     isShowPage?: boolean;
@@ -18,12 +18,10 @@ type Props = {
 
 export default function ApplicationsLayout({
     isShowPage = false,
-    isEditPage = false,
-    isCreatePage = false,
     children,
 }: PropsWithChildren<Props>) {
     const { event, stand, application, auth } = usePage().props;
-    const isOrganizer = auth.user.role === "organizer";
+    const isOrganizer = auth.user.role === 'organizer';
     return (
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[380px_1fr] lg:items-start">
             <EventSidebar event={event} />
@@ -31,20 +29,20 @@ export default function ApplicationsLayout({
                 <header className="flex flex-wrap items-start justify-between gap-4">
                     <h1 className="text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
                         {application
-                            ? "Application details"
-                            : "Apply for stand " + stand.label}
+                            ? 'Application details'
+                            : 'Apply for stand ' + stand.label}
                     </h1>
                     {!isOrganizer &&
                         isShowPage &&
-                        application.status === "pending" && (
+                        application.status === 'pending' && (
                             <div className="flex shrink-0 flex-wrap items-center gap-2">
                                 <Link
                                     href={edit(application.id)}
                                     type="button"
                                     data-test="edit-application-button"
                                     className={buttonVariants({
-                                        variant: "secondary",
-                                        size: "lg",
+                                        variant: 'secondary',
+                                        size: 'lg',
                                     })}
                                 >
                                     <Pencil aria-hidden="true" />

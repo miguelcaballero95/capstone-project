@@ -1,7 +1,7 @@
-import { EventFilters } from "@/components/events/vendor/event-filters";
-import { EventsGrid } from "@/components/events/vendor/events-grid";
-import type { Category, City, EventSummary } from "@/types/event";
-import { Head } from "@inertiajs/react";
+import { EventFilters } from '@/components/events/vendor/event-filters';
+import { EventsGrid } from '@/components/events/vendor/events-grid';
+import type { Category, City, EventSummary } from '@/types/event';
+import { Head } from '@inertiajs/react';
 
 type Props = {
     events: EventSummary[];

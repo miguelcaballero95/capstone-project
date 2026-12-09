@@ -1,7 +1,7 @@
-import { AuthHeader } from "@/components/auth/auth-header";
-import { FormField } from "@/components/shared/form-field";
-import { Form, Head, Link } from "@inertiajs/react";
-import { Armchair, Store } from "lucide-react";
+import { AuthHeader } from '@/components/auth/auth-header';
+import { FormField } from '@/components/shared/form-field';
+import { Form, Head, Link } from '@inertiajs/react';
+import { Armchair, Store } from 'lucide-react';
 
 export default function RegisterPage() {
     return (
@@ -128,7 +128,7 @@ export default function RegisterPage() {
                 )}
             </Form>
             <p className="mt-8 text-center text-sm text-slate-500">
-                Already have an account?{" "}
+                Already have an account?{' '}
                 <Link
                     href="/login"
                     className="text-primary font-bold hover:underline"

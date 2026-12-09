@@ -1,23 +1,18 @@
 import {
     show,
     update,
-} from "@/actions/App/Http/Controllers/ApplicationController";
-import { Button, buttonVariants } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { Application, EventDetails, Stand } from "@/types/event";
-import { Form, Head, Link } from "@inertiajs/react";
+} from '@/actions/App/Http/Controllers/ApplicationController';
+import { Button, buttonVariants } from '@/components/ui/button';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+import { Application, Stand } from '@/types/event';
+import { Form, Head, Link } from '@inertiajs/react';
 
 type Props = {
     stand: Stand;
-    event: EventDetails;
     application: Application;
 };
-export default function EditApplicationPage({
-    stand,
-    event,
-    application,
-}: Props) {
+export default function EditApplicationPage({ stand, application }: Props) {
     return (
         <>
             <Head title="Edit Application" />
@@ -53,7 +48,7 @@ export default function EditApplicationPage({
                             <Link
                                 href={show(application.id)}
                                 className={buttonVariants({
-                                    variant: "outline",
+                                    variant: 'outline',
                                 })}
                             >
                                 Cancel
