@@ -13,7 +13,15 @@ it('loads the user edit page', function () {
         ->assertSee('Save Changes');
 
 });
-it('updates the user profile', function () {
+
+it('redirects if the user is not logged in', function () {
+
+    visit('/profile')
+        ->assertPathIs('/login');
+
+});
+
+it('updates the user profile with all valid data', function () {
 
     $user = User::factory()->create();
     $this->actingAs($user);
@@ -54,7 +62,7 @@ it('shows validation error when email is already taken', function () {
     Auth::login($user2);
 
     visit('/profile')
-        ->fill('email', 'existing@example.com')
+        ->fill('email', $user1->email)
         ->press('Save Changes')
         ->assertSee('The email has already been taken.');
 });

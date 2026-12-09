@@ -2,7 +2,24 @@
 
 use App\Models\User;
 
-it('can edit profile', function () {
+it('loads the user edit page', function () {
+
+    $user = User::factory()->create();
+    $this->actingAs($user);
+
+    $this->get('/profile')
+        ->assertStatus(200);
+
+});
+
+it('redirects if the user is not logged in', function () {
+
+    $this->get('/profile')
+        ->assertRedirect('/login');
+
+});
+
+it('updates user information with valid data', function () {
 
     $user = User::factory()->create();
     $this->actingAs($user);
@@ -26,7 +43,7 @@ it('can edit profile', function () {
 
 });
 
-it('shows validation errors when required fields are missing', function () {
+it('fails when required fields are missing', function () {
 
     $user = User::factory()->create();
     $this->actingAs($user);
@@ -41,7 +58,7 @@ it('shows validation errors when required fields are missing', function () {
 
 });
 
-it('shows validation error when email is already taken', function () {
+it('fails when email is already taken', function () {
 
     $user1 = User::factory()->create(['email' => 'user1@example.com']);
     $user2 = User::factory()->create(['email' => 'user2@example.com']);
