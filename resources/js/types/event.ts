@@ -72,4 +72,6 @@ export type Application = {
     message: string;
     status: "pending" | "approved" | "rejected";
     submitted_at: string;
+    stand: Stand;
+    event: EventDetails;
 };

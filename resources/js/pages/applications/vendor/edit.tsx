@@ -37,6 +37,7 @@ export default function EditApplicationPage({
                                 id="message"
                                 name="message"
                                 rows={6}
+                                required
                                 defaultValue={application.message}
                                 placeholder="Introduce yourself, what you'll showcase, and what you need from the stand."
                                 aria-invalid={!!errors.message}

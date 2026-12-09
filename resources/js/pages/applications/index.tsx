@@ -1,13 +1,14 @@
 import { show } from "@/actions/App/Http/Controllers/ApplicationController";
 import { ApplicationStatus } from "@/components/applications/application-status";
 import { EmptyApplications } from "@/components/applications/empty-applications";
+import { SuccessAlert } from "@/components/shared/alerts/success";
 import { buttonVariants } from "@/components/ui/button";
-import { ApplicationType } from "@/types/event";
+import { Application } from "@/types/event";
 import { Head, Link, usePage } from "@inertiajs/react";
 import { EyeIcon } from "lucide-react";
 
 type Props = {
-    applications: ApplicationType[];
+    applications: Application[];
 };
 
 export default function IndexApplicationPage({ applications }: Props) {
@@ -27,7 +28,7 @@ export default function IndexApplicationPage({ applications }: Props) {
                         : "Track the stands you've applied for and see whether the organizer has replied."}
                 </p>
             </header>
-
+            <SuccessAlert />
             {applications.length === 0 ? (
                 <EmptyApplications isOrganizer={isOrganizer} />
             ) : (

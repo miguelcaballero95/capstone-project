@@ -89,6 +89,8 @@ class ApplicationController extends Controller
 
         Auth::user()->applications()->create($validatedData);
 
+        Inertia::flash('success', 'Application submitted successfully.');
+
         return redirect()->route('applications.index');
     }
 
