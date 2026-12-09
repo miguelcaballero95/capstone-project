@@ -1,9 +1,12 @@
-import { update } from "@/actions/App/Http/Controllers/ApplicationController";
-import { Button } from "@/components/ui/button";
+import {
+    show,
+    update,
+} from "@/actions/App/Http/Controllers/ApplicationController";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Application, EventDetails, Stand } from "@/types/event";
-import { Form, Head } from "@inertiajs/react";
+import { Form, Head, Link } from "@inertiajs/react";
 
 type Props = {
     stand: Stand;
@@ -46,13 +49,19 @@ export default function EditApplicationPage({
                                 </p>
                             )}
                         </div>
-                        <Button
-                            type="submit"
-                            disabled={processing}
-                            className="btn-primary flex items-center justify-center gap-2 sm:w-auto sm:px-6"
-                        >
-                            Update application
-                        </Button>
+                        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                            <Link
+                                href={show(application.id)}
+                                className={buttonVariants({
+                                    variant: "outline",
+                                })}
+                            >
+                                Cancel
+                            </Link>
+                            <Button type="submit" disabled={processing}>
+                                Update application
+                            </Button>
+                        </div>
                     </>
                 )}
             </Form>
