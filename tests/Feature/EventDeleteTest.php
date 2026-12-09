@@ -93,6 +93,13 @@ it('deletes an event with applications to stands', function () {
 
     $organizer = User::factory()->organizer()->create();
     $event = createCompleteEventTest($organizer);
+    $stand = $event->stands()->first();
+
+    $applicant = User::factory()->vendor()->create();
+    $application = $applicant->applications()->create([
+        'stand_id' => $stand->id,
+        'message' => 'I would like to apply for this stand.',
+    ]);
     $this->actingAs($organizer);
     $this->delete(route('events.destroy', ['event' => $event->id]))
         ->assertRedirect(route('events.index'));
@@ -103,6 +110,10 @@ it('deletes an event with applications to stands', function () {
 
     $this->assertDatabaseMissing('stands', [
         'event_id' => $event->id,
+    ]);
+
+    $this->assertDatabaseMissing('applications', [
+        'id' => $application->id,
     ]);
 
     foreach ($event->stands as $stand) {
