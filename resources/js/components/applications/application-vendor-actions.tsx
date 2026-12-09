@@ -1,11 +1,11 @@
 import {
     destroy,
     edit,
-} from "@/actions/App/Http/Controllers/ApplicationController";
-import { Application } from "@/types/event";
-import { Form, Link } from "@inertiajs/react";
-import { Pencil, Trash } from "lucide-react";
-import { Button, buttonVariants } from "../ui/button";
+} from '@/actions/App/Http/Controllers/ApplicationController';
+import { Application } from '@/types/event';
+import { Form, Link } from '@inertiajs/react';
+import { Pencil, Trash } from 'lucide-react';
+import { Button, buttonVariants } from '../ui/button';
 
 type Props = {
     isOrganizer: boolean;
@@ -15,7 +15,7 @@ export const ApplicationVendorActions = ({
     application,
     isOrganizer,
 }: Props) => {
-    if (!application || isOrganizer || application.status !== "pending") {
+    if (!application || isOrganizer || application.status !== 'pending') {
         return null;
     }
 
@@ -26,8 +26,8 @@ export const ApplicationVendorActions = ({
                 type="button"
                 data-test="edit-application-button"
                 className={buttonVariants({
-                    variant: "secondary",
-                    size: "lg",
+                    variant: 'secondary',
+                    size: 'lg',
                 })}
             >
                 <Pencil aria-hidden="true" />

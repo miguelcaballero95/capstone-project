@@ -1,10 +1,10 @@
-import { store } from "@/actions/App/Http/Controllers/ApplicationController";
-import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { EventDetails, Stand } from "@/types/event";
-import { Form, Head } from "@inertiajs/react";
-import { Send } from "lucide-react";
+import { store } from '@/actions/App/Http/Controllers/ApplicationController';
+import { Button } from '@/components/ui/button';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+import { EventDetails, Stand } from '@/types/event';
+import { Form, Head } from '@inertiajs/react';
+import { Send } from 'lucide-react';
 
 type Props = {
     stand: Stand;

@@ -1,7 +1,7 @@
-import { destroy, edit } from "@/actions/App/Http/Controllers/EventController";
-import { Button, buttonVariants } from "@/components/ui/button";
-import { Form, Head, Link } from "@inertiajs/react";
-import { Trash } from "lucide-react";
+import { destroy, edit } from '@/actions/App/Http/Controllers/EventController';
+import { Button, buttonVariants } from '@/components/ui/button';
+import { Form, Head, Link } from '@inertiajs/react';
+import { Trash } from 'lucide-react';
 
 type Props = {
     event: {
@@ -43,7 +43,7 @@ export default function DeleteEventPage({ event }: Props) {
                             <Link
                                 href={edit(event.id)}
                                 className={buttonVariants({
-                                    variant: "outline",
+                                    variant: 'outline',
                                 })}
                                 data-test="cancel-event-button"
                             >

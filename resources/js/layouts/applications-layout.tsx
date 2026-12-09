@@ -1,14 +1,14 @@
-import { ApplicationStatus } from "@/components/applications/application-status";
-import { ApplicationVendorActions } from "@/components/applications/application-vendor-actions";
-import { EventSidebar } from "@/components/events/event-sidebar";
-import { SuccessAlert } from "@/components/shared/alerts/success";
-import { usePage } from "@inertiajs/react";
-import { Ruler, Store, Ticket } from "lucide-react";
-import { PropsWithChildren } from "react";
+import { ApplicationStatus } from '@/components/applications/application-status';
+import { ApplicationVendorActions } from '@/components/applications/application-vendor-actions';
+import { EventSidebar } from '@/components/events/event-sidebar';
+import { SuccessAlert } from '@/components/shared/alerts/success';
+import { usePage } from '@inertiajs/react';
+import { Ruler, Store, Ticket } from 'lucide-react';
+import { PropsWithChildren } from 'react';
 
 export default function ApplicationsLayout({ children }: PropsWithChildren) {
     const { event, stand, application, auth } = usePage().props;
-    const isOrganizer = auth.user.role === "organizer";
+    const isOrganizer = auth.user.role === 'organizer';
     return (
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[380px_1fr] lg:items-start">
             <EventSidebar event={event} />
@@ -16,8 +16,8 @@ export default function ApplicationsLayout({ children }: PropsWithChildren) {
                 <header className="flex flex-wrap items-start justify-between gap-4">
                     <h1 className="text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
                         {application
-                            ? "Application details"
-                            : "Apply for stand " + stand.label}
+                            ? 'Application details'
+                            : 'Apply for stand ' + stand.label}
                     </h1>
                     <ApplicationVendorActions
                         application={application}

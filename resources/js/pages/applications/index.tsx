@@ -1,28 +1,28 @@
-import { show } from "@/actions/App/Http/Controllers/ApplicationController";
-import { ApplicationStatus } from "@/components/applications/application-status";
-import { EmptyApplications } from "@/components/applications/empty-applications";
-import { SuccessAlert } from "@/components/shared/alerts/success";
-import { Button, buttonVariants } from "@/components/ui/button";
-import { Field, FieldLabel } from "@/components/ui/field";
+import { show } from '@/actions/App/Http/Controllers/ApplicationController';
+import { ApplicationStatus } from '@/components/applications/application-status';
+import { EmptyApplications } from '@/components/applications/empty-applications';
+import { SuccessAlert } from '@/components/shared/alerts/success';
+import { Button, buttonVariants } from '@/components/ui/button';
+import { Field, FieldLabel } from '@/components/ui/field';
 import {
     Select,
     SelectContent,
     SelectItem,
     SelectTrigger,
     SelectValue,
-} from "@/components/ui/select";
-import { Application } from "@/types/event";
-import { Form, Head, Link, usePage } from "@inertiajs/react";
-import { EyeIcon, SlidersHorizontal } from "lucide-react";
+} from '@/components/ui/select';
+import { Application } from '@/types/event';
+import { Form, Head, Link, usePage } from '@inertiajs/react';
+import { EyeIcon, SlidersHorizontal } from 'lucide-react';
 
 type Props = {
     applications: Application[];
     selectedStatus?: string;
 };
 const statusOptions = [
-    { value: "pending", label: "Pending" },
-    { value: "approved", label: "Approved" },
-    { value: "rejected", label: "Rejected" },
+    { value: 'pending', label: 'Pending' },
+    { value: 'approved', label: 'Approved' },
+    { value: 'rejected', label: 'Rejected' },
 ];
 
 export default function IndexApplicationPage({
@@ -30,7 +30,7 @@ export default function IndexApplicationPage({
     selectedStatus,
 }: Props) {
     const { auth } = usePage().props;
-    const isOrganizer = auth.user.role === "organizer";
+    const isOrganizer = auth.user.role === 'organizer';
 
     return (
         <div className="space-y-8">
@@ -98,7 +98,7 @@ export default function IndexApplicationPage({
                                 <Link
                                     href="/applications"
                                     className={buttonVariants({
-                                        variant: "link",
+                                        variant: 'link',
                                     })}
                                 >
                                     Clear Filters
@@ -170,8 +170,8 @@ export default function IndexApplicationPage({
                                                 <Link
                                                     href={show(application.id)}
                                                     className={buttonVariants({
-                                                        variant: "ghost",
-                                                        size: "sm",
+                                                        variant: 'ghost',
+                                                        size: 'sm',
                                                     })}
                                                 >
                                                     <EyeIcon aria-hidden="true" />
