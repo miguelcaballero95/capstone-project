@@ -65,30 +65,11 @@ export type Stand = {
     };
 };
 
-export type ApplicationType = {
+export type Application = {
     id: number;
-    event: {
-        id: number;
-        name: string;
-        organizer: {
-            id: number;
-            first_name: string;
-            last_name: string;
-            business_name?: string;
-            email: string;
-        };
-    };
-    stand: Stand;
     stand_id: number;
     user_id: number;
     message: string;
-    status: 'pending' | 'approved' | 'rejected';
+    status: "pending" | "approved" | "rejected";
     submitted_at: string;
-    user: {
-        business_name?: string;
-        first_name: string;
-        last_name: string;
-        email: string;
-        id: number;
-    };
 };

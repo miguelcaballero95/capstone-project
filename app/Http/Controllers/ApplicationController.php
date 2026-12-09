@@ -141,23 +141,46 @@ class ApplicationController extends Controller
      */
     public function edit(Application $application): Response
     {
-        $stand = [
-            'id' => $application->stand->id,
-            'label' => $application->stand->label,
-            'size' => $application->stand->size,
-            'description' => $application->stand->description,
-        ];
+        $stand = $application->stand;
+        $event = $stand->event;
 
+        $event = $stand->event;
+        $featuredImageUrl = $event->image_path ? "/storage/$event->image_path" : null;
+        $mapImageUrl = $event->map_path ? "/storage/$event->map_path" : null;
+        $startDate = date('M j, Y', strtotime($event['start_date']));
+        $endDate = date('M j, Y', strtotime($event['end_date']));
+
+        $dates = $startDate === $endDate ? $startDate : "$startDate - $endDate";
+
+        $stand = [
+            'id' => $stand->id,
+            'label' => $stand->label,
+            'size' => $stand->size,
+            'description' => $stand->description,
+        ];
         $event = [
-            'id' => $application->stand->event->id,
-            'name' => $application->stand->event->name,
+            'id' => $event->id,
+            'name' => $event->name,
+            'dates' => $dates,
+            'image_path' => $featuredImageUrl,
+            'map_path' => $mapImageUrl,
+            'location' => $event->location,
+            'city' => OntarioCity::tryFrom($event->city)?->label(),
+            'category' => EventCategory::tryFrom($event->category)?->label(),
+            'organizer' => [
+                'id' => $event->user_id,
+                'business_name' => $event->user->business_name,
+                'email' => $event->user->email,
+            ],
         ];
 
         $application = [
             'id' => $application->id,
+            'stand_id' => $application->stand_id,
             'user_id' => $application->user_id,
             'message' => $application->message,
             'status' => $application->status,
+            'submitted_at' => $application->created_at->format('M j, Y'),
         ];
 
         return inertia('applications/vendor/edit', [
@@ -172,7 +195,7 @@ class ApplicationController extends Controller
      */
     public function update(Request $request, Application $application): void
     {
-        //
+        dd($request->all());
     }
 
     public function updateStatus(Request $request, Application $application): RedirectResponse
