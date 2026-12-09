@@ -14,12 +14,12 @@ it('loads the event organizer index page', function () {
         ->assertPathIs('/events');
 });
 
-it('cannot see the event organizer index page if not logged in', function () {
+it('redirects if the user is not logged in', function () {
     visit('/events')
         ->assertPathIs('/login');
 });
 
-it('must see their own events no other events', function () {
+it("must show only organizer user's events", function () {
 
     $user1 = User::factory()->organizer()->create();
     $event1 = createEventTest($user1);
