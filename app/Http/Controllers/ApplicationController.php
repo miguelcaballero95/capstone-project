@@ -100,6 +100,7 @@ class ApplicationController extends Controller
      */
     public function show(Application $application): Response
     {
+        Gate::authorize('view', $application);
         $stand = $application->stand;
         $event = $stand->event;
 
@@ -140,6 +141,11 @@ class ApplicationController extends Controller
             'message' => $application->message,
             'status' => $application->status,
             'submitted_at' => $application->created_at->format('M j, Y'),
+            'applicant' => [
+                'id' => $application->user->id,
+                'business_name' => $application->user->business_name,
+                'email' => $application->user->email,
+            ],
         ];
 
         return inertia('applications/show', [

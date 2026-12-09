@@ -1,37 +1,62 @@
-import { updateStatus } from '@/actions/App/Http/Controllers/ApplicationController';
-import { Button } from '@/components/ui/button';
-import { Label } from '@/components/ui/label';
+import { updateStatus } from "@/actions/App/Http/Controllers/ApplicationController";
+import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
 import {
     Select,
     SelectContent,
     SelectItem,
     SelectTrigger,
     SelectValue,
-} from '@/components/ui/select';
-import { Application } from '@/types/event';
-import { Form, Head, setLayoutProps, usePage } from '@inertiajs/react';
-import { TriangleAlert } from 'lucide-react';
+} from "@/components/ui/select";
+import { Application } from "@/types/event";
+import { Form, Head, setLayoutProps, usePage } from "@inertiajs/react";
+import { Building2, Mail, TriangleAlert } from "lucide-react";
 
 type Props = {
     application: Application;
 };
 
 export default function ShowApplicationPage({ application }: Props) {
-    setLayoutProps('applications', {
+    setLayoutProps("applications", {
         isShowPage: true,
     });
 
     const { auth } = usePage().props;
-    const isOrganizer = auth.user.role === 'organizer';
+    const isOrganizer = auth.user.role === "organizer";
 
     return (
         <>
             <Head title="Application Details" />
-            <h2 className="text-xl font-extrabold tracking-tight text-slate-950">
+            {isOrganizer && (
+                <section className="space-y-3 mb-4">
+                    <h2 className="text-xl font-extrabold tracking-tight text-slate-950">
+                        Applicant
+                    </h2>
+                    {application.applicant.business_name && (
+                        <div className="flex items-center gap-2">
+                            <dt className="sr-only">Business Name</dt>
+                            <Building2
+                                className="size-4 shrink-0 text-blue-700"
+                                aria-hidden="true"
+                            />
+                            <dd>{application.applicant.business_name}</dd>
+                        </div>
+                    )}
+                    <div className="flex items-center gap-2">
+                        <dt className="sr-only">Organizer email</dt>
+                        <Mail
+                            className="size-4 shrink-0 text-blue-700"
+                            aria-hidden="true"
+                        />
+                        <dd>{application.applicant.email}</dd>
+                    </div>
+                </section>
+            )}
+            <h2 className="text-lg font-extrabold tracking-tight text-slate-950">
                 Message of interest
             </h2>
             <p className="mt-4">{application.message}</p>
-            {isOrganizer && application.status === 'pending' && (
+            {isOrganizer && application.status === "pending" && (
                 <div className="mt-6 border-t border-slate-100 pt-6">
                     <h2 className="text-xl font-extrabold tracking-tight text-slate-950">
                         Review application
@@ -50,7 +75,7 @@ export default function ShowApplicationPage({ application }: Props) {
                         <p>
                             <span className="font-semibold">
                                 This action is irreversible.
-                            </span>{' '}
+                            </span>{" "}
                             Once you submit, the status can no longer be
                             changed.
                         </p>
@@ -63,7 +88,7 @@ export default function ShowApplicationPage({ application }: Props) {
                             <>
                                 <div className="space-y-2">
                                     <Label htmlFor="status">Status</Label>
-                                    <Select name="status" required>
+                                    <Select name="status">
                                         <SelectTrigger
                                             id="status"
                                             aria-invalid={!!errors.status}
@@ -86,7 +111,11 @@ export default function ShowApplicationPage({ application }: Props) {
                                         </p>
                                     )}
                                 </div>
-                                <Button type="submit" disabled={processing}>
+                                <Button
+                                    type="submit"
+                                    disabled={processing}
+                                    data-test="update-status-button"
+                                >
                                     Update status
                                 </Button>
                             </>

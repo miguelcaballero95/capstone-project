@@ -70,8 +70,13 @@ export type Application = {
     stand_id: number;
     user_id: number;
     message: string;
-    status: 'pending' | 'approved' | 'rejected';
+    status: "pending" | "approved" | "rejected";
     submitted_at: string;
     stand: Stand;
     event: EventDetails;
+    applicant: {
+        id: number;
+        business_name?: string;
+        email: string;
+    };
 };
