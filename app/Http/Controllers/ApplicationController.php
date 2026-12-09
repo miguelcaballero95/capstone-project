@@ -18,14 +18,15 @@ class ApplicationController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(): Response
+    public function index(Request $request): Response
     {
         $applications = Auth::user()->role === 'vendor'
             ? $this->getVendorApplications()
-            : $this->getOrganizerApplications();
+            : $this->getOrganizerApplications($request);
 
         return inertia('applications/index', [
             'applications' => $applications,
+            'selectedStatus' => $request->query('status', null),
         ]);
     }
 
@@ -268,11 +269,15 @@ class ApplicationController extends Controller
     /**
      * @return list<array<string, mixed>>
      */
-    private function getOrganizerApplications(): array
+    private function getOrganizerApplications(Request $request): array
     {
+        $status = $request->query('status');
+        $status = in_array($status, ['pending', 'approved', 'rejected']) ? $status : null;
+
         // Get all applications for stands that belong to events created by the current organizer user
         $applications = Application::with('stand.event')
             ->whereHas('stand.event', fn ($query) => $query->where('user_id', Auth::id()))
+            ->when($status, fn ($query) => $query->where('status', $status))
             ->get();
 
         $response = [];

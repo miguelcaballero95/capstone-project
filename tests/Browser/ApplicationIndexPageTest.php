@@ -32,11 +32,9 @@ it('shows empty message if no applications for organizer users', function () {
     $this->actingAs(User::factory()->organizer()->create());
 
     visit('/applications')
-        ->assertSee("You haven't received any applications yet")
-        ->assertSee("Once someone applies to one of your stands, you'll see it here.")
-        ->assertSee('Manage events')
+        ->assertSee('Applications not found, come back later or select a different filter')
         ->assertPathIs('/applications')
-        ->click('Manage events')
+        ->click('@browse-events-button')
         ->assertPathIs('/events');
 });
 
@@ -90,5 +88,31 @@ it('does not show applications for other organizer events', function () {
     visit('/applications')
         ->assertDontSee($this->application->stand->event->name)
         ->assertDontSee($this->application->stand->label)
+        ->assertPathIs('/applications');
+});
+
+it('filters applications by approved status', function () {
+    $this->actingAs($this->user);
+    createEventTest($this->user);
+    $this->application->update(['status' => 'approved']);
+    visit('/applications')
+        ->click('#status')
+        ->click('[role="option"]:has-text("Approved")')
+        ->assertSee('Approved')
+        ->assertDontSee('Pending')
+        ->assertDontSee('Rejected')
+        ->assertPathIs('/applications');
+});
+
+it('filters applications by rejected status', function () {
+    $this->actingAs($this->user);
+    createEventTest($this->user);
+    $this->application->update(['status' => 'rejected']);
+    visit('/applications')
+        ->click('#status')
+        ->click('[role="option"]:has-text("Rejected")')
+        ->assertSee('Rejected')
+        ->assertDontSee('Pending')
+        ->assertDontSee('Approved')
         ->assertPathIs('/applications');
 });

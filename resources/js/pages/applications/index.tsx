@@ -1,19 +1,36 @@
-import { show } from '@/actions/App/Http/Controllers/ApplicationController';
-import { ApplicationStatus } from '@/components/applications/application-status';
-import { EmptyApplications } from '@/components/applications/empty-applications';
-import { SuccessAlert } from '@/components/shared/alerts/success';
-import { buttonVariants } from '@/components/ui/button';
-import { Application } from '@/types/event';
-import { Head, Link, usePage } from '@inertiajs/react';
-import { EyeIcon } from 'lucide-react';
+import { show } from "@/actions/App/Http/Controllers/ApplicationController";
+import { ApplicationStatus } from "@/components/applications/application-status";
+import { EmptyApplications } from "@/components/applications/empty-applications";
+import { SuccessAlert } from "@/components/shared/alerts/success";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { Field, FieldLabel } from "@/components/ui/field";
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from "@/components/ui/select";
+import { Application } from "@/types/event";
+import { Form, Head, Link, usePage } from "@inertiajs/react";
+import { EyeIcon, SlidersHorizontal } from "lucide-react";
 
 type Props = {
     applications: Application[];
+    selectedStatus?: string;
 };
+const statusOptions = [
+    { value: "pending", label: "Pending" },
+    { value: "approved", label: "Approved" },
+    { value: "rejected", label: "Rejected" },
+];
 
-export default function IndexApplicationPage({ applications }: Props) {
+export default function IndexApplicationPage({
+    applications,
+    selectedStatus,
+}: Props) {
     const { auth } = usePage().props;
-    const isOrganizer = auth.user.role === 'organizer';
+    const isOrganizer = auth.user.role === "organizer";
 
     return (
         <div className="space-y-8">
@@ -29,6 +46,68 @@ export default function IndexApplicationPage({ applications }: Props) {
                 </p>
             </header>
             <SuccessAlert />
+            <div className="flex flex-col gap-3 rounded-xl border border-slate-200/80 bg-white/70 p-3 lg:flex-row lg:items-center lg:justify-between">
+                <Form method="get" action="/applications">
+                    {({ processing }) => (
+                        <div className="flex flex-col items-end gap-2 sm:flex-row">
+                            <Field
+                                orientation="vertical"
+                                className="items-center gap-2 sm:w-auto"
+                            >
+                                <FieldLabel
+                                    htmlFor="status"
+                                    className="shrink-0 text-xs font-medium text-slate-500"
+                                >
+                                    Status
+                                </FieldLabel>
+                                <Select
+                                    name="status"
+                                    items={statusOptions}
+                                    defaultValue={selectedStatus}
+                                >
+                                    <SelectTrigger
+                                        id="status"
+                                        className="w-full rounded-lg border-slate-200 bg-white sm:w-40"
+                                    >
+                                        <SelectValue placeholder="Select a status" />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        {statusOptions.map((status) => (
+                                            <SelectItem
+                                                key={status.value}
+                                                value={status.value}
+                                            >
+                                                {status.label}
+                                            </SelectItem>
+                                        ))}
+                                    </SelectContent>
+                                </Select>
+                            </Field>
+                            <Button
+                                type="submit"
+                                disabled={processing}
+                                className="gap-2 rounded-lg px-3 sm:w-auto"
+                            >
+                                <SlidersHorizontal
+                                    className="size-4"
+                                    aria-hidden="true"
+                                />
+                                Filter
+                            </Button>
+                            {selectedStatus && (
+                                <Link
+                                    href="/applications"
+                                    className={buttonVariants({
+                                        variant: "link",
+                                    })}
+                                >
+                                    Clear Filters
+                                </Link>
+                            )}
+                        </div>
+                    )}
+                </Form>
+            </div>
             {applications.length === 0 ? (
                 <EmptyApplications isOrganizer={isOrganizer} />
             ) : (
@@ -91,8 +170,8 @@ export default function IndexApplicationPage({ applications }: Props) {
                                                 <Link
                                                     href={show(application.id)}
                                                     className={buttonVariants({
-                                                        variant: 'ghost',
-                                                        size: 'sm',
+                                                        variant: "ghost",
+                                                        size: "sm",
                                                     })}
                                                 >
                                                     <EyeIcon aria-hidden="true" />

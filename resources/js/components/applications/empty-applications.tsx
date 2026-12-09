@@ -1,6 +1,6 @@
-import { index } from '@/actions/App/Http/Controllers/EventController';
-import { Link } from '@inertiajs/react';
-import { ArrowRightIcon, FileTextIcon } from 'lucide-react';
+import { index } from "@/actions/App/Http/Controllers/EventController";
+import { Link } from "@inertiajs/react";
+import { ArrowRightIcon, FileTextIcon } from "lucide-react";
 
 type Props = {
     isOrganizer: boolean;
@@ -14,20 +14,15 @@ export const EmptyApplications = ({ isOrganizer }: Props) => {
                     <FileTextIcon className="size-7" aria-hidden="true" />
                 </div>
                 <h2 className="mt-6 text-2xl font-extrabold tracking-tight text-slate-950">
-                    {isOrganizer
-                        ? "You haven't received any applications yet"
-                        : "You haven't applied to any events yet"}
+                    Applications not found, come back later or select a
+                    different filter
                 </h2>
-                <p className="mt-3 max-w-md text-sm leading-6 text-slate-600 md:text-base">
-                    {isOrganizer
-                        ? "Once someone applies to one of your stands, you'll see it here."
-                        : "Pick an event, choose a stand, and send your application. It will show up here once it's submitted."}
-                </p>
                 <Link
                     href={index()}
+                    data-testid="browse-events-button"
                     className="bg-primary text-primary-foreground mt-7 inline-flex items-center justify-center gap-2.5 rounded-xl px-5 py-3 text-sm font-bold shadow-lg transition hover:-translate-y-0.5"
                 >
-                    {isOrganizer ? 'Manage events' : 'Browse events'}
+                    {isOrganizer ? "Manage events" : "Browse events"}
                     <ArrowRightIcon className="size-4" aria-hidden="true" />
                 </Link>
             </div>
