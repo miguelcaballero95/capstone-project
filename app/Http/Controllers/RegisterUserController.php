@@ -22,7 +22,7 @@ class RegisterUserController extends Controller
         $validated = $request->validate([
             'firstName' => ['required', 'string', 'max:255'],
             'lastName' => ['required', 'string', 'max:255'],
-            'role' => ['required', 'string', 'max:255'],
+            'role' => ['required', 'string', 'max:255', 'in:vendor,organizer'],
             'businessName' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'password' => ['required', Password::default()->min(8)->mixedCase()->numbers()->symbols()],

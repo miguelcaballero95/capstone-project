@@ -24,7 +24,7 @@ it('registers a new vendor user', function () {
         'businessName' => 'Doe Enterprises',
         'email' => 'john.doe@example.com',
         'password' => 'Password123!',
-    ]);
+    ])->assertRedirect('/events');
 
     $this->assertDatabaseHas('users', [
         'first_name' => 'John',
@@ -35,6 +35,7 @@ it('registers a new vendor user', function () {
     ]);
 
     $this->assertAuthenticated();
+
 });
 
 it('registers a new organizer user', function () {
@@ -46,7 +47,7 @@ it('registers a new organizer user', function () {
         'businessName' => 'Doe Enterprises',
         'email' => 'john.doe@example.com',
         'password' => 'Password123!',
-    ]);
+    ])->assertRedirect('/events');
 
     $this->assertDatabaseHas('users', [
         'first_name' => 'John',
@@ -69,7 +70,7 @@ it('password is hashed when registering a new user', function () {
     expect(Hash::check('Password123!', $user->password))->toBeTrue();
 });
 
-it('shows validation errors when required fields are missing', function () {
+it('fails when required fields are missing', function () {
 
     $response = $this->post('/register', []);
 
@@ -85,7 +86,7 @@ it('shows validation errors when required fields are missing', function () {
     $this->assertGuest();
 });
 
-it('shows validation errors when a password is less than 8 characters', function () {
+it('fails when a password is less than 8 characters', function () {
 
     $response = $this->post('/register', [
         'firstName' => 'John',
@@ -103,7 +104,7 @@ it('shows validation errors when a password is less than 8 characters', function
     $this->assertGuest();
 });
 
-it('shows validation errors when a password does not contain a number', function () {
+it('fails when a password does not contain a number', function () {
 
     $response = $this->post('/register', [
         'firstName' => 'John',
@@ -121,7 +122,7 @@ it('shows validation errors when a password does not contain a number', function
     $this->assertGuest();
 });
 
-it('shows validation errors when a password does not contain an uppercase letter', function () {
+it('fails when a password does not contain an uppercase letter', function () {
 
     $response = $this->post('/register', [
         'firstName' => 'John',
@@ -139,7 +140,7 @@ it('shows validation errors when a password does not contain an uppercase letter
     $this->assertGuest();
 });
 
-it('shows validation errors when a password does not contain a special character', function () {
+it('fails when a password does not contain a special character', function () {
 
     $response = $this->post('/register', [
         'firstName' => 'John',
@@ -152,6 +153,64 @@ it('shows validation errors when a password does not contain a special character
 
     $response->assertSessionHasErrors([
         'password',
+    ]);
+
+    $this->assertGuest();
+});
+
+it('fails when an email is already taken', function () {
+
+    User::factory()->create([
+        'email' => 'john.doe@example.com',
+    ]);
+
+    $response = $this->post('/register', [
+        'firstName' => 'Jane',
+        'lastName' => 'Doe',
+        'role' => 'vendor',
+        'businessName' => 'Doe Enterprises',
+        'email' => 'john.doe@example.com',
+        'password' => 'Password123!',
+    ]);
+
+    $response->assertSessionHasErrors([
+        'email',
+    ]);
+
+    $this->assertGuest();
+});
+
+it('fails when an email is not valid', function () {
+
+    $response = $this->post('/register', [
+        'firstName' => 'John',
+        'lastName' => 'Doe',
+        'role' => 'vendor',
+        'businessName' => 'Doe Enterprises',
+        'email' => 'not-an-email',
+        'password' => 'Password123!',
+    ]);
+
+    $response->assertSessionHasErrors([
+        'email',
+    ]);
+
+    $this->assertGuest();
+});
+
+it('fails when a role is not valid', function () {
+
+    $response = $this->post('/register', [
+        'firstName' => 'John',
+        'lastName' => 'Doe',
+        'role' => 'admin',
+        'businessName' => 'Doe Enterprises',
+        'email' => 'john.doe@example.com',
+        'password' => 'Password123!',
+    ]);
+
+    $response->assertSessionHasErrors([
+        'role',
     ]);
 
     $this->assertGuest();
