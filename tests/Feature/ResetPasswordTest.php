@@ -4,6 +4,20 @@ use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
 
+it('loads the reset password page', function () {
+    $this->get('/reset-password/some-token')
+        ->assertStatus(200);
+});
+
+it('redirects if the user is already logged in', function () {
+
+    $user = User::factory()->create();
+
+    $this->actingAs($user);
+    $this->get('/reset-password/some-token')
+        ->assertRedirect('/');
+});
+
 it('resets the password for an existing user', function () {
 
     $user = User::factory()->create([

@@ -3,6 +3,39 @@
 use App\Models\User;
 use Illuminate\Support\Facades\Password;
 
+it('loads the reset password page', function () {
+
+    $user = User::factory()->create();
+    $token = Password::createToken($user);
+
+    visit('/reset-password/'.$token.'?email='.urlencode($user->email))
+        ->assertSee('Reset Password')
+        ->assertSee('Email address')
+        ->assertSee('New password')
+        ->assertSee('Confirm new password');
+});
+
+it('redirects if the user is already logged in', function () {
+
+    $user = User::factory()->create();
+
+    $this->actingAs($user);
+    visit('/reset-password/some-token')
+        ->assertPathIs('/events');
+});
+
+it('shows an error when using an invalid password reset token', function () {
+
+    $user = User::factory()->create();
+
+    visit('/reset-password/invalid-token?email='.urlencode($user->email))
+        ->fill('password', 'NewPassword123!')
+        ->fill('password_confirmation', 'NewPassword123!')
+        ->press('Reset password')
+        ->assertPathIs('/reset-password/invalid-token')
+        ->assertSee('This password reset token is invalid.');
+});
+
 it('resets the password successfully with a valid token and matching password confirmation', function () {
 
     $user = User::factory()->create();
@@ -14,18 +47,6 @@ it('resets the password successfully with a valid token and matching password co
         ->press('Reset password')
         ->assertPathIs('/login')
         ->assertSee('Your password has been reset.');
-});
-
-it('fails when using an invalid password reset token', function () {
-
-    $user = User::factory()->create();
-
-    visit('/reset-password/invalid-token?email='.urlencode($user->email))
-        ->fill('password', 'NewPassword123!')
-        ->fill('password_confirmation', 'NewPassword123!')
-        ->press('Reset password')
-        ->assertPathIs('/reset-password/invalid-token')
-        ->assertSee('This password reset token is invalid.');
 });
 
 it('fails when using a valid tokent with an invalid email', function () {
