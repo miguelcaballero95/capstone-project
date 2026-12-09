@@ -7,6 +7,13 @@ it('loads the login page', function () {
         ->assertStatus(200);
 });
 
+it('redirects if the user is logged in', function () {
+
+    $this->actingAs(User::factory()->create())
+        ->get('/login')
+        ->assertRedirect('/');
+});
+
 it('logs in a user with valid credentials', function () {
 
     $user = User::factory()->create([
@@ -21,7 +28,7 @@ it('logs in a user with valid credentials', function () {
     $this->assertAuthenticatedAs($user);
 });
 
-it('shows validation errors when required fields are missing', function () {
+it('fails when required fields are missing', function () {
 
     $response = $this->post('/login', []);
 
@@ -33,13 +40,27 @@ it('shows validation errors when required fields are missing', function () {
     $this->assertGuest();
 });
 
-it('does not log in a user with invalid credentials', function () {
+it('fails with invalid credentials', function () {
 
     $user = User::factory()->create();
 
     $response = $this->post('/login', [
         'email' => $user->email,
         'password' => 'WrongPassword!',
+    ]);
+
+    $response->assertSessionHasErrors([
+        'email',
+    ]);
+
+    $this->assertGuest();
+});
+
+it('fails when the user does not exist', function () {
+
+    $response = $this->post('/login', [
+        'email' => 'nonexistent@example.com',
+        'password' => 'Password123!',
     ]);
 
     $response->assertSessionHasErrors([

@@ -8,6 +8,16 @@ it('loads the login page', function () {
         ->assertPathIs('/login');
 });
 
+it('redirects to events page if user is already logged in', function () {
+
+    $user = User::factory()->create();
+
+    $this->actingAs($user);
+
+    visit('/login')
+        ->assertPathIs('/events');
+});
+
 it('logs in a user with valid credentials', function () {
 
     $user = User::factory()->create([
@@ -33,7 +43,7 @@ it('shows validation errors when required fields are missing', function () {
     $this->assertGuest();
 });
 
-it('does not log in a user with invalid credentials', function () {
+it('shows error message with invalid credentials', function () {
 
     $user = User::factory()->create();
 
@@ -45,16 +55,6 @@ it('does not log in a user with invalid credentials', function () {
         ->assertSee('The provided credentials do not match our records.');
 
     $this->assertGuest();
-});
-
-it('redirects to events page if user is already logged in', function () {
-
-    $user = User::factory()->create();
-
-    $this->actingAs($user);
-
-    visit('/login')
-        ->assertPathIs('/events');
 });
 
 it('redirects to register page when clicking on the register link', function () {
