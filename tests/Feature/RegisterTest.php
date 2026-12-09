@@ -8,6 +8,13 @@ it('loads the register page', function () {
         ->assertStatus(200);
 });
 
+it('redirects if the user is logged in', function () {
+
+    $this->actingAs(User::factory()->create())
+        ->get('/register')
+        ->assertRedirect('/');
+});
+
 it('registers a new vendor user', function () {
 
     $this->post('/register', [
