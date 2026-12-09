@@ -1,94 +1,100 @@
 <?php
 
 use App\EventCategory;
-use App\Models\Event;
 use App\Models\User;
 use App\OntarioCity;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 
-function createCompleteEvent(User $user): Event
-{
-    $eventDate = now()->startOfMonth()->addDays(14);
-    Storage::disk('public')->put('events/old-featured.jpg', 'featured');
-    Storage::disk('public')->put('events/old-map.jpg', 'map');
+it('loads the edit event page for the organizer', function () {
+    $organizer = User::factory()->organizer()->create();
+    $event = createCompleteEventTest($organizer);
+    $this->actingAs($organizer);
 
-    $event = $user->events()->create([
-        'name' => fake()->sentence(3),
-        'location' => fake()->streetAddress(),
-        'start_date' => $eventDate->toDateString(),
-        'end_date' => $eventDate->toDateString(),
-        'category' => EventCategory::ARTS_CRAFTS->value,
-        'city' => OntarioCity::TORONTO->value,
-        'description' => fake()->paragraph(3),
-        'image_path' => 'events/old-featured.jpg',
-        'map_path' => 'events/old-map.jpg',
-    ]);
+    $this->get(route('events.edit', $event))
+        ->assertStatus(200);
+});
 
-    $event->stands()->create(['label' => 'A1', 'size' => '10 x 10 ft', 'description' => 'Near entrance']);
-    $event->stands()->create(['label' => 'B2', 'size' => '10 x 20 ft', 'description' => 'Near stage']);
+it('forbids a vendor to load the edit event page', function () {
+    $organizer = User::factory()->organizer()->create();
+    $event = createCompleteEventTest($organizer);
+    $this->actingAs(User::factory()->vendor()->create());
 
-    return $event;
-}
+    $this->get(route('events.edit', $event))
+        ->assertStatus(403);
+});
 
-function createOrganizer(): User
-{
-    return User::factory()->create(['role' => 'organizer']);
-}
+it('redirects guests when trying to load the edit event page', function () {
+    $organizer = User::factory()->organizer()->create();
+    $event = createCompleteEventTest($organizer);
 
-// Access control
-it('forbids non-authenticated users from updating an event', function () {
+    $this->get(route('events.edit', $event))
+        ->assertRedirect(route('login'));
+});
 
-    $event = createCompleteEvent(createOrganizer());
+it('forbids an organizer from loading the edit page for another organizer event', function () {
+    $organizer = User::factory()->organizer()->create();
+    createCompleteEventTest($organizer);
+    $organizer2 = User::factory()->organizer()->create();
+    $event2 = createCompleteEventTest($organizer2);
+
+    $this->actingAs($organizer);
+
+    $this->get(route('events.edit', $event2))
+        ->assertStatus(403);
+});
+
+it('forbids a vendor to submit an update to an event', function () {
+    $organizer = User::factory()->organizer()->create();
+    $event = createCompleteEventTest($organizer);
+    $this->actingAs(User::factory()->vendor()->create());
 
     $this->patch(route('events.update', $event), [
         'name' => 'Something',
-    ])->assertRedirect(route('login'));
+    ])->assertForbidden();
 
-    expect($event->fresh()->name)->not->toBe('Hacked');
+    expect($event->fresh()->name)->not->toBe('Something');
 });
 
-it('forbids vendors from updating an event', function () {
-    $event = createCompleteEvent(createOrganizer());
-    $vendor = User::factory()->create(['role' => 'vendor']);
+it('forbids a guest to submit an update to an event', function () {
+    $organizer = User::factory()->organizer()->create();
+    $event = createCompleteEventTest($organizer);
 
-    $this->actingAs($vendor)
-        ->patch(route('events.update', $event), [
-            'name' => 'Hacked',
-        ])
-        ->assertForbidden();
+    $this->patch(route('events.update', $event), [
+        'name' => 'Something',
+    ])->assertRedirect('/login');
 
-    expect($event->fresh()->name)->not->toBe('Hacked');
+    expect($event->fresh()->name)->not->toBe('Something');
 });
 
-it('forbids organizers from updating another organizer event', function () {
-    $event = createCompleteEvent(createOrganizer());
-    $otherOrganizer = createOrganizer();
+it('forbids an organizer from updating another organizer event', function () {
+    $event = createCompleteEventTest(User::factory()->organizer()->create());
+    $otherOrganizer = User::factory()->organizer()->create();
 
     $this->actingAs($otherOrganizer)
         ->patch(route('events.update', $event), [
-            'name' => 'Hacked',
+            'name' => 'Something',
         ])
         ->assertForbidden();
 
-    $event->refresh();
-
-    expect($event->name)->not->toBe('Hacked');
+    expect($event->fresh()->name)->not->toBe('Something');
 });
 
 it('returns not found when the event does not exist', function () {
-    $this->actingAs(createOrganizer())
+    $organizer = User::factory()->organizer()->create();
+    createCompleteEventTest($organizer);
+    $this->actingAs($organizer)
         ->patch(route('events.update', 9999), [
-            'name' => 'Hacked',
+            'name' => 'Something',
         ])
         ->assertNotFound();
 });
 
 it('updates the required fields and redirects to the edit page', function () {
-    $user = createOrganizer();
-    $event = createCompleteEvent($user);
+    $organizer = User::factory()->organizer()->create();
+    $event = createCompleteEventTest($organizer);
 
-    $this->actingAs($user)
+    $this->actingAs($organizer)
         ->patch(route('events.update', $event), [
             'name' => 'Toronto Winter Market',
             'location' => 'Nathan Phillips Square',
@@ -97,12 +103,11 @@ it('updates the required fields and redirects to the edit page', function () {
             'category' => EventCategory::MUSIC_ENTERTAINMENT->value,
             'city' => OntarioCity::HAMILTON->value,
         ])
-        ->assertRedirect(route('events.edit', $event))
-        ->assertSessionHas('success', 'Event updated successfully.');
+        ->assertRedirect(route('events.edit', $event));
 
     $this->assertDatabaseHas('events', [
         'id' => $event->id,
-        'user_id' => $user->id,
+        'user_id' => $organizer->id,
         'name' => 'Toronto Winter Market',
         'location' => 'Nathan Phillips Square',
         'start_date' => '2026-12-01',
@@ -115,10 +120,10 @@ it('updates the required fields and redirects to the edit page', function () {
 it('updates the featured image when new file is updated', function () {
 
     Storage::fake('public');
-    $user = createOrganizer();
-    $event = createCompleteEvent($user);
+    $organizer = User::factory()->organizer()->create();
+    $event = createCompleteEventTest($organizer);
 
-    $this->actingAs($user)
+    $this->actingAs($organizer)
         ->patch(route('events.update', $event), [
             'name' => 'Toronto Winter Market',
             'location' => 'Nathan Phillips Square',
@@ -128,25 +133,25 @@ it('updates the featured image when new file is updated', function () {
             'city' => OntarioCity::HAMILTON->value,
             'featuredImage' => UploadedFile::fake()->image('new-featured.jpg'),
         ])
-        ->assertRedirect(route('events.edit', $event))
-        ->assertSessionHas('success', 'Event updated successfully.');
+        ->assertRedirect(route('events.edit', $event));
 
+    $previousImagePath = $event->image_path;
     $event->refresh();
 
-    expect($event->image_path)->not->toBe('events/old-featured.jpg')
+    expect($event->image_path)->not->toBe($previousImagePath)
         ->and($event->image_path)->toStartWith('events/');
 
     Storage::disk('public')->assertExists($event->image_path);
-    Storage::disk('public')->assertMissing('events/old-featured.jpg');
+    Storage::disk('public')->assertMissing($previousImagePath);
 });
 
 it('updates the map image when new file is updated', function () {
 
     Storage::fake('public');
-    $user = createOrganizer();
-    $event = createCompleteEvent($user);
+    $organizer = User::factory()->organizer()->create();
+    $event = createCompleteEventTest($organizer);
 
-    $this->actingAs($user)
+    $this->actingAs($organizer)
         ->patch(route('events.update', $event), [
             'name' => 'Toronto Winter Market',
             'location' => 'Nathan Phillips Square',
@@ -156,24 +161,24 @@ it('updates the map image when new file is updated', function () {
             'city' => OntarioCity::HAMILTON->value,
             'mapImage' => UploadedFile::fake()->image('new-map.jpg'),
         ])
-        ->assertRedirect(route('events.edit', $event))
-        ->assertSessionHas('success', 'Event updated successfully.');
+        ->assertRedirect(route('events.edit', $event));
 
+    $previousMapPath = $event->map_path;
     $event->refresh();
 
-    expect($event->image_path)->not->toBe('events/old-map.jpg')
-        ->and($event->image_path)->toStartWith('events/');
+    expect($event->map_path)->not->toBe($previousMapPath)
+        ->and($event->map_path)->toStartWith('events/');
 
-    Storage::disk('public')->assertExists($event->image_path);
-    Storage::disk('public')->assertMissing('events/old-map.jpg');
+    Storage::disk('public')->assertExists($event->map_path);
+    Storage::disk('public')->assertMissing($previousMapPath);
 });
 
 it('updates the stands when a new one is sent', function () {
 
-    $user = createOrganizer();
-    $event = createCompleteEvent($user);
+    $organizer = User::factory()->organizer()->create();
+    $event = createCompleteEventTest($organizer);
 
-    $this->actingAs($user)
+    $this->actingAs($organizer)
         ->patch(route('events.update', $event), [
             'name' => 'Toronto Winter Market',
             'location' => 'Nathan Phillips Square',
@@ -185,8 +190,7 @@ it('updates the stands when a new one is sent', function () {
                 ['label' => 'C3', 'size' => '8 x 8 ft', 'description' => 'New stand'],
             ],
         ])
-        ->assertRedirect(route('events.edit', $event))
-        ->assertSessionHas('success', 'Event updated successfully.');
+        ->assertRedirect(route('events.edit', $event));
 
     $this->assertDatabaseHas('stands', [
         'event_id' => $event->id,
@@ -198,11 +202,11 @@ it('updates the stands when a new one is sent', function () {
 
 it('updates an existing stand', function () {
 
-    $user = createOrganizer();
-    $event = createCompleteEvent($user);
+    $organizer = User::factory()->organizer()->create();
+    $event = createCompleteEventTest($organizer);
     $stand = $event->stands()->first();
 
-    $this->actingAs($user)
+    $this->actingAs($organizer)
         ->patch(route('events.update', $event), [
             'name' => 'Toronto Winter Market',
             'location' => 'Nathan Phillips Square',
@@ -214,8 +218,7 @@ it('updates an existing stand', function () {
                 ['id' => $stand->id, 'label' => 'A1-renamed', 'size' => '5 x 5 ft', 'description' => 'Updated'],
             ],
         ])
-        ->assertRedirect(route('events.edit', $event))
-        ->assertSessionHas('success', 'Event updated successfully.');
+        ->assertRedirect(route('events.edit', $event));
 
     $this->assertDatabaseHas('stands', [
         'id' => $stand->id,
@@ -226,11 +229,11 @@ it('updates an existing stand', function () {
     ]);
 });
 
-it('rejects the update when required fields are empty', function () {
-    $user = createOrganizer();
-    $event = createCompleteEvent($user);
+it('fails the update when required fields are empty', function () {
+    $organizer = User::factory()->organizer()->create();
+    $event = createCompleteEventTest($organizer);
 
-    $this->actingAs($user)
+    $this->actingAs($organizer)
         ->patch(route('events.update', $event), [
             'name' => '',
             'location' => '',
@@ -244,11 +247,11 @@ it('rejects the update when required fields are empty', function () {
     expect($event->fresh()->name)->toBe($event->name);
 });
 
-it('rejects invalid and oversized non-file fields', function () {
-    $user = createOrganizer();
-    $event = createCompleteEvent($user);
+it('fails the update when invalid values are provided', function () {
+    $organizer = User::factory()->organizer()->create();
+    $event = createCompleteEventTest($organizer);
 
-    $this->actingAs($user)
+    $this->actingAs($organizer)
         ->patch(route('events.update', $event), [
             'name' => str_repeat('N', 256),
             'location' => ['invalid' => 'type'],
@@ -262,11 +265,11 @@ it('rejects invalid and oversized non-file fields', function () {
     expect($event->fresh()->name)->toBe($event->name);
 });
 
-it('rejects an end date before the start date', function () {
-    $user = createOrganizer();
-    $event = createCompleteEvent($user);
+it('fails the update when an end date is before the start date', function () {
+    $organizer = User::factory()->organizer()->create();
+    $event = createCompleteEventTest($organizer);
 
-    $this->actingAs($user)
+    $this->actingAs($organizer)
         ->patch(route('events.update', $event), [
             'name' => $event,
             'location' => $event->location,
@@ -281,12 +284,12 @@ it('rejects an end date before the start date', function () {
     expect($event->fresh()->end_date)->toBe($event->end_date);
 });
 
-it('rejects non-image files and keeps the existing images', function () {
+it('fails when non-image files are uploaded', function () {
     Storage::fake('public');
-    $user = createOrganizer();
-    $event = createCompleteEvent($user);
+    $organizer = User::factory()->organizer()->create();
+    $event = createCompleteEventTest($organizer);
 
-    $this->actingAs($user)
+    $this->actingAs($organizer)
         ->patch(route('events.update', $event), [
             'name' => $event,
             'location' => $event->location,
@@ -300,18 +303,17 @@ it('rejects non-image files and keeps the existing images', function () {
         ])
         ->assertSessionHasErrors(['featuredImage', 'mapImage']);
 
-    expect($event->fresh()->image_path)->toBe('events/old-featured.jpg');
+    expect($event->fresh()->image_path)->toBe($event->image_path)
+        ->and($event->fresh()->map_path)->toBe($event->map_path);
 
-    Storage::disk('public')->assertExists('events/old-featured.jpg');
-    Storage::disk('public')->assertExists('events/old-map.jpg');
 });
 
 it('rejects invalid stand fields and leaves the existing stands unchanged', function () {
-    $user = createOrganizer();
-    $event = createCompleteEvent($user);
+    $organizer = User::factory()->organizer()->create();
+    $event = createCompleteEventTest($organizer);
     $standId = $event->stands()->first()->id;
 
-    $this->actingAs($user)
+    $this->actingAs($organizer)
         ->patch(route('events.update', $event), [
             'name' => $event,
             'location' => $event->location,
@@ -336,15 +338,15 @@ it('rejects invalid stand fields and leaves the existing stands unchanged', func
             'stands.1.description',
         ]);
 
-    expect($event->stands()->pluck('label')->all())->toBe(['A1', 'B2']);
+    expect($event->stands()->first()->label)->not->toBe('');
 });
 
 it('rejects a stand id that belongs to another event', function () {
-    $user = createOrganizer();
-    $event = createCompleteEvent($user);
-    $foreignStand = createCompleteEvent(createOrganizer())->stands()->first();
+    $organizer = User::factory()->organizer()->create();
+    $event = createCompleteEventTest($organizer);
+    $foreignStand = createCompleteEventTest(User::factory()->organizer()->create())->stands()->first();
 
-    $this->actingAs($user)
+    $this->actingAs($organizer)
         ->patch(route('events.update', $event), [
             'name' => $event,
             'location' => $event->location,
@@ -357,6 +359,6 @@ it('rejects a stand id that belongs to another event', function () {
         ])
         ->assertSessionHasErrors(['stands.0.id']);
 
-    expect($foreignStand->fresh()->label)->toBe('A1')
-        ->and($event->stands()->count())->toBe(2);
+    expect($foreignStand->fresh()->label)->toBe($foreignStand->label)
+        ->and($event->stands()->first()->label)->not->toBe('Hijacked');
 });

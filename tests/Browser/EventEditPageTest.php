@@ -4,76 +4,82 @@ use App\EventCategory;
 use App\Models\User;
 use App\OntarioCity;
 
-beforeEach(function () {
-    $this->organizer = User::factory()->organizer()->create();
-    $this->event = createCompleteEventTest($this->organizer);
-
-});
-
 it('loads the edit event page for the organizer', function () {
-    $this->actingAs($this->organizer);
+    $organizer = User::factory()->organizer()->create();
+    $event = createCompleteEventTest($organizer);
+    $this->actingAs($organizer);
 
-    visit("/events/{$this->event->id}/edit")
-        ->assertPathIs("/events/{$this->event->id}/edit")
+    visit("/events/{$event->id}/edit")
+        ->assertPathIs("/events/{$event->id}/edit")
         ->assertSee('Edit Event');
 });
 
 it('forbids a vendor to edit an event', function () {
-
+    $organizer = User::factory()->organizer()->create();
+    $event = createCompleteEventTest($organizer);
     $this->actingAs(User::factory()->vendor()->create());
 
-    visit("/events/{$this->event->id}/edit")
+    visit("/events/{$event->id}/edit")
         ->assertSee('403');
 });
 
 it('forbids an organizer from editing another organizer event', function () {
+    $organizer = User::factory()->organizer()->create();
+    createCompleteEventTest($organizer);
     $organizer2 = User::factory()->organizer()->create();
     $event2 = createCompleteEventTest($organizer2);
 
-    $this->actingAs($this->organizer);
+    $this->actingAs($organizer);
 
     visit("/events/{$event2->id}/edit")
         ->assertSee('403');
 });
 
 it('redirects guests to the login page', function () {
-    visit("/events/{$this->event->id}/edit")
+    $organizer = User::factory()->organizer()->create();
+    $event = createCompleteEventTest($organizer);
+    visit("/events/{$event->id}/edit")
         ->assertPathIs('/login');
 });
 
 it('shows a 404 for an event that does not exist', function () {
-    $this->actingAs($this->organizer);
+    $organizer = User::factory()->organizer()->create();
+    createCompleteEventTest($organizer);
+    $this->actingAs($organizer);
 
     visit('/events/999999/edit')
         ->assertSee('404');
 });
 
 it('shows the edit form prefilled with the event data', function () {
-    $this->actingAs($this->organizer);
-    $categoryLabel = EventCategory::from($this->event->category)->label();
-    $cityLabel = OntarioCity::from($this->event->city)->label();
+    $organizer = User::factory()->organizer()->create();
+    $event = createCompleteEventTest($organizer);
+    $this->actingAs($organizer);
+    $categoryLabel = EventCategory::from($event->category)->label();
+    $cityLabel = OntarioCity::from($event->city)->label();
 
-    $page = visit("/events/{$this->event->id}/edit")
-        ->assertPathIs("/events/{$this->event->id}/edit")
-        ->assertValue('name', $this->event->name)
-        ->assertValue('location', $this->event->location)
-        ->assertValue('description', $this->event->description)
+    $page = visit("/events/{$event->id}/edit")
+        ->assertPathIs("/events/{$event->id}/edit")
+        ->assertValue('name', $event->name)
+        ->assertValue('location', $event->location)
+        ->assertValue('description', $event->description)
         ->assertSee($categoryLabel)
         ->assertSee($cityLabel)
-        ->assertSee($this->event->stands()->first()->label)
-        ->assertSee($this->event->stands()->first()->description)
-        ->assertSee($this->event->stands()->first()->size)
+        ->assertSee($event->stands()->first()->label)
+        ->assertSee($event->stands()->first()->description)
+        ->assertSee($event->stands()->first()->size)
         ->assertVisible('img[alt="Featured event image preview"]')
         ->assertVisible('img[alt="Event map image preview"]');
 
-    expect($page->value('input[name="startDate"]'))->toBe($this->event->start_date);
-    expect($page->value('input[name="endDate"]'))->toBe($this->event->end_date);
+    expect($page->value('input[name="startDate"]'))->toBe($event->start_date);
+    expect($page->value('input[name="endDate"]'))->toBe($event->end_date);
 
 });
 
 it('allows an organizer to update the event details', function () {
-    $this->actingAs($this->organizer);
-    $event = $this->event;
+    $organizer = User::factory()->organizer()->create();
+    $event = createCompleteEventTest($organizer);
+    $this->actingAs($organizer);
 
     visit("/events/{$event->id}/edit")
         ->fill('name', 'Updated Festival')
@@ -85,21 +91,28 @@ it('allows an organizer to update the event details', function () {
 
 });
 
-// it('allows an organizer to change the date of a single day event', function () {
-//     $this->actingAs($this->organizer);
-//     $event = $this->event;
-//     $newDate = now()->format('n/j/Y');
+it('allows an organizer to change the date of a single day event', function () {
+    $organizer = User::factory()->organizer()->create();
+    $event = createCompleteEventTest($organizer);
+    $this->actingAs($organizer);
 
-//     visit("/events/{$event->id}/edit")
-//         ->click('#startDate')
-//         ->click('[data-day="'.$newDate.'"]')
-//         ->click('@edit-event')
-//         ->assertSee('Event updated successfully.');
-// });
+    // The event is created with random dates, so we need to set it to the current month and the calendar component will work
+    $event->update(['start_date' => now()->addDays(5)->format('Y-m-d'), 'end_date' => now()->addDays(5)->format('Y-m-d')]);
+
+    $newDate = now()->format('n/j/Y');
+
+    visit("/events/{$event->id}/edit")
+        ->click('#startDate')
+        ->click("[data-day=\"{$newDate}\"]")
+        ->click('#startDate')
+        ->click('@edit-event')
+        ->assertSee('Event updated successfully.');
+});
 
 it('shows validation errors when required fields are cleared', function () {
-    $this->actingAs($this->organizer);
-    $event = $this->event;
+    $organizer = User::factory()->organizer()->create();
+    $event = createCompleteEventTest($organizer);
+    $this->actingAs($organizer);
 
     visit("/events/{$event->id}/edit")
         ->fill('name', '')
@@ -111,8 +124,9 @@ it('shows validation errors when required fields are cleared', function () {
 });
 
 it('shows a validation error when the name is too long', function () {
-    $this->actingAs($this->organizer);
-    $event = $this->event;
+    $organizer = User::factory()->organizer()->create();
+    $event = createCompleteEventTest($organizer);
+    $this->actingAs($organizer);
 
     visit("/events/{$event->id}/edit")
         ->fill('name', str_repeat('N', 256))
@@ -120,26 +134,25 @@ it('shows a validation error when the name is too long', function () {
         ->assertSee('The name field must not be greater than 255 characters.');
 });
 
-// it('shows a validation error when the end date is before the start date', function () {
+it('shows a validation error when the end date is before the start date', function () {
+    $organizer = User::factory()->organizer()->create();
+    $event = createCompleteEventTest($organizer);
+    $this->actingAs($organizer);
+    $event->update(['start_date' => now()->addDays(5)->format('Y-m-d'), 'end_date' => now()->addDays(10)->format('Y-m-d')]);
 
-//     $this->actingAs($this->organizer);
-//     $event = $this->event;
+    $endDate = now()->addDays(1)->format('n/j/Y');
 
-//     $startDate = now()->addDays(10)->format('n/j/Y');
-//     $endDate = now()->addDays(5)->format('n/j/Y');
-
-//     visit("/events/{$event->id}/edit")
-//         ->click('#startDate')
-//         ->click('[data-day="'.$startDate.'"]')
-//         ->click('#endDate')
-//         ->click('[data-day="'.$endDate.'"]')
-//         ->click('@edit-event')
-//         ->assertSee('The end date field must be a date after or equal to start date.');
-// });
+    visit("/events/{$event->id}/edit")
+        ->click('#endDate')
+        ->click("[data-day=\"{$endDate}\"]")
+        ->click('@edit-event')
+        ->assertSee('The end date field must be a date after or equal to start date.');
+});
 
 it('adds a new stand while keeping the existing one', function () {
-    $this->actingAs($this->organizer);
-    $event = $this->event;
+    $organizer = User::factory()->organizer()->create();
+    $event = createCompleteEventTest($organizer);
+    $this->actingAs($organizer);
 
     $existingStand = $event->stands()->create(['label' => 'A1', 'size' => '10 x 10 ft']);
 
@@ -155,9 +168,10 @@ it('adds a new stand while keeping the existing one', function () {
 });
 
 it('updates an existing stand', function () {
+    $organizer = User::factory()->organizer()->create();
+    $event = createCompleteEventTest($organizer);
+    $this->actingAs($organizer);
 
-    $this->actingAs($this->organizer);
-    $event = $this->event;
     $stand = $event->stands()->create(['label' => 'A1', 'size' => '10 x 10 ft']);
 
     visit("/events/{$event->id}/edit")
@@ -172,8 +186,10 @@ it('updates an existing stand', function () {
 });
 
 it('deletes a removed stand and keeps the others', function () {
-    $this->actingAs($this->organizer);
-    $event = $this->event;
+    $organizer = User::factory()->organizer()->create();
+    $event = createCompleteEventTest($organizer);
+    $this->actingAs($organizer);
+
     $removedStand = $event->stands()->create(['label' => 'A1']);
     $keptStand = $event->stands()->create(['label' => 'B2']);
 
@@ -186,8 +202,10 @@ it('deletes a removed stand and keeps the others', function () {
 });
 
 it('shows a validation error when a stand size is too long', function () {
-    $this->actingAs($this->organizer);
-    $event = $this->event;
+    $organizer = User::factory()->organizer()->create();
+    $event = createCompleteEventTest($organizer);
+    $this->actingAs($organizer);
+
     $event->stands()->create(['label' => 'A1']);
 
     visit("/events/{$event->id}/edit")
@@ -200,8 +218,9 @@ it('shows a validation error when a stand size is too long', function () {
 });
 
 it('does not allow adding a stand without a label', function () {
-    $this->actingAs($this->organizer);
-    $event = $this->event;
+    $organizer = User::factory()->organizer()->create();
+    $event = createCompleteEventTest($organizer);
+    $this->actingAs($organizer);
 
     visit("/events/{$event->id}/edit")
         ->fill('#standSize', '10 x 10 ft')
