@@ -24,7 +24,7 @@ void createInertiaApp({
                 return AppLayout;
             }
 
-            return [AppLayout, ApplicationsLayout];
+            return { app: AppLayout, applications: ApplicationsLayout };
         }
 
         return AppLayout;

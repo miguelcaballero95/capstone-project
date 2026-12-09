@@ -1,11 +1,15 @@
 import { Application } from "@/types/event";
-import { Head } from "@inertiajs/react";
+import { Head, setLayoutProps } from "@inertiajs/react";
 
 type Props = {
     application: Application;
 };
 
 export default function ShowApplicationPage({ application }: Props) {
+    setLayoutProps("applications", {
+        isShowPage: true,
+    });
+
     return (
         <>
             <Head title="Application Details" />

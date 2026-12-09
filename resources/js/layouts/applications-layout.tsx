@@ -8,7 +8,18 @@ import { Form, Link, usePage } from "@inertiajs/react";
 import { Pencil, Ruler, Store, Ticket, Trash } from "lucide-react";
 import { PropsWithChildren } from "react";
 
-export default function ApplicationsLayout({ children }: PropsWithChildren) {
+type Props = {
+    isShowPage?: boolean;
+    isEditPage?: boolean;
+    isCreatePage?: boolean;
+};
+
+export default function ApplicationsLayout({
+    isShowPage = false,
+    isEditPage = false,
+    isCreatePage = false,
+    children,
+}: PropsWithChildren<Props>) {
     const { event, stand, application, auth } = usePage().props;
     const isOrganizer = auth.user.role === "organizer";
     return (
@@ -22,7 +33,7 @@ export default function ApplicationsLayout({ children }: PropsWithChildren) {
                             : "Apply for stand " + stand.label}
                     </h1>
                     {!isOrganizer &&
-                        Boolean(application) &&
+                        isShowPage &&
                         application.status === "pending" && (
                             <div className="flex shrink-0 flex-wrap items-center gap-2">
                                 <Link
