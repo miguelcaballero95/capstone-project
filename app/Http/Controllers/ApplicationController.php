@@ -153,6 +153,8 @@ class ApplicationController extends Controller
      */
     public function edit(Application $application): Response
     {
+        Gate::authorize('update', $application);
+
         $stand = $application->stand;
         $event = $stand->event;
 
@@ -242,6 +244,8 @@ class ApplicationController extends Controller
     {
         Gate::authorize('delete', $application);
         $application->delete();
+
+        Inertia::flash('success', 'Application deleted successfully.');
 
         return redirect()->route('applications.index');
     }

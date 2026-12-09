@@ -51,7 +51,7 @@ export default function ApplicationsLayout({
                                 </Link>
                                 <Form {...destroy.form(application.id)}>
                                     <Button
-                                        type="button"
+                                        type="submit"
                                         variant="destructive"
                                         size="lg"
                                         data-test="delete-application-button"
