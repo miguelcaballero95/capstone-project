@@ -2,6 +2,7 @@ import {
     destroy,
     edit,
 } from "@/actions/App/Http/Controllers/ApplicationController";
+import { ApplicationStatus } from "@/components/applications/application-status";
 import { EventSidebar } from "@/components/events/event-sidebar";
 import { SuccessAlert } from "@/components/shared/alerts/success";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -101,6 +102,11 @@ export default function ApplicationsLayout({
                 </section>
 
                 <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+                    <p className="mb-4">
+                        <ApplicationStatus
+                            applicationStatus={application.status}
+                        />
+                    </p>
                     {children}
                 </section>
             </div>
