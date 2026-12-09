@@ -1,12 +1,12 @@
 import {
     show,
     update,
-} from '@/actions/App/Http/Controllers/ApplicationController';
-import { Button, buttonVariants } from '@/components/ui/button';
-import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
-import { Application, Stand } from '@/types/event';
-import { Form, Head, Link } from '@inertiajs/react';
+} from "@/actions/App/Http/Controllers/ApplicationController";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Application, Stand } from "@/types/event";
+import { Form, Head, Link } from "@inertiajs/react";
 
 type Props = {
     stand: Stand;
@@ -32,7 +32,6 @@ export default function EditApplicationPage({ stand, application }: Props) {
                                 id="message"
                                 name="message"
                                 rows={6}
-                                required
                                 defaultValue={application.message}
                                 placeholder="Introduce yourself, what you'll showcase, and what you need from the stand."
                                 aria-invalid={!!errors.message}
@@ -48,12 +47,16 @@ export default function EditApplicationPage({ stand, application }: Props) {
                             <Link
                                 href={show(application.id)}
                                 className={buttonVariants({
-                                    variant: 'outline',
+                                    variant: "outline",
                                 })}
                             >
                                 Cancel
                             </Link>
-                            <Button type="submit" disabled={processing}>
+                            <Button
+                                type="submit"
+                                disabled={processing}
+                                data-test="update-application-button"
+                            >
                                 Update application
                             </Button>
                         </div>

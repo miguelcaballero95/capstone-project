@@ -20,7 +20,7 @@ class ApplicationPolicy
 
     public function update(User $user, Application $application): bool
     {
-        return $user->role === 'vendor' && $application->user_id === $user->id;
+        return $user->role === 'vendor' && $application->user_id === $user->id && $application->status === 'pending';
     }
 
     public function updateStatus(User $user, Application $application): bool

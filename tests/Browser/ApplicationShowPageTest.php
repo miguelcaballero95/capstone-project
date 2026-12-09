@@ -165,3 +165,28 @@ it('shows validation error when trying to update status without selecting a stat
         ->press('@update-status-button')
         ->assertSee('The status field is required.');
 });
+
+it('shows edit and delete buttons for vendors', function () {
+    $this->actingAs($this->vendor);
+
+    visit("/applications/{$this->application->id}")
+        ->assertSee('Edit application')
+        ->assertSee('Delete application');
+});
+
+it('does not show edit or delete buttons for organizers', function () {
+    $this->actingAs($this->organizer);
+
+    visit("/applications/{$this->application->id}")
+        ->assertDontSee('Edit application')
+        ->assertDontSee('Delete application');
+});
+
+it('does not show edit or delete buttons for vendors if the application is not pending', function () {
+    $this->application->update(['status' => 'approved']);
+    $this->actingAs($this->vendor);
+
+    visit("/applications/{$this->application->id}")
+        ->assertDontSee('Edit application')
+        ->assertDontSee('Delete application');
+});
