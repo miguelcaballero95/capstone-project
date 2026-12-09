@@ -9,17 +9,16 @@ it('loads the forgot password page', function () {
         ->assertStatus(200);
 });
 
-it('existing users can request a password reset link', function () {
+it('redirects if the user is already logged in', function () {
 
     $user = User::factory()->create();
 
-    $this->post('/forgot-password', [
-        'email' => $user->email,
-    ])->assertSessionHasNoErrors();
-
+    $this->actingAs($user);
+    $this->get('/forgot-password')
+        ->assertRedirect('/');
 });
 
-it('email is sent when a valid user requests a password reset', function () {
+it('sends an email when a valid user requests a password reset', function () {
 
     Notification::fake();
     $user = User::factory()->create();
@@ -35,7 +34,7 @@ it('email is sent when a valid user requests a password reset', function () {
     });
 });
 
-it('non-existing users cannot request a password reset link', function () {
+it('fails when a non-existing user requests a password reset', function () {
 
     $this->post('/forgot-password', [
         'email' => 'nonexistent@example.com',
