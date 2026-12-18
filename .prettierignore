@@ -1,0 +1,4 @@
+.github/**
+composer.json
+resources/js/components/ui/*
+resources/views/mail/*
