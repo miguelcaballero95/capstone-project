@@ -15,14 +15,14 @@ export default function HomePage({ categories, cities }: Props) {
     return (
         <div className="dark bg-background text-foreground min-h-screen overflow-x-clip">
             <header className="container flex h-16 items-center justify-between">
-                <Link href="/" aria-label="StallSpot home">
+                <Link href="/" aria-label="StallSpot home" className="shrink-0">
                     <img
                         src="/images/logo-landscape-white.png"
                         alt=""
-                        className="-my-8 -ml-5 h-auto w-40 md:-ml-7 md:w-52"
+                        className="-my-8 -ml-4 h-auto w-32 min-[400px]:-ml-5 min-[400px]:w-40 md:-ml-7 md:w-52"
                     />
                 </Link>
-                <div className="flex items-center gap-5">
+                <div className="flex items-center gap-3 min-[400px]:gap-5">
                     <Link
                         href="/login"
                         className="hover:text-primary text-sm font-medium whitespace-nowrap underline-offset-4 hover:underline"
@@ -34,7 +34,7 @@ export default function HomePage({ categories, cities }: Props) {
                         href="/register"
                         className={cn(
                             buttonVariants({ size: 'lg' }),
-                            'h-10 px-4 text-sm',
+                            'h-10 px-3 text-sm min-[400px]:px-4',
                         )}
                         data-test="header-register-link"
                     >
