@@ -9,22 +9,29 @@
 
 @theme {
     --font-sans:
-        'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
+        'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif,
         'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
         'Noto Color Emoji';
+    --font-heading: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+    --shadow-popover: 0 8px 24px -8px rgb(0 0 0 / 0.25);
 }
 
+/* Kept until the auth pages move to the Button component. */
 .btn-primary {
-    @apply bg-primary w-full cursor-pointer rounded-xl px-5 py-3.5 text-sm font-bold text-white shadow-lg transition hover:-translate-y-0.5;
+    @apply bg-primary text-primary-foreground w-full cursor-pointer rounded-md px-5 py-3 text-sm font-semibold transition;
 }
 
 @utility container {
     margin-inline: auto;
-    padding-inline: 2rem;
+    max-width: 75rem;
+    padding-inline: 1.5rem;
+
+    @variant md {
+        padding-inline: 2rem;
+    }
 }
 
 @theme inline {
-    --font-heading: var(--font-sans);
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -42,6 +49,12 @@
     --color-input: var(--input);
     --color-border: var(--border);
     --color-destructive: var(--destructive);
+    --color-success-surface: var(--success-surface);
+    --color-success-foreground: var(--success-foreground);
+    --color-success: var(--success);
+    --color-warning-surface: var(--warning-surface);
+    --color-warning-foreground: var(--warning-foreground);
+    --color-warning: var(--warning);
     --color-accent-foreground: var(--accent-foreground);
     --color-accent: var(--accent);
     --color-muted-foreground: var(--muted-foreground);
@@ -65,83 +78,113 @@
     --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* Light (app pages). See docs/design.md section 4.1 */
 :root {
-    --background: #f7f9fb;
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: #0b55cf;
+    --background: #f7f8f6;
+    --foreground: #13231f;
+    --card: #ffffff;
+    --card-foreground: #13231f;
+    --popover: #ffffff;
+    --popover-foreground: #13231f;
+    --primary: #0b5b4c;
     --primary-foreground: #ffffff;
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: #0b55cf;
+    --secondary: #eef1ef;
+    --secondary-foreground: #13231f;
+    --muted: #eef1ef;
+    --muted-foreground: #5d6e68;
+    --accent: #eef1ef;
+    --accent-foreground: #13231f;
+    --destructive: #b42318;
+    --success: #1f7a4d;
+    --success-foreground: #1f7a4d;
+    --success-surface: #e6f4ec;
+    --warning: #85580a;
+    --warning-foreground: #85580a;
+    --warning-surface: #fff4da;
+    --border: #dde3e0;
+    --input: #7c8b85;
+    --ring: #0b5b4c;
     --chart-1: oklch(0.87 0 0);
     --chart-2: oklch(0.556 0 0);
     --chart-3: oklch(0.439 0 0);
     --chart-4: oklch(0.371 0 0);
     --chart-5: oklch(0.269 0 0);
     --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
+    --sidebar: #ffffff;
+    --sidebar-foreground: #13231f;
+    --sidebar-primary: #0b5b4c;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #eef1ef;
+    --sidebar-accent-foreground: #13231f;
+    --sidebar-border: #dde3e0;
+    --sidebar-ring: #0b5b4c;
 }
 
+/* Dark (home and auth pages now, app dark mode later). See docs/design.md section 4.2 */
 .dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
+    --background: #0d241f;
+    --foreground: #f1eee6;
+    --card: #163a32;
+    --card-foreground: #f1eee6;
+    --popover: #163a32;
+    --popover-foreground: #f1eee6;
+    --primary: #ff5a36;
+    --primary-foreground: #0d241f;
+    --secondary: #1c4a40;
+    --secondary-foreground: #f1eee6;
+    --muted: #1c4a40;
+    --muted-foreground: #a9bdb5;
+    --accent: #1c4a40;
+    --accent-foreground: #f1eee6;
+    --destructive: #ff8a75;
+    --success: #6fd19a;
+    --success-foreground: #6fd19a;
+    --success-surface: #163a32;
+    --warning: #ffb41f;
+    --warning-foreground: #ffb41f;
+    --warning-surface: #163a32;
+    --border: #24493f;
+    --input: #6e8e83;
+    --ring: #ffb41f;
     --chart-1: oklch(0.87 0 0);
     --chart-2: oklch(0.556 0 0);
     --chart-3: oklch(0.439 0 0);
     --chart-4: oklch(0.371 0 0);
     --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
+    --sidebar: #163a32;
+    --sidebar-foreground: #f1eee6;
+    --sidebar-primary: #ff5a36;
+    --sidebar-primary-foreground: #0d241f;
+    --sidebar-accent: #1c4a40;
+    --sidebar-accent-foreground: #f1eee6;
+    --sidebar-border: #24493f;
+    --sidebar-ring: #ffb41f;
 }
 
 @layer base {
     * {
-        @apply border-border outline-ring/50;
+        @apply border-border outline-ring;
     }
     body {
         @apply bg-background text-foreground;
     }
     html {
         @apply font-sans;
+    }
+    h1,
+    h2,
+    h3 {
+        @apply font-heading tracking-tight;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
     }
 }

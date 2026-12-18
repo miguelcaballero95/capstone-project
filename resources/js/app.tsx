@@ -8,7 +8,7 @@ const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 void createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),
     progress: {
-        color: '#4B5563',
+        color: '#0B5B4C',
     },
     layout: (name) => {
         if (name === 'home/index') {
