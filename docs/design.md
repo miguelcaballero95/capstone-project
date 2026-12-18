@@ -141,7 +141,7 @@ Why: Bricolage's soft, slightly uneven terminals echo the rounded StallSpot word
 | small | 0.875rem (14) / 1.5 | Hanken 400/500 | Table cells, helper text, labels |
 | caption | 0.75rem (12) / 1.4 | Hanken 500 | Status chips, counts |
 
-Home H1 scales down: 2.5rem on mobile, 3.5rem on md, 4.75rem on lg.
+Home H1 scales down: 2.5rem on mobile, 3.5rem on md, 4rem on lg, 4.5rem on xl (`text-balance`; 4.75rem wrapped to five lines in the half-width hero column).
 
 ### Rules
 - Sentence case everywhere. **No all-caps, no tracked-out uppercase labels, no eyebrows above headings.**

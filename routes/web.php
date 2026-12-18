@@ -1,5 +1,6 @@
 <?php
 
+use App\EventCategory;
 use App\Http\Controllers\ApplicationController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\NewPasswordController;
@@ -8,12 +9,16 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RegisterUserController;
 use App\Http\Controllers\SessionController;
 use App\Models\Event;
+use App\OntarioCity;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
 Route::get('/', fn () => auth()->check()
     ? redirect()->route('events.index')
-    : Inertia::render('home/index'))->name('home');
+    : Inertia::render('home/index', [
+        'categories' => EventCategory::getArray(),
+        'cities' => OntarioCity::getArray(),
+    ]))->name('home');
 
 Route::middleware('guest')->group(function () {
     // Login

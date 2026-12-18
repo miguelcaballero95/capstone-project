@@ -1,70 +1,70 @@
-import { Benefits } from '@/components/home/benefits';
-import { Cta } from '@/components/home/cta';
-import { Flow } from '@/components/home/flow';
+import { Audiences } from '@/components/home/audiences';
 import { Hero } from '@/components/home/hero';
+import { HowItWorks } from '@/components/home/how-it-works';
+import { Markets, type Option } from '@/components/home/markets';
+import { buttonVariants } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 import { Link } from '@inertiajs/react';
 
-export default function HomePage() {
+interface Props {
+    categories: Option[];
+    cities: Option[];
+}
+
+export default function HomePage({ categories, cities }: Props) {
     return (
-        <div className="bg-background min-h-screen overflow-hidden text-black">
-            <header className="bg-background fixed top-0 right-0 left-0 z-50 border-b border-gray-100 shadow-md">
-                <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-2 lg:px-12">
-                    <div className="flex items-center gap-2.5">
-                        <img
-                            src="/images/logo-landscape.png"
-                            alt="StallSpot Logo"
-                            className="h-auto w-30 md:w-34 lg:w-42"
-                        />
-                    </div>
-                    <div className="flex items-center gap-1">
-                        <Link
-                            href="/login"
-                            className="px-2 text-sm font-semibold text-gray-600 md:px-4"
-                            data-test="header-login-link"
-                        >
-                            Log in
-                        </Link>
-                        <Link
-                            href="/register"
-                            className="bg-primary rounded-xl px-3 py-2 text-sm font-semibold text-white shadow-lg md:px-5 md:py-2.5"
-                            data-test="header-register-link"
-                        >
-                            Register
-                        </Link>
-                    </div>
+        <div className="dark bg-background text-foreground min-h-screen overflow-x-clip">
+            <header className="container flex h-16 items-center justify-between">
+                <Link href="/" aria-label="StallSpot home">
+                    <img
+                        src="/images/logo-landscape-white.png"
+                        alt=""
+                        className="-my-8 -ml-5 h-auto w-40 md:-ml-7 md:w-52"
+                    />
+                </Link>
+                <div className="flex items-center gap-5">
+                    <Link
+                        href="/login"
+                        className="hover:text-primary text-sm font-medium whitespace-nowrap underline-offset-4 hover:underline"
+                        data-test="header-login-link"
+                    >
+                        Log in
+                    </Link>
+                    <Link
+                        href="/register"
+                        className={cn(
+                            buttonVariants({ size: 'lg' }),
+                            'h-10 px-4 text-sm',
+                        )}
+                        data-test="header-register-link"
+                    >
+                        Create account
+                    </Link>
                 </div>
             </header>
-            <main className="px-6 pt-20">
+            <main>
                 <Hero />
-                <Flow />
-                <Benefits />
-                <Cta />
+                <HowItWorks />
+                <Audiences />
+                <Markets categories={categories} cities={cities} />
             </main>
-            <footer className="bg-background mt-12 border-t-2 border-gray-200 px-6 py-8">
-                <div className="mx-auto max-w-7xl">
-                    <div>
-                        <div className="flex flex-col items-start lg:col-span-2">
+            <footer className="container">
+                <div className="border-border flex flex-wrap items-center justify-between gap-4 border-t py-6">
+                    <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+                        <Link href="/" aria-label="StallSpot home">
                             <img
-                                src="/images/logo-landscape.png"
-                                alt="StallSpot Logo"
-                                className="h-auto w-32 md:w-38"
+                                src="/images/logo-landscape-white.png"
+                                alt=""
+                                className="-my-6 -ml-5 h-auto w-40"
                             />
-                            <p className="mb-2 text-base font-semibold text-gray-500">
-                                Find your spot. Fill your fair.
-                            </p>
-                            <p className="max-w-sm text-sm leading-relaxed text-[#414754]">
-                                Connecting craft artisans, food vendors, and
-                                modern fair organizers through seamless
-                                interactive booth booking.
-                            </p>
-                        </div>
-                    </div>
-                    <div className="pt-8 text-xs text-gray-500">
-                        <p>
-                            © {new Date().getFullYear()} StallSpot. All rights
-                            reserved.
+                        </Link>
+                        <p className="font-heading font-semibold">
+                            Find your spot. Fill your fair.
                         </p>
                     </div>
+                    <p className="text-muted-foreground text-sm">
+                        © {new Date().getFullYear()} StallSpot
+                    </p>
                 </div>
             </footer>
         </div>

@@ -49,6 +49,8 @@
     --color-input: var(--input);
     --color-border: var(--border);
     --color-destructive: var(--destructive);
+    --color-poster-chalk: var(--poster-chalk);
+    --color-poster-marigold: var(--poster-marigold);
     --color-success-surface: var(--success-surface);
     --color-success-foreground: var(--success-foreground);
     --color-success: var(--success);
@@ -110,6 +112,8 @@
     --chart-4: oklch(0.371 0 0);
     --chart-5: oklch(0.269 0 0);
     --radius: 0.625rem;
+    --poster-chalk: #f1eee6;
+    --poster-marigold: #ffb41f;
     --sidebar: #ffffff;
     --sidebar-foreground: #13231f;
     --sidebar-primary: #0b5b4c;
