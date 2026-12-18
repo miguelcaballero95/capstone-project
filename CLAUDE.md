@@ -56,6 +56,15 @@ sail composer ci:check            # what CI runs: npm check + tsc + (pint + phps
 
 **UI:** `resources/js/components/ui/*` is shadcn-generated (excluded from lint/format; don't hand-edit style). Feature components are grouped by domain (`components/events`, `components/applications`, `components/home`, `components/shared`). React Compiler is enabled via Babel in `vite.config.ts`.
 
+## UI and style
+
+**`docs/design.md` is the source of truth for all UI and style work** (colors, typography, layout, components, copy, motion, accessibility). Read it before creating or editing any page, layout or component, and follow it exactly. Key rules:
+
+- Use only token utilities (`bg-card`, `text-muted-foreground`, `text-success`, ...) defined in `resources/css/app.css`. No raw hex or `slate-*`/`blue-*`/`emerald-*` colors.
+- Home and `auth/*` pages are dark only (wrap in a `.dark` element); the rest of the app is light.
+- Copy may only describe real features listed in the design doc's feature inventory. Never mention interactive maps, payments, plans or user counts.
+- Change colors or fonts through `app.css` and `vite.config.ts`, not per component. If the design needs something the doc doesn't cover, update `docs/design.md` in the same change.
+
 ## Conventions
 
 - PHP: Pint (`pint.json`); PHPStan level 7, so relationship methods need generic docblocks (`@return HasMany<Stand, $this>`) and models use `#[Fillable([...])]` attributes rather than `$fillable`.
