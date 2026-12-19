@@ -4,7 +4,7 @@ use App\Models\User;
 
 it('loads the login page', function () {
     visit('/login')
-        ->assertSee('Log in to your account')
+        ->assertSee('Log in')
         ->assertPathIs('/login');
 });
 
@@ -27,7 +27,7 @@ it('logs in a user with valid credentials', function () {
     visit('/login')
         ->fill('email', $user->email)
         ->fill('password', 'Password!1')
-        ->press('Log in')
+        ->click('@login-submit')
         ->assertPathIs('/events');
 
     $this->assertAuthenticatedAs($user);
@@ -35,7 +35,7 @@ it('logs in a user with valid credentials', function () {
 
 it('shows validation errors when required fields are missing', function () {
     visit('/login')
-        ->press('Log in')
+        ->click('@login-submit')
         ->assertSee('The email field is required.')
         ->assertSee('The password field is required.')
         ->assertPathIs('/login');
@@ -50,7 +50,7 @@ it('shows error message with invalid credentials', function () {
     visit('/login')
         ->fill('email', $user->email)
         ->fill('password', 'WrongPassword!')
-        ->press('Log in')
+        ->click('@login-submit')
         ->assertPathIs('/login')
         ->assertSee('The provided credentials do not match our records.');
 

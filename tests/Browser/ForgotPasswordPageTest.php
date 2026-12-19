@@ -5,7 +5,7 @@ use App\Models\User;
 it('loads the forgot password page', function () {
 
     visit('/forgot-password')
-        ->assertSee('Forgot your password?');
+        ->assertSee('Reset your password');
 
 });
 
@@ -22,7 +22,7 @@ it('non-existent users cannot request a password reset link', function () {
 
     visit('/forgot-password')
         ->fill('email', 'nonexistent@example.com')
-        ->press('Send Reset Link')
+        ->press('Send reset link')
         ->assertPathIs('/forgot-password')
         ->assertSee("We can't find a user with that email address.");
 
@@ -34,15 +34,15 @@ it('existing users can request a password reset link', function () {
 
     visit('/forgot-password')
         ->fill('email', $user->email)
-        ->press('Send Reset Link')
+        ->press('Send reset link')
         ->assertPathIs('/forgot-password')
-        ->assertSee('Email sent');
+        ->assertSee('Check your email');
 
 });
 
 it('redirects to login page when clicking the log in link', function () {
 
     visit('/forgot-password')
-        ->click('Log in')
+        ->click('Back to log in')
         ->assertPathIs('/login');
 });

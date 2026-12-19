@@ -1,20 +1,16 @@
 interface Props {
-    eyebrow: string;
     title: string;
     description?: string;
 }
 
-export const AuthHeader = ({ eyebrow, title, description }: Props) => {
+export const AuthHeader = ({ title, description }: Props) => {
     return (
-        <div className="mb-4">
-            <p className="mb-3 text-sm font-bold tracking-wide text-emerald-700 uppercase">
-                {eyebrow}
-            </p>
-            <h2 className="text-2xl font-extrabold tracking-tight text-slate-950 md:text-3xl">
+        <div className="mb-8">
+            <h1 className="text-[2.5rem] leading-[1.1] font-bold tracking-[-0.02em]">
                 {title}
-            </h2>
+            </h1>
             {description && (
-                <p className="mt-3 text-sm leading-6 text-slate-600">
+                <p className="text-muted-foreground mt-3 leading-relaxed">
                     {description}
                 </p>
             )}

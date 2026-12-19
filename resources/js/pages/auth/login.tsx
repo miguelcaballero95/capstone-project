@@ -1,5 +1,6 @@
 import { AuthHeader } from '@/components/auth/auth-header';
 import { FormField } from '@/components/shared/form-field';
+import { Button } from '@/components/ui/button';
 import { Form, Head, Link } from '@inertiajs/react';
 
 interface Props {
@@ -8,15 +9,14 @@ interface Props {
 
 export default function LoginPage({ status }: Props) {
     return (
-        <div className="mx-auto max-w-md">
+        <div>
             <Head title="Login" />
             <AuthHeader
-                eyebrow="Welcome back"
-                title="Log in to your account"
-                description="Pick up where you left off and keep your events moving forward."
+                title="Log in"
+                description="Use the email you signed up with."
             />
             {status && (
-                <p className="mb-4 text-base font-medium text-emerald-700">
+                <p className="text-success mb-4 text-base font-medium">
                     {status}
                 </p>
             )}
@@ -30,37 +30,39 @@ export default function LoginPage({ status }: Props) {
                             autoComplete="email"
                             placeholder="you@example.com"
                             errors={errors.email}
+                            inputClassName="h-11"
                         />
                         <FormField
                             label="Password"
                             name="password"
                             type="password"
+                            autoComplete="current-password"
                             placeholder="••••••••"
                             errors={errors.password}
+                            inputClassName="h-11"
                         />
-                        <div className="text-right">
-                            <Link
-                                href="/forgot-password"
-                                className="text-primary text-sm font-semibold transition hover:underline"
-                            >
-                                Forgot your password?
-                            </Link>
-                        </div>
-                        <button
+                        <Link
+                            href="/forgot-password"
+                            className="text-primary inline-block text-sm underline-offset-4 hover:underline"
+                        >
+                            Forgot your password?
+                        </Link>
+                        <Button
                             type="submit"
                             disabled={processing}
-                            className="btn-primary"
+                            className="h-11 w-full text-base"
+                            data-test="login-submit"
                         >
                             Log in
-                        </button>
+                        </Button>
                     </>
                 )}
             </Form>
-            <p className="mt-8 text-center text-sm text-slate-500">
-                Don't have an account?{' '}
+            <p className="text-muted-foreground mt-8 text-sm">
+                New here?{' '}
                 <Link
                     href="/register"
-                    className="text-primary font-bold hover:underline"
+                    className="text-foreground hover:text-primary font-medium underline underline-offset-4"
                 >
                     Create an account
                 </Link>

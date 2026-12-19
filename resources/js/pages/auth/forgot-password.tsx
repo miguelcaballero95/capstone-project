@@ -2,6 +2,7 @@ import { store } from '@/actions/App/Http/Controllers/PasswordResetLinkControlle
 import { AuthHeader } from '@/components/auth/auth-header';
 import { FormField } from '@/components/shared/form-field';
 import { SuccessCard } from '@/components/shared/success-card';
+import { Button } from '@/components/ui/button';
 import { Form, Head, Link } from '@inertiajs/react';
 
 interface Props {
@@ -10,24 +11,22 @@ interface Props {
 
 export default function ForgotPasswordPage({ status }: Props) {
     return (
-        <div className="mx-auto max-w-md">
+        <div>
             <Head title="Forgot Password" />
             {status ? (
                 <SuccessCard
-                    title="Email sent"
-                    subtitle="Check your inbox"
+                    title="Check your email"
                     message={status}
                     redirect={{
                         to: '/login',
-                        text: 'Return to Login',
+                        text: 'Back to log in',
                     }}
                 />
             ) : (
                 <>
                     <AuthHeader
-                        eyebrow="Forgot your password?"
                         title="Reset your password"
-                        description="Enter your email address and we'll send you a link to reset your password."
+                        description="Enter your email and we'll send a link to reset your password."
                     />
                     <Form action={store()} method="post" className="space-y-5">
                         {({ errors, processing }) => (
@@ -39,24 +38,24 @@ export default function ForgotPasswordPage({ status }: Props) {
                                     autoComplete="email"
                                     placeholder="you@example.com"
                                     errors={errors.email}
+                                    inputClassName="h-11"
                                 />
-                                <button
+                                <Button
                                     type="submit"
                                     disabled={processing}
-                                    className="bg-primary w-full cursor-pointer rounded-xl px-5 py-3.5 text-sm font-bold text-white shadow-lg transition hover:-translate-y-0.5"
+                                    className="h-11 w-full text-base"
                                 >
-                                    Send Reset Link
-                                </button>
+                                    Send reset link
+                                </Button>
                             </>
                         )}
                     </Form>
-                    <p className="mt-8 text-center text-sm text-slate-500">
-                        Remember your password?{' '}
+                    <p className="mt-8 text-sm">
                         <Link
                             href="/login"
-                            className="text-primary font-bold hover:underline"
+                            className="text-foreground hover:text-primary font-medium underline underline-offset-4"
                         >
-                            Log in
+                            Back to log in
                         </Link>
                     </p>
                 </>

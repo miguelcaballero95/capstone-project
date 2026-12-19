@@ -16,7 +16,7 @@
     --shadow-popover: 0 8px 24px -8px rgb(0 0 0 / 0.25);
 }
 
-/* Kept until the auth pages move to the Button component. */
+/* Still used by applications/vendor/create.tsx; remove when that page moves to Button. */
 .btn-primary {
     @apply bg-primary text-primary-foreground w-full cursor-pointer rounded-md px-5 py-3 text-sm font-semibold transition;
 }

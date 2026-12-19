@@ -9,7 +9,7 @@ it('loads the reset password page', function () {
     $token = Password::createToken($user);
 
     visit('/reset-password/'.$token.'?email='.urlencode($user->email))
-        ->assertSee('Reset Password')
+        ->assertSee('Choose a new password')
         ->assertSee('Email address')
         ->assertSee('New password')
         ->assertSee('Confirm new password');
