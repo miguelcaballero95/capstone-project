@@ -1,20 +1,34 @@
 import { usePage } from '@inertiajs/react';
-import { CircleCheck } from 'lucide-react';
+import { CircleCheck, X } from 'lucide-react';
+import { useState } from 'react';
 
 export const SuccessAlert = () => {
     const { flash } = usePage();
+    const [dismissedMessage, setDismissedMessage] = useState<string>();
 
-    if (!flash.success) {
+    if (!flash.success || flash.success === dismissedMessage) {
         return null;
     }
 
     return (
         <div
             role="status"
-            className="mt-4 flex items-center gap-3 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm font-medium text-green-800 shadow-sm"
+            className="border-success bg-success-surface text-foreground flex items-center gap-3 rounded-md border-l-[3px] py-2 pr-2 pl-4 text-sm"
         >
-            <CircleCheck size={18} className="shrink-0 text-green-600" />
-            <p>{flash.success}</p>
+            <CircleCheck
+                className="text-success size-5 shrink-0"
+                strokeWidth={1.5}
+                aria-hidden="true"
+            />
+            <p className="flex-1">{flash.success}</p>
+            <button
+                type="button"
+                onClick={() => setDismissedMessage(flash.success)}
+                aria-label="Dismiss message"
+                className="text-muted-foreground hover:text-foreground focus-visible:outline-ring flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-2"
+            >
+                <X className="size-5" strokeWidth={1.5} aria-hidden="true" />
+            </button>
         </div>
     );
 };

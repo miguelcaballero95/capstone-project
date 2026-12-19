@@ -9,8 +9,8 @@ it('loads the user edit page', function () {
     $this->actingAs($user);
 
     visit('/profile')
-        ->assertSee('Edit Profile')
-        ->assertSee('Save Changes');
+        ->assertSee('Profile')
+        ->assertSee('Save changes');
 
 });
 
@@ -32,7 +32,7 @@ it('updates the user profile with all valid data', function () {
         ->fill('email', 'newrandom@example.com')
         ->fill('businessName', 'Smith Enterprises')
         ->fill('description', 'We sell handmade crafts and unique items.')
-        ->press('Save Changes')
+        ->press('Save changes')
         ->assertPathIs('/profile')
         ->assertSee('Profile updated successfully.');
 });
@@ -47,7 +47,7 @@ it('shows validation errors when required fields are missing', function () {
         ->fill('lastName', '')
         ->fill('email', '')
         ->fill('businessName', '')
-        ->press('Save Changes')
+        ->press('Save changes')
         ->assertSee('The first name field is required.')
         ->assertSee('The last name field is required.')
         ->assertSee('The email field is required.')
@@ -63,6 +63,6 @@ it('shows validation error when email is already taken', function () {
 
     visit('/profile')
         ->fill('email', $user1->email)
-        ->press('Save Changes')
+        ->press('Save changes')
         ->assertSee('The email has already been taken.');
 });
