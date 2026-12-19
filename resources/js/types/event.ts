@@ -9,6 +9,11 @@ export type EventSummary = {
     is_complete: boolean;
 };
 
+export type OrganizerEventSummary = EventSummary & {
+    stands_count: number;
+    taken_stands_count: number;
+};
+
 export type EventDetails = EventSummary & {
     organizer: {
         id: number;

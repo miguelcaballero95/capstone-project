@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\EventCategory;
 use App\Models\Event;
+use App\Models\User;
 use App\OntarioCity;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
@@ -26,25 +28,23 @@ class EventController extends Controller
         // If the user is an organizer, fetch their events
         if ($user->role === 'organizer') {
 
-            $events = $user->events()
+            $events = $this->organizerEvents()
                 ->where('end_date', '>=', now())
                 ->orderBy('start_date', 'asc')
                 ->get()
-                ->load('stands')
                 ->toArray();
 
-            $pastEvents = $user->events()
+            $hasPastEvents = $user->events()
                 ->where('end_date', '<', now())
-                ->get()
-                ->toArray();
+                ->exists();
 
             $events = array_map(function ($event) {
-                return $this->mapEventSummary($event);
+                return $this->mapOrganizerEventSummary($event);
             }, $events);
 
             return inertia('events/organizer/index', [
                 'events' => $events,
-                'hasPastEvents' => count($pastEvents) > 0,
+                'hasPastEvents' => $hasPastEvents,
             ]);
 
         } else {
@@ -56,22 +56,19 @@ class EventController extends Controller
     {
         Gate::authorize('create', Event::class);
 
-        $user = Auth::user();
-
-        $pastEvents = $user->events()
+        $events = $this->organizerEvents()
             ->where('end_date', '<', now())
             ->orderBy('start_date', 'desc')
             ->get()
-            ->load('stands')
             ->toArray();
 
-        if (empty($pastEvents)) {
+        if (empty($events)) {
             return redirect()->route('events.index');
         }
 
         $events = array_map(function ($event) {
-            return $this->mapEventSummary($event);
-        }, $pastEvents);
+            return $this->mapOrganizerEventSummary($event);
+        }, $events);
 
         return inertia('events/organizer/past-events', [
             'events' => $events,
@@ -416,6 +413,8 @@ class EventController extends Controller
         $category = EventCategory::tryFrom($event['category'])?->label() ?? $event['category'];
         $image = $event['image_path'] ? "/storage/{$event['image_path']}" : null;
 
+        $missing = $this->missingDetails($event);
+
         $startDate = date('M j, Y', strtotime($event['start_date']));
         $endDate = date('M j, Y', strtotime($event['end_date']));
 
@@ -429,24 +428,66 @@ class EventController extends Controller
             'description' => $event['description'],
             'image_path' => $image,
             'category' => $category,
-            'is_complete' => $this->isCompleteEvent($event),
+            'is_complete' => $missing === [],
+        ];
+    }
+
+    /**
+     * @return HasMany<Event, User>
+     */
+    private function organizerEvents(): HasMany
+    {
+        return Auth::user()->events()
+            ->with('stands')
+            ->withCount([
+                'stands',
+                'stands as taken_stands_count' => fn ($query) => $query->whereHas(
+                    'applications',
+                    fn ($query) => $query->where('status', 'approved')
+                ),
+            ]);
+    }
+
+    /**
+     * @param  array<string, mixed>  $event
+     * @return array<string, mixed>
+     */
+    private function mapOrganizerEventSummary(array $event): array
+    {
+        return [
+            ...$this->mapEventSummary($event),
+            'stands_count' => $event['stands_count'],
+            'taken_stands_count' => $event['taken_stands_count'],
         ];
     }
 
     /**
      * @param  array<string, mixed>  $event
+     * @return list<string>
      */
-    private function isCompleteEvent(array $event): bool
+    private function missingDetails(array $event): array
     {
-        return ! empty($event['name']) &&
-            ! empty($event['location']) &&
-            ! empty($event['city']) &&
-            ! empty($event['start_date']) &&
-            ! empty($event['end_date']) &&
-            ! empty($event['category']) &&
-            ! empty($event['description']) &&
-            ! empty($event['image_path']) &&
-            ! empty($event['stands']) &&
-            ! empty($event['map_path']);
+        $required = [
+            'name' => 'Name',
+            'start_date' => 'Dates',
+            'end_date' => 'Dates',
+            'city' => 'City',
+            'category' => 'Category',
+            'description' => 'Description',
+            'image_path' => 'Featured image',
+            'location' => 'Location',
+            'map_path' => 'Venue map image',
+            'stands' => 'Stands',
+        ];
+
+        $missing = [];
+
+        foreach ($required as $field => $label) {
+            if (empty($event[$field])) {
+                $missing[] = $label;
+            }
+        }
+
+        return array_values(array_unique($missing));
     }
 }

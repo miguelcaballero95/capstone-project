@@ -1,161 +1,119 @@
 import { buttonVariants } from '@/components/ui/button';
-import { EventSummary } from '@/types/event';
+import { edit, show } from '@/routes/events';
+import { OrganizerEventSummary } from '@/types/event';
 import { Link } from '@inertiajs/react';
-import {
-    CalendarDays,
-    CircleCheck,
-    Eye,
-    ImageOff,
-    MapPin,
-    Pencil,
-    TriangleAlert,
-} from 'lucide-react';
+import { Pencil } from 'lucide-react';
 
 type Props = {
-    events: EventSummary[];
+    events: OrganizerEventSummary[];
     pastEvents?: boolean;
 };
 
+const chipClass =
+    'inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium';
+
+const Dot = () => (
+    <span
+        className="size-1.5 rounded-full bg-current"
+        aria-hidden="true"
+    ></span>
+);
+
 export const OrganizerEventsTable = ({ events, pastEvents = false }: Props) => {
     return (
-        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-            <div className="overflow-x-auto">
-                <table className="w-full table-fixed text-left">
-                    <thead className="border-b border-slate-200 bg-slate-50/80">
-                        <tr className="text-xs font-semibold tracking-wide text-slate-500 uppercase">
-                            <th className="w-28 px-5 py-4">
-                                <span className="sr-only">Event image</span>
-                            </th>
-                            <th className="px-5 py-4">Event</th>
-                            <th className="w-56 px-5 py-4">Date</th>
-                            <th className="w-52 px-5 py-4">Location</th>
-                            {!pastEvents && (
-                                <th className="w-64 px-5 py-4">Details</th>
-                            )}
-                            <th className="w-48 px-5 py-4 text-right">
-                                <span className="sr-only">Actions</span>
-                            </th>
-                        </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-200">
-                        {events.map((event) => {
-                            return (
-                                <tr
-                                    key={event.id}
-                                    className="group transition-colors hover:bg-blue-50/40"
+        <div className="bg-card overflow-hidden rounded-lg border">
+            <table className="w-full text-left text-sm">
+                <thead className="sr-only md:not-sr-only md:table-header-group">
+                    <tr className="text-muted-foreground border-b">
+                        <th className="px-5 py-3 font-semibold">Event</th>
+                        <th className="px-5 py-3 font-semibold">Dates</th>
+                        <th className="px-5 py-3 font-semibold">City</th>
+                        <th className="px-5 py-3 text-right font-semibold">
+                            Stands taken
+                        </th>
+                        {!pastEvents && (
+                            <>
+                                <th className="px-5 py-3 font-semibold">
+                                    Setup
+                                </th>
+                                <th className="px-5 py-3">
+                                    <span className="sr-only">Actions</span>
+                                </th>
+                            </>
+                        )}
+                    </tr>
+                </thead>
+                <tbody className="divide-border divide-y">
+                    {events.map((event) => (
+                        <tr
+                            key={event.id}
+                            data-test="event-row"
+                            className="hover:bg-muted relative block px-5 py-4 transition-colors md:table-row md:px-0 md:py-0"
+                        >
+                            <td className="block md:table-cell md:px-5 md:py-3">
+                                <Link
+                                    href={show(event.id)}
+                                    data-test="event-link"
+                                    className="font-heading focus-visible:outline-ring text-base font-semibold after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-offset-2"
                                 >
-                                    <td className="px-5 py-4">
-                                        <div className="flex size-16 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-linear-to-br from-blue-100 via-indigo-50 to-slate-100">
-                                            {event.image_path ? (
-                                                <img
-                                                    src={event.image_path}
-                                                    alt={`${event.name} cover`}
-                                                    className="size-full object-cover"
-                                                />
-                                            ) : (
-                                                <ImageOff
-                                                    className="size-6 text-blue-700"
-                                                    aria-label="Event image not available"
-                                                />
-                                            )}
-                                        </div>
-                                    </td>
-                                    <td className="px-5 py-4">
-                                        <div className="min-w-0">
-                                            <p className="truncate font-bold text-blue-700 underline">
-                                                <Link
-                                                    href={`/events/${event.id}`}
-                                                >
-                                                    {event.name}
-                                                </Link>
-                                            </p>
-                                            {event.description && (
-                                                <p className="mt-1 line-clamp-1 text-sm text-slate-500">
-                                                    {event.description}
-                                                </p>
-                                            )}
-                                        </div>
-                                    </td>
-                                    <td className="px-5 py-4">
-                                        <div className="flex items-start gap-2 text-sm text-slate-600">
-                                            <CalendarDays
-                                                className="mt-0.5 size-4 shrink-0 text-blue-700"
-                                                aria-hidden="true"
-                                            />
-                                            <span>{event.dates}</span>
-                                        </div>
-                                    </td>
-                                    <td className="px-5 py-4">
-                                        <div className="flex items-start gap-2 text-sm text-slate-600">
-                                            <MapPin
-                                                className="mt-0.5 size-4 shrink-0 text-blue-700"
-                                                aria-hidden="true"
-                                            />
-                                            <span className="line-clamp-2">
-                                                {event.city}
-                                            </span>
-                                        </div>
-                                    </td>
-                                    {!pastEvents && (
-                                        <td className="px-5 py-4">
-                                            {event.is_complete ? (
-                                                <span className="inline-flex items-center gap-1.5 rounded-full bg-green-50 px-2.5 py-1 text-sm font-medium text-green-800 ring-1 ring-green-600/20 ring-inset">
-                                                    <CircleCheck
-                                                        className="size-4"
-                                                        aria-hidden="true"
-                                                    />
-                                                    All details added
-                                                </span>
-                                            ) : (
-                                                <div className="text-sm">
-                                                    <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 font-medium text-amber-800 ring-1 ring-amber-600/20 ring-inset">
-                                                        <TriangleAlert
-                                                            className="size-4"
-                                                            aria-hidden="true"
-                                                        />
-                                                        Details missing
-                                                    </span>
-                                                    <p className="mt-1 text-slate-500">
-                                                        Edit the event to add
-                                                        all details.
-                                                    </p>
-                                                </div>
-                                            )}
-                                        </td>
-                                    )}
-
-                                    <td className="px-5 py-4">
-                                        <div className="flex justify-end gap-1">
-                                            <Link
-                                                href={`/events/${event.id}`}
-                                                className={buttonVariants({
-                                                    variant: 'ghost',
-                                                    size: 'sm',
-                                                })}
+                                    {event.name}
+                                </Link>
+                                <p className="text-muted-foreground">
+                                    {event.category}
+                                </p>
+                            </td>
+                            <td className="mt-2 block tabular-nums md:mt-0 md:table-cell md:px-5 md:py-3">
+                                {event.dates}
+                            </td>
+                            <td className="text-muted-foreground md:text-foreground block md:table-cell md:px-5 md:py-3">
+                                {event.city}
+                            </td>
+                            <td className="mt-2 block tabular-nums md:mt-0 md:table-cell md:px-5 md:py-3 md:text-right">
+                                {event.taken_stands_count} of{' '}
+                                {event.stands_count}
+                                <span className="md:sr-only">
+                                    {' '}
+                                    stands taken
+                                </span>
+                            </td>
+                            {!pastEvents && (
+                                <>
+                                    <td className="mt-2 block md:mt-0 md:table-cell md:px-5 md:py-3">
+                                        {event.is_complete ? (
+                                            <span
+                                                className={`${chipClass} bg-success-surface text-success`}
                                             >
-                                                <Eye />
-                                                View
-                                            </Link>
-                                            {!pastEvents && (
-                                                <Link
-                                                    href={`/events/${event.id}/edit`}
-                                                    className={buttonVariants({
-                                                        variant: 'ghost',
-                                                        size: 'sm',
-                                                    })}
-                                                >
-                                                    <Pencil />
-                                                    Edit
-                                                </Link>
-                                            )}
-                                        </div>
+                                                <Dot />
+                                                All details added
+                                            </span>
+                                        ) : (
+                                            <span
+                                                className={`${chipClass} bg-warning-surface text-warning`}
+                                            >
+                                                <Dot />
+                                                Details missing
+                                            </span>
+                                        )}
                                     </td>
-                                </tr>
-                            );
-                        })}
-                    </tbody>
-                </table>
-            </div>
+                                    <td className="mt-2 block md:mt-0 md:table-cell md:px-5 md:py-3 md:text-right">
+                                        <Link
+                                            href={edit(event.id)}
+                                            data-test="event-edit-link"
+                                            className={`${buttonVariants({ variant: 'ghost' })} relative z-10 h-9`}
+                                        >
+                                            <Pencil aria-hidden="true" />
+                                            Edit
+                                            <span className="sr-only">
+                                                {event.name}
+                                            </span>
+                                        </Link>
+                                    </td>
+                                </>
+                            )}
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
         </div>
     );
 };

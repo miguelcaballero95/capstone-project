@@ -1,4 +1,6 @@
 import { Link } from '@inertiajs/react';
+import { buttonVariants } from '@/components/ui/button';
+import { create } from '@/routes/events';
 import { ArrowRight, CalendarDays } from 'lucide-react';
 
 type Props = {
@@ -6,6 +8,22 @@ type Props = {
 };
 
 export const EmptyEvents = ({ isOrganizer }: Props) => {
+    if (isOrganizer) {
+        return (
+            <div className="bg-card rounded-lg border p-6 md:p-8">
+                <p className="font-heading text-xl font-semibold">
+                    You haven&apos;t listed an event yet.
+                </p>
+                <Link
+                    href={create()}
+                    className={buttonVariants({ className: 'mt-6' })}
+                >
+                    Create event
+                </Link>
+            </div>
+        );
+    }
+
     return (
         <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
             <div className="flex min-h-96 flex-col items-center justify-center px-6 py-12 text-center">

@@ -12,7 +12,7 @@ it('loads the event organizer index page', function () {
     $this->actingAs($user);
 
     visit('/events')
-        ->assertSee('New Event')
+        ->assertSee('Create event')
         ->assertPathIs('/events');
 });
 
@@ -93,7 +93,7 @@ it('shows past events link if there are past events for organizers', function ()
     createEventTest($user, true);
 
     visit('/events')
-        ->assertSee('View past events')
+        ->assertSee('Past events')
         ->assertPathIs('/events');
 });
 
@@ -106,7 +106,7 @@ it('does not show past events link if there are past events for vendors', functi
     $this->actingAs(User::factory()->vendor()->create());
 
     visit('/events')
-        ->assertDontSee('View past events')
+        ->assertDontSee('Past events')
         ->assertDontSee($pastEvent->name)
         ->assertPathIs('/events');
 });
@@ -120,7 +120,7 @@ it('redirects to past events page when clicking past events link for organizers'
     createEventTest($user, true);
 
     visit('/events')
-        ->click('View past events')
+        ->click('Past events')
         ->assertPathIs('/events/past');
 });
 
@@ -132,7 +132,7 @@ it('does not show past events link if there are no past events for organizers', 
     createEventTest($user);
 
     visit('/events')
-        ->assertDontSee('View past events')
+        ->assertDontSee('Past events')
         ->assertPathIs('/events');
 });
 
@@ -142,7 +142,7 @@ it('shows a message when no events are found for organizers', function () {
     $this->actingAs($user);
 
     visit('/events')
-        ->assertSee('Create your first event')
+        ->assertSee('You haven\'t listed an event yet.')
         ->assertPathIs('/events');
 });
 
@@ -171,7 +171,6 @@ it('shows events table with an event incomplete for organizers', function () {
         ->assertSee($startDate)
         ->assertSee($endDate)
         ->assertSee('Edit')
-        ->assertSee('View')
         ->assertSee('Details missing')
         ->assertPathIs('/events');
 });
@@ -193,7 +192,6 @@ it('shows events table with an event complete for organizers', function () {
         ->assertSee($startDate)
         ->assertSee($endDate)
         ->assertSee('Edit')
-        ->assertSee('View')
         ->assertSee('All details added')
         ->assertPathIs('/events');
 });
@@ -204,7 +202,7 @@ it('redirects to create event page when clicking new event', function () {
     $this->actingAs($user);
 
     visit('/events')
-        ->click('New event')
+        ->click('Create event')
         ->assertPathIs('/events/create');
 });
 
@@ -214,7 +212,7 @@ it('does not show new event button for vendors', function () {
     $this->actingAs($user);
 
     visit('/events')
-        ->assertDontSee('New event')
+        ->assertDontSee('Create event')
         ->assertPathIs('/events');
 });
 
@@ -225,19 +223,8 @@ it('redirects to edit event page when clicking edit event', function () {
     $this->actingAs($user);
 
     visit('/events')
-        ->click('Edit')
+        ->click('@event-edit-link')
         ->assertPathIs("/events/{$event->id}/edit");
-});
-
-it('redirects to view event page when clicking view event for organizers', function () {
-
-    $user = User::factory()->organizer()->create();
-    $event = createEventTest($user);
-    $this->actingAs($user);
-
-    visit('/events')
-        ->click('View')
-        ->assertPathIs("/events/{$event->id}");
 });
 
 it('redirects to view event page when clicking name of event', function () {

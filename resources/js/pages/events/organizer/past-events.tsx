@@ -1,10 +1,10 @@
 import { OrganizerEventsTable } from '@/components/events/organizer/events-table';
 import { buttonVariants } from '@/components/ui/button';
-import { EventSummary } from '@/types/event';
+import { OrganizerEventSummary } from '@/types/event';
 import { Head, Link } from '@inertiajs/react';
 
 type Props = {
-    events: EventSummary[];
+    events: OrganizerEventSummary[];
 };
 
 export default function PastEventsPage({ events }: Props) {

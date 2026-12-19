@@ -109,19 +109,18 @@ it('shows events table with event details', function () {
         ->assertSee($city)
         ->assertSee($startDate)
         ->assertSee($endDate)
-        ->assertSee('View')
         ->assertDontSee('Details missing')
         ->assertPathIs('/events/past');
 });
 
-it('redirects to view event page when clicking view event', function () {
+it('redirects to view event page when clicking an event row', function () {
 
     $user = User::factory()->organizer()->create();
     $event = createEventTest($user, true);
     $this->actingAs($user);
 
     visit('/events/past')
-        ->click('View')
+        ->click('@event-link')
         ->assertPathIs("/events/{$event->id}");
 });
 
