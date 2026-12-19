@@ -179,7 +179,7 @@ Keep shadcn (`resources/js/components/ui/*`). Do not hand-edit them for style; t
 - **Tables** (organizer events, applications): no zebra, 1px row dividers, row height 56px, header 14px/600 muted, right-align numbers. The row is a link to its record. On mobile, collapse to stacked rows.
 - **Alerts** (`SuccessAlert`): left 3px bar in the status color, text on `--success-surface`, dismissible. Flash text keeps the controller's wording.
 - **Empty states**: left-aligned, one sentence of what is missing, one action. See copy in 10.
-- **Header** (`site-header.tsx`): 64px, `--card` with bottom border. Logo left (the existing landscape logo, 40px high), links `Events`, `Applications` next to it with a 2px pine underline on the current page, profile menu right. Fix: header is currently not marking the current page.
+- **Header** (`site-header.tsx`): 64px, `--card` with bottom border. Logo left (the existing landscape logo, 40px high), links `Events`, `Applications` right-aligned beside the profile menu (16px/500) with a 2px pine underline on the current page, profile menu at the far right. Fix: header is currently not marking the current page.
 - **Missing-details checklist**: warning surface, list of missing items, each with an `Edit event` link. Same shape as today, token colors.
 - **Home poster** (home only): typographic event poster built in CSS, 14px radius, flat brand fill (Canopy, Tomato, Chalk, Marigold), headline in Bricolage, one data line in Hanken. See 9.
 

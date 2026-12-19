@@ -45,7 +45,7 @@ export const SiteHeader = () => {
                     </Link>
                     <nav
                         aria-label="Main"
-                        className="hidden h-full flex-1 items-center gap-6 md:flex"
+                        className="ml-auto hidden h-full items-center gap-8 md:flex"
                     >
                         {paths.map((path) => {
                             const isCurrent = url.startsWith(path.path);
@@ -58,7 +58,7 @@ export const SiteHeader = () => {
                                         isCurrent ? 'page' : undefined
                                     }
                                     className={clsx(
-                                        'focus-visible:outline-ring flex h-full items-center border-b-2 px-1 pt-0.5 text-sm font-medium focus-visible:outline-2 focus-visible:-outline-offset-2',
+                                        'focus-visible:outline-ring flex h-full items-center border-b-2 px-1 pt-0.5 text-base font-medium focus-visible:outline-2 focus-visible:-outline-offset-2',
                                         isCurrent
                                             ? 'border-primary text-foreground'
                                             : 'text-muted-foreground hover:text-foreground border-transparent',
@@ -69,7 +69,7 @@ export const SiteHeader = () => {
                             );
                         })}
                     </nav>
-                    <div className="ml-auto hidden md:block">
+                    <div className="hidden md:block">
                         <DropdownMenu>
                             <DropdownMenuTrigger
                                 render={
