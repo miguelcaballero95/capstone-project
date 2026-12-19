@@ -85,7 +85,7 @@ Implemented as shadcn CSS variables in `resources/css/app.css`. Light values go 
 
 Tomato is **not used** in the light UI so it is never confused with the destructive red.
 
-### 4.2 Dark (home and auth only, for now)
+### 4.2 Dark (home and auth always, app by user choice)
 
 | Token | Value | Role |
 |---|---|---|
@@ -104,7 +104,7 @@ Tomato is **not used** in the light UI so it is never confused with the destruct
 | `--destructive` | `#FF8A75` | Errors (7.1:1 on page) |
 | `--success` / `--warning` | `#6FD19A` / `#FFB41F` | Status text |
 
-The dark set is also the future dark mode for the app (see 4.4), so every value above must work on the app's tables and forms too. Marigold is a highlight only (focus ring, a pending dot, the spark in poster art). It is never a button fill.
+The dark set is also the app's dark mode (see 4.4), so every value above must work on the app's tables and forms too. Marigold is a highlight only (focus ring, a pending dot, the spark in poster art). It is never a button fill.
 
 ### 4.3 Rules
 - **Never put white text on tomato.** It is 3.1:1. Use `#0D241F` (5.25:1).
@@ -114,8 +114,8 @@ The dark set is also the future dark mode for the app (see 4.4), so every value 
 - Chart tokens are not used. Remove or leave the grayscale defaults.
 - `--radius` (unchanged, 0.625rem) stays the single source for corner radius (see 7).
 
-### 4.4 Dark-only pages and the future mode
-Home and `auth/*` are always dark. Implementation: `layouts/auth-layout.tsx` and the home page root wrap their content in an element with class `dark`. This works with the existing `@custom-variant dark (&:is(.dark *))`, so no page-level colors are hardcoded. The `<html>` element keeps its current `@class(['dark' => ...])` toggle, so app dark mode later is a switch, not a rewrite. **Rule: components never use raw hex or `slate-*`/`blue-*`/`emerald-*` Tailwind colors. Only token utilities (`bg-card`, `text-muted-foreground`, `text-success`, and so on).**
+### 4.4 Dark-only pages and the app theme setting
+Home and `auth/*` are always dark. Implementation: `layouts/auth-layout.tsx` and the home page root wrap their content in an element with class `dark`. This works with the existing `@custom-variant dark (&:is(.dark *))`, so no page-level colors are hardcoded. App pages follow the user's theme setting: `Light`, `Dark` or `System` (default, follows the OS). It lives in `localStorage` under `appearance` (no database), is applied as the `dark` class on `<html>` by an inline script in `app.blade.php` before first paint, and is changed through `hooks/use-appearance.ts`. Home and `auth/*` stay dark whatever the setting is. **Rule: components never use raw hex or `slate-*`/`blue-*`/`emerald-*` Tailwind colors. Only token utilities (`bg-card`, `text-muted-foreground`, `text-success`, and so on).**
 
 ## 5. Typography
 
@@ -179,7 +179,7 @@ Keep shadcn (`resources/js/components/ui/*`). Do not hand-edit them for style; t
 - **Tables** (organizer events, applications): no zebra, 1px row dividers, row height 56px, header 14px/600 muted, right-align numbers. The row is a link to its record. On mobile, collapse to stacked rows.
 - **Alerts** (`SuccessAlert`): left 3px bar in the status color, text on `--success-surface`, dismissible. Flash text keeps the controller's wording.
 - **Empty states**: left-aligned, one sentence of what is missing, one action. See copy in 10.
-- **Header** (`site-header.tsx`): 64px, `--card` with bottom border. Logo left (the existing landscape logo, 40px high), links `Events`, `Applications` right-aligned beside the profile menu (16px/500) with a 2px pine underline on the current page, profile menu at the far right. Fix: header is currently not marking the current page.
+- **Header** (`site-header.tsx`): 64px, `--card` with bottom border. Logo left (the existing landscape logo, 40px high), links `Events`, `Applications` right-aligned beside the profile menu (16px/500) with a 2px pine underline on the current page, profile menu at the far right with a `Theme` radio group (Light, Dark, System; Sun, Moon, Monitor icons). The mobile menu has the same three options above `Log out`. Fix: header is currently not marking the current page.
 - **Missing-details checklist**: warning surface, list of missing items, each with an `Edit event` link. Same shape as today, token colors.
 - **Home poster** (home only): typographic event poster built in CSS, 14px radius, flat brand fill (Canopy, Tomato, Chalk, Marigold), headline in Bricolage, one data line in Hanken. See 9.
 

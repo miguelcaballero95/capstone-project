@@ -1,5 +1,18 @@
+import { Button } from '@/components/ui/button';
+import type { Appearance } from '@/hooks/use-appearance';
 import { Link } from '@inertiajs/react';
 import clsx from 'clsx';
+import { Monitor, Moon, Sun } from 'lucide-react';
+
+const appearanceOptions = [
+    { value: 'light', label: 'Light', Icon: Sun },
+    { value: 'dark', label: 'Dark', Icon: Moon },
+    { value: 'system', label: 'System', Icon: Monitor },
+] as const satisfies readonly {
+    value: Appearance;
+    label: string;
+    Icon: typeof Sun;
+}[];
 
 interface Props {
     paths: {
@@ -7,9 +20,16 @@ interface Props {
         label: string;
     }[];
     currentUrl: string;
+    appearance: Appearance;
+    onAppearanceChange: (appearance: Appearance) => void;
 }
 
-export const MobileMenu = ({ paths, currentUrl }: Props) => {
+export const MobileMenu = ({
+    paths,
+    currentUrl,
+    appearance,
+    onAppearanceChange,
+}: Props) => {
     return (
         <nav
             aria-label="Main"
@@ -35,6 +55,27 @@ export const MobileMenu = ({ paths, currentUrl }: Props) => {
                         </Link>
                     );
                 })}
+                <div
+                    role="group"
+                    aria-label="Theme"
+                    className="mt-2 flex gap-2 border-l-2 border-transparent pl-4"
+                >
+                    {appearanceOptions.map(({ value, label, Icon }) => (
+                        <Button
+                            key={value}
+                            type="button"
+                            variant={
+                                appearance === value ? 'secondary' : 'ghost'
+                            }
+                            aria-pressed={appearance === value}
+                            onClick={() => onAppearanceChange(value)}
+                            className="min-h-11 flex-1 cursor-pointer"
+                        >
+                            <Icon strokeWidth={1.5} />
+                            {label}
+                        </Button>
+                    ))}
+                </div>
                 <Link
                     href="/logout"
                     method="post"
