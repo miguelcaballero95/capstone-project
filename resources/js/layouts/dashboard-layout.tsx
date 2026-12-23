@@ -170,7 +170,7 @@ export default function DashboardLayout({ children }: PropsWithChildren) {
             </aside>
 
             <main className="min-w-0 flex-1 px-6 py-8 md:px-8 md:py-12">
-                <div className="max-w-300">{children}</div>
+                <div>{children}</div>
             </main>
         </div>
     );
