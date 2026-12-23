@@ -19,7 +19,7 @@ const Dot = () => (
     ></span>
 );
 
-export const OrganizerEventsTable = ({ events, pastEvents = false }: Props) => {
+export const EventsTable = ({ events, pastEvents = false }: Props) => {
     return (
         <div className="bg-card overflow-hidden rounded-lg border">
             <table className="w-full text-left text-sm">

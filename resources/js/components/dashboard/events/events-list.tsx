@@ -1,5 +1,5 @@
-import { EmptyEvents } from '@/components/events/empty-events';
-import { OrganizerEventsTable } from '@/components/events/organizer/events-table';
+import { EmptyEvents } from '@/components/dashboard/events/empty-events';
+import { EventsTable } from '@/components/dashboard/events/events-table';
 import type { EventPeriod, OrganizerEventSummary } from '@/types/event';
 import type { Paginated } from '@/types/pagination';
 
@@ -13,13 +13,11 @@ export const EventsList = ({ events, period, hasPastEvents }: Props) => {
     const isPast = period === 'past';
 
     if (events.total > 0) {
-        return (
-            <OrganizerEventsTable events={events.data} pastEvents={isPast} />
-        );
+        return <EventsTable events={events.data} pastEvents={isPast} />;
     }
 
     if (!isPast && !hasPastEvents) {
-        return <EmptyEvents isOrganizer={true} />;
+        return <EmptyEvents />;
     }
 
     return (

@@ -1,5 +1,5 @@
-import { EmptyEvents } from '@/components/events/empty-events';
-import { OrganizerEventsTable } from '@/components/events/organizer/events-table';
+import { EmptyEvents } from '@/components/dashboard/events/empty-events';
+import { EventsTable } from '@/components/dashboard/events/events-table';
 import { SuccessAlert } from '@/components/shared/alerts/success';
 import { buttonVariants } from '@/components/ui/button';
 import { create, past } from '@/routes/events';
@@ -35,9 +35,9 @@ export default function OrganizerEvents({ events, hasPastEvents }: Props) {
             </div>
             <SuccessAlert />
             {events.length === 0 ? (
-                <EmptyEvents isOrganizer={true} />
+                <EmptyEvents />
             ) : (
-                <OrganizerEventsTable events={events} />
+                <EventsTable events={events} />
             )}
         </div>
     );

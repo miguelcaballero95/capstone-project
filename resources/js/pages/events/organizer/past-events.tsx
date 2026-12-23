@@ -1,4 +1,4 @@
-import { OrganizerEventsTable } from '@/components/events/organizer/events-table';
+import { EventsTable } from '@/components/dashboard/events/events-table';
 import { buttonVariants } from '@/components/ui/button';
 import { OrganizerEventSummary } from '@/types/event';
 import { Head, Link } from '@inertiajs/react';
@@ -16,7 +16,7 @@ export default function PastEventsPage({ events }: Props) {
                     My past events
                 </h1>
             </div>
-            <OrganizerEventsTable events={events} pastEvents={true} />
+            <EventsTable events={events} pastEvents={true} />
             <div className="mt-8">
                 <Link
                     className={
