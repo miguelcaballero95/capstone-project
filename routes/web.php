@@ -2,6 +2,7 @@
 
 use App\EventCategory;
 use App\Http\Controllers\ApplicationController;
+use App\Http\Controllers\Dashboard\DashboardEventController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\NewPasswordController;
 use App\Http\Controllers\PasswordResetLinkController;
@@ -42,9 +43,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/dashboard', function() {
             return inertia('dashboard/index');
         });
-        Route::get('/dashboard/events', function() {
-            return inertia('dashboard/events/index');
-        });
+        Route::get('/dashboard/events', [DashboardEventController::class, 'index'])->name('dashboard.events.index');
     });
     // Profile
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
