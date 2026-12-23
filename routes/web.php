@@ -13,12 +13,12 @@ use App\OntarioCity;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
-Route::get('/', fn () => auth()->check()
-    ? redirect()->route('events.index')
-    : Inertia::render('home/index', [
+Route::get('/', function() {
+    return inertia('home/index', [
         'categories' => EventCategory::getArray(),
         'cities' => OntarioCity::getArray(),
-    ]))->name('home');
+    ]);
+})->name('home');
 
 Route::middleware('guest')->group(function () {
     // Login
@@ -37,6 +37,15 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [SessionController::class, 'destroy']);
+
+    Route::middleware('role:organizer')->group(function() {
+        Route::get('/dashboard', function() {
+            return inertia('dashboard/index');
+        });
+        Route::get('/dashboard/events', function() {
+            return inertia('dashboard/events/index');
+        });
+    });
     // Profile
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');

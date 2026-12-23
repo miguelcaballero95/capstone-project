@@ -2,6 +2,7 @@ import { createInertiaApp } from '@inertiajs/react';
 import AppLayout from './layouts/app-layout';
 import ApplicationsLayout from './layouts/applications-layout';
 import AuthLayout from './layouts/auth-layout';
+import DashboardLayout from './layouts/dashboard-layout';
 
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 
@@ -17,6 +18,10 @@ void createInertiaApp({
 
         if (name.startsWith('auth/')) {
             return AuthLayout;
+        }
+
+        if (name.startsWith('dashboard/')) {
+            return DashboardLayout;
         }
 
         if (name.startsWith('applications/')) {
