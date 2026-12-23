@@ -3,7 +3,6 @@
 namespace App\Http\Requests;
 
 use App\EventCategory;
-use App\Models\Event;
 use App\OntarioCity;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
@@ -11,11 +10,6 @@ use Illuminate\Validation\Rule;
 
 class StoreEventRequest extends FormRequest
 {
-    public function authorize(): bool
-    {
-        return $this->user()?->can('create', Event::class) ?? false;
-    }
-
     /**
      * @return array<string, ValidationRule|array<mixed>|string>
      */

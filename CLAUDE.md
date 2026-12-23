@@ -48,7 +48,7 @@ sail composer ci:check            # what CI runs: npm check + tsc + (pint + phps
 
 **Domain model:** `User` → hasMany `Event` (organizer) → hasMany `Stand` → hasMany `Application` (also belongsTo vendor `User`). Application `status` is a string; `pending` is the only editable/deletable state. `App\EventCategory` and `App\OntarioCity` are backed enums (live in `app/`, not `app/Enums`).
 
-**Authorization** is in `app/Policies` (`EventPolicy`, `ApplicationPolicy`), applied via `Gate::authorize(...)` in controllers and `->can(...)` on routes. Policies encode role + ownership + status rules; update them when adding actions.
+**Authorization** is in `app/Policies` (`EventPolicy`, `ApplicationPolicy`), applied via `Gate::authorize(...)` in controllers only, not `->can(...)` on routes or `authorize()` in form requests. Policies encode role + ownership + status rules; update them when adding actions.
 
 **Frontend layouts are chosen centrally** in `resources/js/app.tsx` by page-name prefix (`auth/` → AuthLayout, `applications/` → nested AppLayout + ApplicationsLayout, `home/index` → none, default AppLayout). Don't set layouts per page.
 

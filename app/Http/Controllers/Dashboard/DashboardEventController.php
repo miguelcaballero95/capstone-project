@@ -59,6 +59,8 @@ class DashboardEventController extends Controller
 
     public function store(StoreEventRequest $request): RedirectResponse
     {
+        Gate::authorize('create', Event::class);
+
         /** @var User $user */
         $user = $request->user();
         $validatedData = $request->validated();
