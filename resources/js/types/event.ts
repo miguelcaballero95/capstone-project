@@ -85,3 +85,5 @@ export type Application = {
         email: string;
     };
 };
+
+export type EventPeriod = 'upcoming' | 'past';
