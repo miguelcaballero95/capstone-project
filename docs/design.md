@@ -115,7 +115,7 @@ The dark set is also the app's dark mode (see 4.4), so every value above must wo
 - `--radius` (unchanged, 0.625rem) stays the single source for corner radius (see 7).
 
 ### 4.4 Dark-only pages and the app theme setting
-Home and `auth/*` are always dark. Implementation: `layouts/auth-layout.tsx` and the home page root wrap their content in an element with class `dark`. This works with the existing `@custom-variant dark (&:is(.dark *))`, so no page-level colors are hardcoded. App pages follow the user's theme setting: `Light`, `Dark` or `System` (default, follows the OS). It lives in `localStorage` under `appearance` (no database), is applied as the `dark` class on `<html>` by an inline script in `app.blade.php` before first paint, and is changed through `hooks/use-appearance.ts`. Home and `auth/*` stay dark whatever the setting is. **Rule: components never use raw hex or `slate-*`/`blue-*`/`emerald-*` Tailwind colors. Only token utilities (`bg-card`, `text-muted-foreground`, `text-success`, and so on).**
+Home and `auth/*` are always dark. Implementation: `layouts/auth-layout.tsx` and the home page root wrap their content in an element with class `dark`. This works with the existing `@custom-variant dark (&:is(.dark *))`, so no page-level colors are hardcoded. App pages follow the user's theme setting: `Light`, `Dark` or `System` (default, follows the OS). It lives in `localStorage` under `appearance` (no database), is applied as the `dark` class on `<html>` by an inline script in `app.blade.php` before first paint, and is changed through `hooks/use-appearance.ts` (the profile menu in the site header, or the `Dark mode` switch in the dashboard sidebar). Home and `auth/*` stay dark whatever the setting is. **Rule: components never use raw hex or `slate-*`/`blue-*`/`emerald-*` Tailwind colors. Only token utilities (`bg-card`, `text-muted-foreground`, `text-success`, and so on).**
 
 ## 5. Typography
 
@@ -259,6 +259,16 @@ Page titles are h1 Bricolage, with the primary action on the same row, right-ali
 
 ### Flash messages
 Keep the controller wording (`Event created successfully.`, `Application submitted successfully.`, ...). Button verbs match: the `Create event` button leads to `Event created successfully.`
+
+### Dashboard (organizers, `/dashboard/*`)
+Uses `layouts/dashboard-layout.tsx` instead of the site header. Colors are the `--sidebar*` tokens.
+- **Sidebar** (lg and up): 256px, full height, sticky, right border, no shadow. Logo, then `Dashboard`, `Events`, `Applications`. At the bottom: `Profile`, the `Dark mode` switch, `Log out` (destructive text). Items are 44px high with a Lucide icon and label. The current page has `--sidebar-accent` fill, a 2px primary left bar and `aria-current="page"`.
+- **Below lg**: 64px top bar with logo and menu button, which opens the same items above the content.
+- **Dark mode switch**: shows the theme in effect and saves `light` or `dark`. `System` is chosen from the site header menu. The switch is a pill, the one exception to section 7 besides status chips.
+- **Content**: fluid, max 1200px, left-aligned.
+- **Events** (`/dashboard/events`): `My events` with `Create event`, upcoming events in the organizer table, 10 per page. `Past events` (shown only if any exist) opens `?period=past` in the same layout.
+- **Pagination**: `1-10 of 24 events` on the left, outline `Previous` and `Next` buttons on the right. Unavailable directions are disabled. Hidden when there is one page.
+- **Empty states**: `You haven't listed an event yet.` + `Create event`, `You have no upcoming events.`, `You have no past events.`
 
 ## 12. Motion
 - Only response motion in the app: popover/dropdown open, accordion, button press (`translate-y-px`), focus ring. 150ms, ease-out.
