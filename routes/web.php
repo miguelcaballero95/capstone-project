@@ -2,6 +2,7 @@
 
 use App\EventCategory;
 use App\Http\Controllers\ApplicationController;
+use App\Http\Controllers\Dashboard\DashboardApplicationController;
 use App\Http\Controllers\Dashboard\DashboardEventController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\NewPasswordController;
@@ -44,6 +45,7 @@ Route::middleware('auth')->group(function () {
             return inertia('dashboard/index');
         });
         Route::get('/dashboard/events', [DashboardEventController::class, 'index'])->name('dashboard.events.index');
+        Route::get('/dashboard/applications', [DashboardApplicationController::class, 'index'])->name('dashboard.applications.index');
     });
     // Profile
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
