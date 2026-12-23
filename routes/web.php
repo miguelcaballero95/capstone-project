@@ -13,9 +13,8 @@ use App\Http\Controllers\SessionController;
 use App\Models\Event;
 use App\OntarioCity;
 use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
 
-Route::get('/', function() {
+Route::get('/', function () {
     return inertia('home/index', [
         'categories' => EventCategory::getArray(),
         'cities' => OntarioCity::getArray(),
@@ -40,11 +39,17 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [SessionController::class, 'destroy']);
 
-    Route::middleware('role:organizer')->group(function() {
-        Route::get('/dashboard', function() {
+    Route::middleware('role:organizer')->group(function () {
+        Route::get('/dashboard', function () {
             return inertia('dashboard/index');
         });
         Route::get('/dashboard/events', [DashboardEventController::class, 'index'])->name('dashboard.events.index');
+        Route::get('/dashboard/events/create', [DashboardEventController::class, 'create'])
+            ->can('create', Event::class)
+            ->name('dashboard.events.create');
+        Route::post('/dashboard/events', [DashboardEventController::class, 'store'])
+            ->can('create', Event::class)
+            ->name('dashboard.events.store');
         Route::get('/dashboard/applications', [DashboardApplicationController::class, 'index'])->name('dashboard.applications.index');
     });
     // Profile
@@ -55,14 +60,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/events/past', [EventController::class, 'past'])
         ->can('create', Event::class)
         ->name('events.past');
-    Route::get('/events/create', [EventController::class, 'create'])
-        ->can('create', Event::class)
-        ->name('events.create');
     Route::get('/events/{event}', [EventController::class, 'show'])
         ->name('events.show');
-    Route::post('/events', [EventController::class, 'store'])
-        ->can('create', Event::class)
-        ->name('events.store');
     Route::get('/events/{event}/edit', [EventController::class, 'edit'])
         ->name('events.edit');
     Route::patch('/events/{event}', [EventController::class, 'update'])

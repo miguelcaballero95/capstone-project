@@ -266,7 +266,8 @@ Uses `layouts/dashboard-layout.tsx` instead of the site header. Colors are the `
 - **Below lg**: 64px top bar with logo and menu button, which opens the same items above the content.
 - **Dark mode switch**: shows the theme in effect and saves `light` or `dark`. `System` is chosen from the site header menu. The switch is a pill, the one exception to section 7 besides status chips.
 - **Content**: fluid, max 1200px, left-aligned.
-- **Events** (`/dashboard/events`): `My events` with `Create event`, upcoming events in the organizer table, 10 per page. `Past events` (shown only if any exist) opens `?period=past` in the same layout.
+- **Events** (`/dashboard/events`): `My events` with `Create event`, upcoming events in the organizer table, 10 per page. Success messages show under the title. `Past events` (shown only if any exist) opens `?period=past` in the same layout.
+- **Create event** (`/dashboard/events/create`): title `Create event`, then the Event details, Images and Stands sections, each a bordered block. `Cancel` and `Create event` sit below, right-aligned. Both lead back to `/dashboard/events`.
 - **Pagination**: `1-10 of 24 events` on the left, outline `Previous` and `Next` buttons on the right. Unavailable directions are disabled. Hidden when there is one page.
 - **Empty states**: `You haven't listed an event yet.` + `Create event`, `You have no upcoming events.`, `You have no past events.`
 

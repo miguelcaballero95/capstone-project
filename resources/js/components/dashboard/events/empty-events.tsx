@@ -1,5 +1,5 @@
 import { buttonVariants } from '@/components/ui/button';
-import { create } from '@/routes/events';
+import { create } from '@/routes/dashboard/events';
 import { Link } from '@inertiajs/react';
 
 export const EmptyEvents = () => {

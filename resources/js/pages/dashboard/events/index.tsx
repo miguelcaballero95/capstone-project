@@ -1,5 +1,6 @@
 import { EventsHeader } from '@/components/dashboard/events/events-header';
 import { EventsList } from '@/components/dashboard/events/events-list';
+import { SuccessAlert } from '@/components/shared/alerts/success';
 import { Pagination } from '@/components/shared/pagination';
 import type { EventPeriod, OrganizerEventSummary } from '@/types/event';
 import type { Paginated } from '@/types/pagination';
@@ -26,6 +27,7 @@ export default function DashboardEventIndexPage({
                 period={period}
                 hasPastEvents={hasPastEvents}
             />
+            <SuccessAlert />
             <EventsList
                 events={events}
                 period={period}

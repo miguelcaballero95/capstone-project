@@ -1,6 +1,5 @@
 import { buttonVariants } from '@/components/ui/button';
-import { index } from '@/routes/dashboard/events';
-import { create } from '@/routes/events';
+import { create, index } from '@/routes/dashboard/events';
 import type { EventPeriod } from '@/types/event';
 import { Link } from '@inertiajs/react';
 

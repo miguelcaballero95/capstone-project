@@ -2,7 +2,8 @@ import { EmptyEvents } from '@/components/dashboard/events/empty-events';
 import { EventsTable } from '@/components/dashboard/events/events-table';
 import { SuccessAlert } from '@/components/shared/alerts/success';
 import { buttonVariants } from '@/components/ui/button';
-import { create, past } from '@/routes/events';
+import { create } from '@/routes/dashboard/events';
+import { past } from '@/routes/events';
 import { OrganizerEventSummary } from '@/types/event';
 import { Head, Link } from '@inertiajs/react';
 

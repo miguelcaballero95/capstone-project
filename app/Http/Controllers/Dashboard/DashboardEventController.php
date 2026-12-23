@@ -4,10 +4,15 @@ namespace App\Http\Controllers\Dashboard;
 
 use App\EventCategory;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\StoreEventRequest;
 use App\Models\Event;
 use App\Models\User;
 use App\OntarioCity;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
+use Inertia\Inertia;
 use Inertia\Response;
 
 class DashboardEventController extends Controller
@@ -40,6 +45,53 @@ class DashboardEventController extends Controller
             'period' => $isPast ? 'past' : 'upcoming',
             'hasPastEvents' => $user->events()->whereDate('end_date', '<', today())->exists(),
         ]);
+    }
+
+    public function create(): Response
+    {
+        Gate::authorize('create', Event::class);
+
+        return inertia('dashboard/events/create', [
+            'categories' => EventCategory::getArray(),
+            'cities' => OntarioCity::getArray(),
+        ]);
+    }
+
+    public function store(StoreEventRequest $request): RedirectResponse
+    {
+        /** @var User $user */
+        $user = $request->user();
+        $validatedData = $request->validated();
+
+        DB::transaction(function () use ($user, $validatedData) {
+            $event = $user->events()->create([
+                'name' => $validatedData['name'],
+                'location' => $validatedData['location'],
+                'city' => $validatedData['city'],
+                'start_date' => $validatedData['startDate'],
+                'end_date' => $validatedData['endDate'],
+                'category' => $validatedData['category'],
+                'description' => $validatedData['description'] ?? null,
+                'image_path' => $validatedData['featuredImage'] ?? null
+                    ? $validatedData['featuredImage']->store('events', 'public')
+                    : null,
+                'map_path' => $validatedData['mapImage'] ?? null
+                    ? $validatedData['mapImage']->store('events', 'public')
+                    : null,
+            ]);
+
+            $event->stands()->createMany(array_map(function ($stand) {
+                return [
+                    'label' => $stand['label'],
+                    'size' => $stand['size'] ?? null,
+                    'description' => $stand['description'] ?? null,
+                ];
+            }, $validatedData['stands'] ?? []));
+        });
+
+        Inertia::flash('success', 'Event created successfully.');
+
+        return redirect()->route('dashboard.events.index');
     }
 
     /**

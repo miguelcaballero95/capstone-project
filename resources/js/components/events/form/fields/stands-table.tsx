@@ -13,20 +13,18 @@ interface Props {
 export const StandsTable = ({ stands, errors, onEdit, onRemove }: Props) => {
     if (stands.length === 0) {
         return (
-            <div className="flex flex-col items-center gap-2 rounded-xl border-2 border-dashed border-slate-200 px-6 py-10 text-center text-slate-500">
+            <div className="text-muted-foreground flex flex-col items-center gap-2 rounded-xl border-2 border-dashed px-6 py-10 text-center">
                 <Store size={24} />
                 <p className="text-sm font-semibold">No stands yet</p>
-                <p className="text-xs text-slate-400">
-                    Stands you add will appear here.
-                </p>
+                <p className="text-xs">Stands you add will appear here.</p>
             </div>
         );
     }
 
     return (
-        <div className="overflow-x-auto rounded-xl border border-slate-200">
+        <div className="overflow-x-auto rounded-lg border">
             <table className="w-full text-left text-sm">
-                <thead className="bg-slate-50 text-xs font-semibold tracking-wide text-slate-500 uppercase">
+                <thead className="bg-muted text-muted-foreground font-semibold">
                     <tr>
                         <th className="px-4 py-3">Label</th>
                         <th className="px-4 py-3">Size</th>
@@ -36,7 +34,7 @@ export const StandsTable = ({ stands, errors, onEdit, onRemove }: Props) => {
                         </th>
                     </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200">
+                <tbody className="divide-border divide-y">
                     {stands.map((stand, index) => {
                         const fieldErrors = (
                             ['label', 'size', 'description'] as const
@@ -56,10 +54,10 @@ export const StandsTable = ({ stands, errors, onEdit, onRemove }: Props) => {
                                     <td className="px-4 py-3 font-semibold">
                                         {stand.label}
                                     </td>
-                                    <td className="px-4 py-3 text-slate-600">
+                                    <td className="text-muted-foreground px-4 py-3">
                                         {stand.size || '—'}
                                     </td>
-                                    <td className="px-4 py-3 text-slate-600">
+                                    <td className="text-muted-foreground px-4 py-3">
                                         {stand.description || '—'}
                                     </td>
                                     <td className="px-4 py-3">

@@ -203,7 +203,7 @@ it('redirects to create event page when clicking new event', function () {
 
     visit('/events')
         ->click('Create event')
-        ->assertPathIs('/events/create');
+        ->assertPathIs('/dashboard/events/create');
 });
 
 it('does not show new event button for vendors', function () {

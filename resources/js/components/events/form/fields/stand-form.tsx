@@ -27,14 +27,14 @@ export const StandForm = ({
     };
 
     return (
-        <div className="space-y-4 rounded-xl border border-slate-200 bg-slate-50 p-4">
+        <div className="bg-muted space-y-4 rounded-lg border p-4">
             <div className="grid gap-4 sm:grid-cols-2">
                 <Field>
                     <FieldLabel htmlFor="standLabel">Stand label</FieldLabel>
                     <Input
                         id="standLabel"
                         placeholder="A1"
-                        className="bg-white"
+                        className="bg-card"
                         value={draft.label}
                         onChange={(event) =>
                             onDraftChange('label', event.target.value)
@@ -47,7 +47,7 @@ export const StandForm = ({
                     <Input
                         id="standSize"
                         placeholder="10 x 10 ft"
-                        className="bg-white"
+                        className="bg-card"
                         value={draft.size}
                         onChange={(event) =>
                             onDraftChange('size', event.target.value)
@@ -63,7 +63,7 @@ export const StandForm = ({
                 <Textarea
                     id="standDescription"
                     placeholder="Corner spot near the main entrance, power available"
-                    className="bg-white"
+                    className="bg-card"
                     value={draft.description}
                     onChange={(event) =>
                         onDraftChange('description', event.target.value)
