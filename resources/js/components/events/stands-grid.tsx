@@ -1,21 +1,12 @@
-import { index } from '@/actions/App/Http/Controllers/ApplicationController';
 import { Stand } from '@/types/event';
-import { Link } from '@inertiajs/react';
-import {
-    ChevronRight,
-    CircleCheck,
-    FileText,
-    Ruler,
-    Store,
-} from 'lucide-react';
+import { CircleCheck, Ruler, Store } from 'lucide-react';
 import { buttonVariants } from '../ui/button';
 
 type Props = {
     stands: Stand[];
-    isOrganizer?: boolean;
 };
 
-export const StandsGrid = ({ stands, isOrganizer = false }: Props) => {
+export const StandsGrid = ({ stands }: Props) => {
     return (
         <section className="space-y-4">
             <div className="flex items-center gap-3">
@@ -67,54 +58,28 @@ export const StandsGrid = ({ stands, isOrganizer = false }: Props) => {
                                             Stand occupied
                                         </p>
                                         <p className="text-sm text-emerald-800">
-                                            {isOrganizer
-                                                ? 'One application has been approved for this stand.'
-                                                : 'This stand has been taken and is no longer available.'}
+                                            This stand has been taken and is no
+                                            longer available.
                                         </p>
                                     </div>
                                 </div>
                             )}
-                            {isOrganizer &&
-                                stand.applications.approved === 0 &&
-                                stand.applications.pending > 0 && (
-                                    <div className="mt-4 flex items-center justify-between gap-3 rounded-xl bg-blue-50 p-3 ring-1 ring-blue-200 ring-inset">
-                                        <p className="flex items-center gap-2 text-sm font-semibold text-slate-950">
-                                            <FileText
-                                                className="size-4 text-blue-700"
-                                                aria-hidden="true"
-                                            />
-                                            Applications (
-                                            {stand.applications.pending})
-                                        </p>
-                                        <Link
-                                            href={index()}
-                                            className="inline-flex items-center gap-1 rounded-md text-sm font-semibold text-blue-700 hover:text-blue-800 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
-                                        >
-                                            Review
-                                            <ChevronRight
-                                                className="size-4"
-                                                aria-hidden="true"
-                                            />
-                                        </Link>
-                                    </div>
-                                )}
-                            {!isOrganizer &&
-                                stand.applications.approved === 0 && (
-                                    <div className="mt-4 flex flex-col gap-2 border-t border-slate-100 pt-4">
-                                        <p className="text-sm text-slate-600">
-                                            Interested in this stand? Send your
-                                            application.
-                                        </p>
-                                        <a
-                                            href={`/applications/create?stand_id=${stand.id}`}
-                                            className={buttonVariants({
-                                                size: 'sm',
-                                            })}
-                                        >
-                                            Apply for this stand
-                                        </a>
-                                    </div>
-                                )}
+                            {stand.applications.approved === 0 && (
+                                <div className="mt-4 flex flex-col gap-2 border-t border-slate-100 pt-4">
+                                    <p className="text-sm text-slate-600">
+                                        Interested in this stand? Send your
+                                        application.
+                                    </p>
+                                    <a
+                                        href={`/applications/create?stand_id=${stand.id}`}
+                                        className={buttonVariants({
+                                            size: 'sm',
+                                        })}
+                                    >
+                                        Apply for this stand
+                                    </a>
+                                </div>
+                            )}
                         </li>
                     ))}
                 </ul>

@@ -10,9 +10,9 @@ it('loads the event show page as organizer', function () {
     $this->actingAs($user);
     $event = createEventTest($user);
 
-    visit("/events/{$event->id}")
+    visit("/dashboard/events/{$event->id}")
         ->assertSee($event->name)
-        ->assertPathIs("/events/{$event->id}");
+        ->assertPathIs("/dashboard/events/{$event->id}");
 
 });
 
@@ -59,7 +59,7 @@ it('loads the event details', function () {
     $city = OntarioCity::tryFrom($event->city)?->label() ?? $event->city;
     $category = EventCategory::tryFrom($event->category)?->label() ?? $event->category;
 
-    visit("/events/{$event->id}")
+    visit("/dashboard/events/{$event->id}")
         ->assertSee($event->name)
         ->assertSee($event->description)
         ->assertSee($event->location)
@@ -67,7 +67,7 @@ it('loads the event details', function () {
         ->assertSee($category)
         ->assertSee(date('M j, Y', strtotime($event->start_date)))
         ->assertSee(date('M j, Y', strtotime($event->end_date)))
-        ->assertPathIs("/events/{$event->id}");
+        ->assertPathIs("/dashboard/events/{$event->id}");
 
 });
 
@@ -77,9 +77,9 @@ it('shows missing details message when event is incomplete for organizer', funct
     $this->actingAs($user);
     $event = createEventTest($user);
 
-    visit("/events/{$event->id}")
+    visit("/dashboard/events/{$event->id}")
         ->assertSee('Finish setting up your event')
-        ->assertPathIs("/events/{$event->id}");
+        ->assertPathIs("/dashboard/events/{$event->id}");
 });
 
 it('does not show missing details message when event is complete for organizer', function () {
@@ -88,9 +88,9 @@ it('does not show missing details message when event is complete for organizer',
     $this->actingAs($user);
     $event = createCompleteEventTest($user);
 
-    visit("/events/{$event->id}")
+    visit("/dashboard/events/{$event->id}")
         ->assertDontSee('Finish setting up your event')
-        ->assertPathIs("/events/{$event->id}");
+        ->assertPathIs("/dashboard/events/{$event->id}");
 
 });
 
@@ -112,10 +112,10 @@ it('shows edit icon when user is organizer', function () {
     $this->actingAs($user);
     $event = createEventTest($user);
 
-    visit("/events/{$event->id}")
+    visit("/dashboard/events/{$event->id}")
         ->assertSee('Edit event')
-        ->assertPathIs("/events/{$event->id}")
-        ->click('Edit event')
+        ->assertPathIs("/dashboard/events/{$event->id}")
+        ->click('@event-edit-button')
         ->assertPathIs("/dashboard/events/{$event->id}/edit");
 });
 
@@ -143,10 +143,10 @@ it('shows review text for organizers when a stand has applications', function ()
 
     $this->actingAs($organizer);
 
-    visit("/events/{$event->id}")
+    visit("/dashboard/events/{$event->id}")
         ->assertSee('Review')
-        ->assertPathIs("/events/{$event->id}")
-        ->click('Review')
+        ->assertPathIs("/dashboard/events/{$event->id}")
+        ->click('@stand-review-link')
         ->assertPathIs('/applications');
 });
 
@@ -169,10 +169,10 @@ it('does not show apply button for organizers', function () {
 
     $this->actingAs($organizer);
 
-    visit("/events/{$event->id}")
+    visit("/dashboard/events/{$event->id}")
         ->assertDontSee('Interested in this stand?')
         ->assertDontSee('Apply for this stand')
-        ->assertPathIs("/events/{$event->id}");
+        ->assertPathIs("/dashboard/events/{$event->id}");
 });
 
 it('redirects to application create page when vendor clicks apply button', function () {
@@ -206,7 +206,7 @@ it('hides edit button for organizers when the event is past', function () {
     $this->actingAs($organizer);
     $event = createEventTest($organizer, true);
 
-    visit("/events/{$event->id}")
+    visit("/dashboard/events/{$event->id}")
         ->assertDontSee('Edit event')
-        ->assertPathIs("/events/{$event->id}");
+        ->assertPathIs("/dashboard/events/{$event->id}");
 });

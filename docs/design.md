@@ -174,7 +174,7 @@ Keep shadcn (`resources/js/components/ui/*`). Do not hand-edit them for style; t
 - **Button**: default = primary (tomato on dark pages, pine on light), 44px high on forms, 36px in tables. Secondary = `--secondary` fill. Destructive = outline in `--destructive`, filled only in the final confirm step. Label is a verb: `Create account`, `Log in`, `Send reset link`, `Create event`, `Save changes`, `Apply for this stand`, `Approve`, `Reject`, `Delete event`. **No trailing arrows.** Replaces the `.btn-primary` class in `app.css`, which should be removed.
 - **Input, Textarea, Select, Calendar**: 8px radius (`rounded-md`), `--input` border, label above, helper text 14px muted, error text 14px `--destructive` with an icon. Focus: 2px `--ring` outline with 2px offset.
 - **Status chip** (`application-status.tsx`): pill, 12px/500, dot + text. Pending = warning tokens, Approved = success tokens, Rejected = destructive tokens. Text is always shown.
-- **Stand card**: title (h3) with size on the right in muted text with `tabular-nums`, description, then one state row. States: *Open* (organizer: pending count + `Review`, vendor: `Apply for this stand`), *Taken* (approved vendor exists; label `Taken`, muted card, no apply button). No icons inside chips beyond the status dot.
+- **Stand card**: title (h3) with size on the right in muted text with `tabular-nums`, description, then one state row. Organizers see stands as a table instead (see Dashboard). States: *Open* (`Apply for this stand`), *Taken* (approved vendor exists; label `Taken`, muted card, no apply button). No icons inside chips beyond the status dot.
 - **Event card** (vendor browse): 16:10 image (placeholder = flat `--muted` with the event's category in text, not an icon), name (h3), dates + city on one line with a comma, category as plain muted text, no hover lift. The whole card is one link.
 - **Tables** (organizer events, applications): no zebra, 1px row dividers, row height 56px, header 14px/600 muted, right-align numbers. The row is a link to its record. On mobile, collapse to stacked rows.
 - **Alerts** (`SuccessAlert`): left 3px bar in the status color, text on `--success-surface`, dismissible. Flash text keeps the controller's wording.
@@ -241,7 +241,7 @@ Page titles are h1 Bricolage, with the primary action on the same row, right-ali
 |---|---|---|---|
 | Events (organizer) | `My events` | `Create event` | Table: name, dates, city, stands, setup state. Link `Past events` shown only if any exist. |
 | Events (vendor) | `Upcoming events` | none | Filter bar: search, category, city. Result count under the bar. |
-| Event | event name | organizer: `Edit event` | Sidebar: image, dates, address, city, category, organizer, venue map image. Content: setup checklist (organizer), stand list. |
+| Event (vendor) | event name | none | Sidebar: image, dates, address, city, category, organizer, venue map image. Content: stand list. Organizers have their own page under Dashboard. |
 | Create / edit event | `Create event` / `Edit event` | `Create event` / `Save changes` | Sections: Event details, Images, Stands. Each section is one bordered block with a short description. |
 | Delete event | `Delete {name}?` | `Delete event` | States exactly: `This also deletes N stands and N applications.` Secondary `Cancel`. |
 | Applications | organizer: `Applications` / vendor: `My applications` | none | Status filter, table. |
@@ -268,6 +268,7 @@ Uses `layouts/dashboard-layout.tsx` instead of the site header. Colors are the `
 - **Content**: fluid, max 1200px, left-aligned.
 - **Events** (`/dashboard/events`): `My events` with `Create event`, upcoming events in the organizer table, 10 per page. Success messages show under the title. `Past events` (shown only if any exist) opens `?period=past` in the same layout.
 - **Create event** (`/dashboard/events/create`): title `Create event`, then the Event details, Images and Stands sections, each a bordered block. `Cancel` and `Create event` sit below, right-aligned. Both lead back to `/dashboard/events`.
+- **Event** (`/dashboard/events/{event}`): main column plus a 320px panel on the right from xl, stacked below otherwise. Main: back link, event name with `Edit event`, setup checklist, stands table (stand, size, status `Open` or `Taken`, pending count, `Review`) with a one-line summary, description. Stands waiting for a decision come first. Panel: image, dates, address, city, category, venue map image. Past events hide `Edit event` and the checklist.
 - **Edit event** (`/dashboard/events/{event}/edit`): title `Edit event` with a `Delete event` button on the same row, then the same three sections as Create event, prefilled. `Cancel` and `Save changes` sit below, right-aligned. Saving stays on the page and shows the success message under the title; `Cancel` leads to `/dashboard/events`.
 - **Pagination**: `1-10 of 24 events` on the left, outline `Previous` and `Next` buttons on the right. Unavailable directions are disabled. Hidden when there is one page.
 - **Empty states**: `You haven't listed an event yet.` + `Create event`, `You have no upcoming events.`, `You have no past events.`

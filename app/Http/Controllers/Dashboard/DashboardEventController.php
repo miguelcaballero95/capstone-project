@@ -7,11 +7,13 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreEventRequest;
 use App\Http\Requests\UpdateEventRequest;
 use App\Models\Event;
+use App\Models\Stand;
 use App\Models\User;
 use App\OntarioCity;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
@@ -97,6 +99,45 @@ class DashboardEventController extends Controller
         Inertia::flash('success', 'Event created successfully.');
 
         return redirect()->route('dashboard.events.index');
+    }
+
+    public function show(Event $event): Response
+    {
+        Gate::authorize('view', $event);
+
+        $stands = $event->stands()
+            ->withCount([
+                'applications as pending_count' => fn ($query) => $query->where('status', 'pending'),
+                'applications as approved_count' => fn ($query) => $query->where('status', 'approved'),
+            ])
+            ->orderBy('id')
+            ->get()
+            ->map(fn (Stand $stand) => [
+                'id' => (int) $stand->getKey(),
+                'label' => (string) $stand->getAttribute('label'),
+                'size' => $stand->getAttribute('size'),
+                'description' => $stand->getAttribute('description'),
+                'is_taken' => (int) $stand->getAttribute('approved_count') > 0,
+                'pending_count' => (int) $stand->getAttribute('pending_count'),
+            ])
+            // Stands waiting for a decision come first, then other open stands, then taken ones.
+            ->sortBy(fn (array $stand) => $stand['is_taken'] ? 2 : ($stand['pending_count'] > 0 ? 0 : 1))
+            ->values();
+
+        $imagePath = $event->getAttribute('image_path');
+        $mapPath = $event->getAttribute('map_path');
+
+        return inertia('dashboard/events/show', [
+            'event' => [
+                ...$this->row($event->loadCount('stands')),
+                'description' => $event->getAttribute('description'),
+                'location' => $event->getAttribute('location'),
+                'image_path' => $imagePath ? "/storage/$imagePath" : null,
+                'map_path' => $mapPath ? "/storage/$mapPath" : null,
+                'is_past' => Carbon::parse((string) $event->getAttribute('end_date'))->lt(today()),
+                'stands' => $stands,
+            ],
+        ]);
     }
 
     public function edit(Event $event): Response

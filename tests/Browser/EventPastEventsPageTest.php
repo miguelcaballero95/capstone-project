@@ -121,7 +121,7 @@ it('redirects to view event page when clicking an event row', function () {
 
     visit('/events/past')
         ->click('@event-link')
-        ->assertPathIs("/events/{$event->id}");
+        ->assertPathIs("/dashboard/events/{$event->id}");
 });
 
 it('redirects to view event page when clicking name of event', function () {
@@ -132,5 +132,5 @@ it('redirects to view event page when clicking name of event', function () {
 
     visit('/events/past')
         ->click($event->name)
-        ->assertPathIs("/events/{$event->id}");
+        ->assertPathIs("/dashboard/events/{$event->id}");
 });

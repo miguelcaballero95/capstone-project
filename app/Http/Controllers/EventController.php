@@ -71,12 +71,15 @@ class EventController extends Controller
         ]);
     }
 
-    public function show(Event $event): Response
+    public function show(Request $request, Event $event): Response|RedirectResponse
     {
         Gate::authorize('view', $event);
 
+        if ($request->user()?->role === 'organizer') {
+            return redirect()->route('dashboard.events.show', $event);
+        }
+
         $mapImage = $event->map_path ? "/storage/$event->map_path" : null;
-        $isPastEvent = $event->end_date < now();
 
         $event = [
             ...$this->mapEventSummary($event->toArray()),
@@ -87,7 +90,6 @@ class EventController extends Controller
                 'business_name' => $event->user->business_name,
                 'email' => $event->user->email,
             ],
-            'isPastEvent' => $isPastEvent,
             'stands' => $event->stands->map(function ($stand) {
                 $stand->load('applications');
 

@@ -47,6 +47,8 @@ Route::middleware('auth')->group(function () {
             ->name('dashboard.events.create');
         Route::post('/dashboard/events', [DashboardEventController::class, 'store'])
             ->name('dashboard.events.store');
+        Route::get('/dashboard/events/{event}', [DashboardEventController::class, 'show'])
+            ->name('dashboard.events.show');
         Route::get('/dashboard/events/{event}/edit', [DashboardEventController::class, 'edit'])
             ->name('dashboard.events.edit');
         Route::patch('/dashboard/events/{event}', [DashboardEventController::class, 'update'])

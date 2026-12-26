@@ -23,7 +23,6 @@ export type EventDetails = EventSummary & {
     location?: string;
     map_path?: string;
     stands?: Stand[];
-    isPastEvent: boolean;
 };
 
 export type Category = {
@@ -87,3 +86,26 @@ export type Application = {
 };
 
 export type EventPeriod = 'upcoming' | 'past';
+
+export type DashboardStand = {
+    id: number;
+    label: string;
+    size: string | null;
+    description: string | null;
+    is_taken: boolean;
+    pending_count: number;
+};
+
+export type DashboardEvent = {
+    id: number;
+    name: string;
+    dates: string;
+    city: string;
+    category: string;
+    description: string | null;
+    location: string | null;
+    image_path: string | null;
+    map_path: string | null;
+    is_past: boolean;
+    stands: DashboardStand[];
+};

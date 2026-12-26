@@ -1,6 +1,5 @@
 import { buttonVariants } from '@/components/ui/button';
-import { edit } from '@/routes/dashboard/events';
-import { show } from '@/routes/events';
+import { edit, show } from '@/routes/dashboard/events';
 import { OrganizerEventSummary } from '@/types/event';
 import { Link } from '@inertiajs/react';
 import { Pencil } from 'lucide-react';

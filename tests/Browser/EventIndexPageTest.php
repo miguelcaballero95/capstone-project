@@ -235,7 +235,7 @@ it('redirects to view event page when clicking name of event', function () {
 
     visit('/events')
         ->click($event->name)
-        ->assertPathIs("/events/{$event->id}");
+        ->assertPathIs("/dashboard/events/{$event->id}");
 });
 
 it('shows the filters form for vendors', function () {
