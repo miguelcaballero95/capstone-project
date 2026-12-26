@@ -268,6 +268,7 @@ Uses `layouts/dashboard-layout.tsx` instead of the site header. Colors are the `
 - **Content**: fluid, max 1200px, left-aligned.
 - **Events** (`/dashboard/events`): `My events` with `Create event`, upcoming events in the organizer table, 10 per page. Success messages show under the title. `Past events` (shown only if any exist) opens `?period=past` in the same layout.
 - **Create event** (`/dashboard/events/create`): title `Create event`, then the Event details, Images and Stands sections, each a bordered block. `Cancel` and `Create event` sit below, right-aligned. Both lead back to `/dashboard/events`.
+- **Edit event** (`/dashboard/events/{event}/edit`): title `Edit event` with a `Delete event` button on the same row, then the same three sections as Create event, prefilled. `Cancel` and `Save changes` sit below, right-aligned. Saving stays on the page and shows the success message under the title; `Cancel` leads to `/dashboard/events`.
 - **Pagination**: `1-10 of 24 events` on the left, outline `Previous` and `Next` buttons on the right. Unavailable directions are disabled. Hidden when there is one page.
 - **Empty states**: `You haven't listed an event yet.` + `Create event`, `You have no upcoming events.`, `You have no past events.`
 

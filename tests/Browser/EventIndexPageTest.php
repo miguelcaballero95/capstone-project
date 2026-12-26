@@ -224,7 +224,7 @@ it('redirects to edit event page when clicking edit event', function () {
 
     visit('/events')
         ->click('@event-edit-link')
-        ->assertPathIs("/events/{$event->id}/edit");
+        ->assertPathIs("/dashboard/events/{$event->id}/edit");
 });
 
 it('redirects to view event page when clicking name of event', function () {

@@ -1,4 +1,5 @@
-import { destroy, edit } from '@/actions/App/Http/Controllers/EventController';
+import { edit } from '@/actions/App/Http/Controllers/Dashboard/DashboardEventController';
+import { destroy } from '@/actions/App/Http/Controllers/EventController';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Form, Head, Link } from '@inertiajs/react';
 import { Trash } from 'lucide-react';

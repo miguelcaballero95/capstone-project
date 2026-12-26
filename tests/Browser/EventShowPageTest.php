@@ -116,7 +116,7 @@ it('shows edit icon when user is organizer', function () {
         ->assertSee('Edit event')
         ->assertPathIs("/events/{$event->id}")
         ->click('Edit event')
-        ->assertPathIs("/events/{$event->id}/edit");
+        ->assertPathIs("/dashboard/events/{$event->id}/edit");
 });
 
 it('does not show edit icon when user is vendor', function () {

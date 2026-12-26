@@ -66,7 +66,7 @@ it('redirects to event edit when clicking cancel', function () {
     $this->actingAs($organizer);
     visit((route('events.delete', ['event' => $event->id])))
         ->click('@cancel-event-button')
-        ->assertPathIs("/events/{$event->id}/edit");
+        ->assertPathIs("/dashboard/events/{$event->id}/edit");
 });
 
 it('deletes the event when clicking delete', function () {

@@ -5,13 +5,16 @@ namespace App\Http\Controllers\Dashboard;
 use App\EventCategory;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreEventRequest;
+use App\Http\Requests\UpdateEventRequest;
 use App\Models\Event;
 use App\Models\User;
 use App\OntarioCity;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -94,6 +97,112 @@ class DashboardEventController extends Controller
         Inertia::flash('success', 'Event created successfully.');
 
         return redirect()->route('dashboard.events.index');
+    }
+
+    public function edit(Event $event): Response
+    {
+        Gate::authorize('update', $event);
+
+        return inertia('dashboard/events/edit', [
+            'event' => [
+                'id' => $event->id,
+                'name' => $event->name,
+                'location' => $event->location,
+                'city' => $event->city,
+                'start_date' => $event->start_date,
+                'end_date' => $event->end_date,
+                'description' => $event->description,
+                'image_path' => $event->image_path,
+                'map_path' => $event->map_path,
+                'category' => $event->category,
+                'stands' => $event->stands->map(function ($stand) {
+                    return [
+                        'id' => $stand->id,
+                        'label' => $stand->label,
+                        'size' => $stand->size,
+                        'description' => $stand->description,
+                    ];
+                })->toArray(),
+            ],
+            'categories' => EventCategory::getArray(),
+            'cities' => OntarioCity::getArray(),
+        ]);
+    }
+
+    public function update(UpdateEventRequest $request, Event $event): RedirectResponse
+    {
+        Gate::authorize('update', $event);
+
+        $validatedData = $request->validated();
+
+        $prevFeaturedImagePath = $event->image_path;
+        $prevMapImagePath = $event->map_path;
+
+        DB::transaction(function () use ($event, $request, $validatedData, $prevFeaturedImagePath, $prevMapImagePath) {
+            $event->update([
+                'name' => $validatedData['name'],
+                'location' => $validatedData['location'],
+                'start_date' => $validatedData['startDate'],
+                'end_date' => $validatedData['endDate'],
+                'description' => $validatedData['description'] ?? null,
+                'city' => $validatedData['city'],
+                'category' => $validatedData['category'],
+                'image_path' => $this->resolveImagePath(
+                    $request->file('featuredImage'),
+                    $request->boolean('removeFeaturedImage'),
+                    $prevFeaturedImagePath,
+                ),
+                'map_path' => $this->resolveImagePath(
+                    $request->file('mapImage'),
+                    $request->boolean('removeMapImage'),
+                    $prevMapImagePath,
+                ),
+            ]);
+
+            $stands = $validatedData['stands'] ?? [];
+            $keptIds = array_filter(array_column($stands, 'id'));
+
+            $event->stands()->whereNotIn('id', $keptIds)->delete();
+
+            foreach ($stands as $stand) {
+                $attributes = [
+                    'label' => $stand['label'],
+                    'size' => $stand['size'] ?? null,
+                    'description' => $stand['description'] ?? null,
+                ];
+
+                if (! empty($stand['id'])) {
+                    $event->stands()->whereKey($stand['id'])->update($attributes);
+
+                    continue;
+                }
+
+                $event->stands()->create($attributes);
+            }
+        });
+
+        $this->deleteReplacedImage($prevFeaturedImagePath, $event->image_path);
+        $this->deleteReplacedImage($prevMapImagePath, $event->map_path);
+
+        Inertia::flash('success', 'Event updated successfully.');
+
+        return redirect()->route('dashboard.events.edit', ['event' => $event->id]);
+    }
+
+    private function resolveImagePath(?UploadedFile $file, bool $remove, ?string $currentPath): string|null|false
+    {
+        if ($file) {
+            return $file->store('events', 'public');
+        }
+
+        return $remove ? null : $currentPath;
+    }
+
+    private function deleteReplacedImage(?string $previousPath, ?string $newPath): void
+    {
+        if ($previousPath && $previousPath !== $newPath) {
+            Storage::disk('public')->delete($previousPath);
+        }
     }
 
     /**

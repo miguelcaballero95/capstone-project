@@ -47,6 +47,10 @@ Route::middleware('auth')->group(function () {
             ->name('dashboard.events.create');
         Route::post('/dashboard/events', [DashboardEventController::class, 'store'])
             ->name('dashboard.events.store');
+        Route::get('/dashboard/events/{event}/edit', [DashboardEventController::class, 'edit'])
+            ->name('dashboard.events.edit');
+        Route::patch('/dashboard/events/{event}', [DashboardEventController::class, 'update'])
+            ->name('dashboard.events.update');
         Route::get('/dashboard/applications', [DashboardApplicationController::class, 'index'])->name('dashboard.applications.index');
     });
     // Profile
@@ -58,10 +62,6 @@ Route::middleware('auth')->group(function () {
         ->name('events.past');
     Route::get('/events/{event}', [EventController::class, 'show'])
         ->name('events.show');
-    Route::get('/events/{event}/edit', [EventController::class, 'edit'])
-        ->name('events.edit');
-    Route::patch('/events/{event}', [EventController::class, 'update'])
-        ->name('events.update');
     Route::get('/events/{event}/delete', [EventController::class, 'delete'])
         ->name('events.delete');
     Route::delete('/events/{event}', [EventController::class, 'destroy'])

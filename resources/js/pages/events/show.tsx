@@ -2,6 +2,7 @@ import { EventSidebar } from '@/components/events/event-sidebar';
 import { MissingDetails } from '@/components/events/organizer/missing-details';
 import { StandsGrid } from '@/components/events/stands-grid';
 import { buttonVariants } from '@/components/ui/button';
+import { edit } from '@/routes/dashboard/events';
 import type { EventDetails } from '@/types/event';
 import { Head, Link, usePage } from '@inertiajs/react';
 import { ArrowLeft, Pencil } from 'lucide-react';
@@ -36,7 +37,7 @@ export default function EventShowPage({ event }: Props) {
                     </h1>
                     {isOrganizer && !event.isPastEvent && (
                         <Link
-                            href={`/events/${event.id}/edit`}
+                            href={edit(event.id)}
                             className={
                                 buttonVariants({
                                     variant: 'secondary',

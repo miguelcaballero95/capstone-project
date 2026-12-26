@@ -9,9 +9,10 @@ it('loads the edit event page for the organizer', function () {
     $event = createCompleteEventTest($organizer);
     $this->actingAs($organizer);
 
-    visit("/events/{$event->id}/edit")
-        ->assertPathIs("/events/{$event->id}/edit")
-        ->assertSee('Edit Event');
+    visit("/dashboard/events/{$event->id}/edit")
+        ->assertPathIs("/dashboard/events/{$event->id}/edit")
+        ->assertSee('Edit event')
+        ->assertNoJavaScriptErrors();
 });
 
 it('forbids a vendor to edit an event', function () {
@@ -19,7 +20,7 @@ it('forbids a vendor to edit an event', function () {
     $event = createCompleteEventTest($organizer);
     $this->actingAs(User::factory()->vendor()->create());
 
-    visit("/events/{$event->id}/edit")
+    visit("/dashboard/events/{$event->id}/edit")
         ->assertSee('403');
 });
 
@@ -31,14 +32,14 @@ it('forbids an organizer from editing another organizer event', function () {
 
     $this->actingAs($organizer);
 
-    visit("/events/{$event2->id}/edit")
+    visit("/dashboard/events/{$event2->id}/edit")
         ->assertSee('403');
 });
 
 it('redirects guests to the login page', function () {
     $organizer = User::factory()->organizer()->create();
     $event = createCompleteEventTest($organizer);
-    visit("/events/{$event->id}/edit")
+    visit("/dashboard/events/{$event->id}/edit")
         ->assertPathIs('/login');
 });
 
@@ -47,7 +48,7 @@ it('shows a 404 for an event that does not exist', function () {
     createCompleteEventTest($organizer);
     $this->actingAs($organizer);
 
-    visit('/events/999999/edit')
+    visit('/dashboard/events/999999/edit')
         ->assertSee('404');
 });
 
@@ -58,8 +59,8 @@ it('shows the edit form prefilled with the event data', function () {
     $categoryLabel = EventCategory::from($event->category)->label();
     $cityLabel = OntarioCity::from($event->city)->label();
 
-    $page = visit("/events/{$event->id}/edit")
-        ->assertPathIs("/events/{$event->id}/edit")
+    $page = visit("/dashboard/events/{$event->id}/edit")
+        ->assertPathIs("/dashboard/events/{$event->id}/edit")
         ->assertValue('name', $event->name)
         ->assertValue('location', $event->location)
         ->assertValue('description', $event->description)
@@ -81,12 +82,12 @@ it('allows an organizer to update the event details', function () {
     $event = createCompleteEventTest($organizer);
     $this->actingAs($organizer);
 
-    visit("/events/{$event->id}/edit")
+    visit("/dashboard/events/{$event->id}/edit")
         ->fill('name', 'Updated Festival')
         ->fill('location', 'Gage Park, Hamilton')
         ->fill('description', 'Updated description')
         ->click('@edit-event')
-        ->assertPathIs("/events/{$event->id}/edit")
+        ->assertPathIs("/dashboard/events/{$event->id}/edit")
         ->assertSee('Event updated successfully.');
 
 });
@@ -101,7 +102,7 @@ it('allows an organizer to change the date of a single day event', function () {
 
     $newDate = now()->format('n/j/Y');
 
-    visit("/events/{$event->id}/edit")
+    visit("/dashboard/events/{$event->id}/edit")
         ->click('#startDate')
         ->click("[data-day=\"{$newDate}\"]")
         ->click('#startDate')
@@ -114,11 +115,11 @@ it('shows validation errors when required fields are cleared', function () {
     $event = createCompleteEventTest($organizer);
     $this->actingAs($organizer);
 
-    visit("/events/{$event->id}/edit")
+    visit("/dashboard/events/{$event->id}/edit")
         ->fill('name', '')
         ->fill('location', '')
         ->click('@edit-event')
-        ->assertPathIs("/events/{$event->id}/edit")
+        ->assertPathIs("/dashboard/events/{$event->id}/edit")
         ->assertSee('The name field is required.')
         ->assertSee('The location field is required.');
 });
@@ -128,7 +129,7 @@ it('shows a validation error when the name is too long', function () {
     $event = createCompleteEventTest($organizer);
     $this->actingAs($organizer);
 
-    visit("/events/{$event->id}/edit")
+    visit("/dashboard/events/{$event->id}/edit")
         ->fill('name', str_repeat('N', 256))
         ->click('@edit-event')
         ->assertSee('The name field must not be greater than 255 characters.');
@@ -142,7 +143,7 @@ it('shows a validation error when the end date is before the start date', functi
 
     $endDate = now()->addDays(1)->format('n/j/Y');
 
-    visit("/events/{$event->id}/edit")
+    visit("/dashboard/events/{$event->id}/edit")
         ->click('#endDate')
         ->click("[data-day=\"{$endDate}\"]")
         ->click('@edit-event')
@@ -156,7 +157,7 @@ it('adds a new stand while keeping the existing one', function () {
 
     $existingStand = $event->stands()->create(['label' => 'A1', 'size' => '10 x 10 ft']);
 
-    visit("/events/{$event->id}/edit")
+    visit("/dashboard/events/{$event->id}/edit")
         ->fill('#standLabel', 'B2')
         ->fill('#standSize', '10 x 20 ft')
         ->fill('#standDescription', 'Large stand near the main stage')
@@ -174,7 +175,7 @@ it('updates an existing stand', function () {
 
     $stand = $event->stands()->create(['label' => 'A1', 'size' => '10 x 10 ft']);
 
-    visit("/events/{$event->id}/edit")
+    visit("/dashboard/events/{$event->id}/edit")
         ->click('button[aria-label="Edit stand A1"]')
         ->fill('#standLabel', 'A2')
         ->fill('#standSize', '12 x 12 ft')
@@ -193,7 +194,7 @@ it('deletes a removed stand and keeps the others', function () {
     $removedStand = $event->stands()->create(['label' => 'A1']);
     $keptStand = $event->stands()->create(['label' => 'B2']);
 
-    visit("/events/{$event->id}/edit")
+    visit("/dashboard/events/{$event->id}/edit")
         ->click('button[aria-label="Delete stand A1"]')
         ->click('@edit-event')
         ->assertSee('Event updated successfully.')
@@ -208,7 +209,7 @@ it('shows a validation error when a stand size is too long', function () {
 
     $event->stands()->create(['label' => 'A1']);
 
-    visit("/events/{$event->id}/edit")
+    visit("/dashboard/events/{$event->id}/edit")
         ->fill('#standLabel', 'B2')
         ->fill('#standSize', str_repeat('S', 101))
         ->press('Add stand')
@@ -222,7 +223,7 @@ it('does not allow adding a stand without a label', function () {
     $event = createCompleteEventTest($organizer);
     $this->actingAs($organizer);
 
-    visit("/events/{$event->id}/edit")
+    visit("/dashboard/events/{$event->id}/edit")
         ->fill('#standSize', '10 x 10 ft')
         ->assertDisabled('button:has-text("Add stand")')
         ->assertDontSee('10 x 10 ft');
