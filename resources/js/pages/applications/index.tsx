@@ -12,7 +12,7 @@ import {
     SelectValue,
 } from '@/components/ui/select';
 import { Application } from '@/types/event';
-import { Form, Head, Link, usePage } from '@inertiajs/react';
+import { Form, Head, Link } from '@inertiajs/react';
 import { EyeIcon, SlidersHorizontal } from 'lucide-react';
 
 type Props = {
@@ -29,9 +29,6 @@ export default function IndexApplicationPage({
     applications,
     selectedStatus,
 }: Props) {
-    const { auth } = usePage().props;
-    const isOrganizer = auth.user.role === 'organizer';
-
     return (
         <div className="space-y-8">
             <Head title="Applications" />
@@ -40,9 +37,8 @@ export default function IndexApplicationPage({
                     Applications
                 </h1>
                 <p className="mt-2 max-w-xl text-sm text-slate-600">
-                    {isOrganizer
-                        ? "See the applications you've received for your stands."
-                        : "Track the stands you've applied for and see whether the organizer has replied."}
+                    Track the stands you've applied for and see whether the
+                    organizer has replied.
                 </p>
             </header>
             <SuccessAlert />
@@ -109,7 +105,7 @@ export default function IndexApplicationPage({
                 </Form>
             </div>
             {applications.length === 0 ? (
-                <EmptyApplications isOrganizer={isOrganizer} />
+                <EmptyApplications />
             ) : (
                 <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
                     <div className="overflow-x-auto">

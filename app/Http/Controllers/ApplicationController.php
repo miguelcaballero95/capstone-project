@@ -9,6 +9,7 @@ use App\OntarioCity;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -18,14 +19,14 @@ class ApplicationController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(Request $request): Response
+    public function index(Request $request): Response|RedirectResponse
     {
-        $applications = Auth::user()->role === 'vendor'
-            ? $this->getVendorApplications($request)
-            : $this->getOrganizerApplications($request);
+        if (Auth::user()->role === 'organizer') {
+            return redirect()->route('dashboard.applications.index');
+        }
 
         return inertia('applications/index', [
-            'applications' => $applications,
+            'applications' => $this->getVendorApplications($request),
             'selectedStatus' => $request->query('status', null),
         ]);
     }
@@ -43,6 +44,11 @@ class ApplicationController extends Controller
             $application = Auth::user()->applications()->where('stand_id', $stand->id)->first();
 
             return redirect()->route('applications.show', $application);
+        }
+
+        // The event page shows the stand as taken.
+        if ($stand->isTaken()) {
+            return redirect()->route('events.show', $stand->event);
         }
 
         $event = $stand->event;
@@ -95,7 +101,22 @@ class ApplicationController extends Controller
             'message' => 'required|string|max:1000',
         ]);
 
-        Auth::user()->applications()->create($validatedData);
+        $takenStand = DB::transaction(function () use ($validatedData) {
+            // Waits for a decision being made on this stand.
+            $stand = Stand::query()->whereKey($validatedData['stand_id'])->lockForUpdate()->firstOrFail();
+
+            if ($stand->isTaken()) {
+                return $stand;
+            }
+
+            Auth::user()->applications()->create($validatedData);
+
+            return null;
+        });
+
+        if ($takenStand) {
+            return redirect()->route('events.show', $takenStand->event);
+        }
 
         Inertia::flash('success', 'Application submitted successfully.');
 
@@ -105,9 +126,14 @@ class ApplicationController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Application $application): Response
+    public function show(Application $application): Response|RedirectResponse
     {
         Gate::authorize('view', $application);
+
+        if (Auth::user()->role === 'organizer') {
+            return redirect()->route('dashboard.applications.show', $application);
+        }
+
         $stand = $application->stand;
         $event = $stand->event;
 
@@ -148,11 +174,6 @@ class ApplicationController extends Controller
             'message' => $application->message,
             'status' => $application->status,
             'submitted_at' => $application->created_at->format('M j, Y'),
-            'applicant' => [
-                'id' => $application->user->id,
-                'business_name' => $application->user->business_name,
-                'email' => $application->user->email,
-            ],
         ];
 
         return inertia('applications/show', [
@@ -236,21 +257,6 @@ class ApplicationController extends Controller
         return redirect()->route('applications.show', $application);
     }
 
-    public function updateStatus(Request $request, Application $application): RedirectResponse
-    {
-        Gate::authorize('updateStatus', $application);
-
-        $validated = $request->validate([
-            'status' => 'required|string|in:approved,rejected',
-        ]);
-
-        $application->update($validated);
-
-        Inertia::flash('success', 'Application status updated successfully.');
-
-        return back();
-    }
-
     /**
      * Remove the specified resource from storage.
      */
@@ -276,29 +282,6 @@ class ApplicationController extends Controller
             ->applications()
             ->when($status, fn ($query) => $query->where('status', $status))
             ->get();
-        $response = [];
-
-        foreach ($applications as $application) {
-            $response[] = $this->formattedApplication($application);
-        }
-
-        return $response;
-    }
-
-    /**
-     * @return list<array<string, mixed>>
-     */
-    private function getOrganizerApplications(Request $request): array
-    {
-        $status = $request->query('status');
-        $status = in_array($status, ['pending', 'approved', 'rejected']) ? $status : null;
-
-        // Get all applications for stands that belong to events created by the current organizer user
-        $applications = Application::with('stand.event')
-            ->whereHas('stand.event', fn ($query) => $query->where('user_id', Auth::id()))
-            ->when($status, fn ($query) => $query->where('status', $status))
-            ->get();
-
         $response = [];
 
         foreach ($applications as $application) {

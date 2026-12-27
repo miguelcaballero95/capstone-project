@@ -1,5 +1,4 @@
 import { EventDetails } from '@/types/event';
-import { usePage } from '@inertiajs/react';
 import {
     Building2,
     CalendarDays,
@@ -13,10 +12,6 @@ type Props = {
     event: EventDetails;
 };
 export const EventSidebar = ({ event }: Props) => {
-    const { auth } = usePage().props;
-
-    const isOrganizer = auth.user.role === 'organizer';
-
     return (
         <aside className="space-y-6 lg:sticky lg:top-6">
             <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
@@ -36,31 +31,29 @@ export const EventSidebar = ({ event }: Props) => {
                 )}
             </div>
 
-            {!isOrganizer && (
-                <section className="space-y-3">
-                    <h2 className="text-xl font-extrabold tracking-tight text-slate-950">
-                        Organizer
-                    </h2>
-                    {event.organizer.business_name && (
-                        <div className="flex items-center gap-2">
-                            <dt className="sr-only">Business Name</dt>
-                            <Building2
-                                className="size-4 shrink-0 text-blue-700"
-                                aria-hidden="true"
-                            />
-                            <dd>{event.organizer.business_name}</dd>
-                        </div>
-                    )}
+            <section className="space-y-3">
+                <h2 className="text-xl font-extrabold tracking-tight text-slate-950">
+                    Organizer
+                </h2>
+                {event.organizer.business_name && (
                     <div className="flex items-center gap-2">
-                        <dt className="sr-only">Organizer email</dt>
-                        <Mail
+                        <dt className="sr-only">Business Name</dt>
+                        <Building2
                             className="size-4 shrink-0 text-blue-700"
                             aria-hidden="true"
                         />
-                        <dd>{event.organizer.email}</dd>
+                        <dd>{event.organizer.business_name}</dd>
                     </div>
-                </section>
-            )}
+                )}
+                <div className="flex items-center gap-2">
+                    <dt className="sr-only">Organizer email</dt>
+                    <Mail
+                        className="size-4 shrink-0 text-blue-700"
+                        aria-hidden="true"
+                    />
+                    <dd>{event.organizer.email}</dd>
+                </div>
+            </section>
             <section className="space-y-3">
                 <h2 className="text-xl font-extrabold tracking-tight text-slate-950">
                     Event details

@@ -58,6 +58,10 @@ Route::middleware('auth')->group(function () {
         Route::delete('/dashboard/events/{event}', [DashboardEventController::class, 'destroy'])
             ->name('dashboard.events.destroy');
         Route::get('/dashboard/applications', [DashboardApplicationController::class, 'index'])->name('dashboard.applications.index');
+        Route::get('/dashboard/applications/{application}', [DashboardApplicationController::class, 'show'])
+            ->name('dashboard.applications.show');
+        Route::patch('/dashboard/applications/{application}/status', [DashboardApplicationController::class, 'updateStatus'])
+            ->name('dashboard.applications.updateStatus');
     });
     // Profile
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -75,8 +79,6 @@ Route::middleware('auth')->group(function () {
         ->name('applications.show');
     Route::post('/applications', [ApplicationController::class, 'store'])
         ->name('applications.store');
-    Route::patch('/applications/{application}/status', [ApplicationController::class, 'updateStatus'])
-        ->name('applications.updateStatus');
     Route::get('/applications/{application}/edit', [ApplicationController::class, 'edit'])
         ->name('applications.edit');
     Route::patch('/applications/{application}', [ApplicationController::class, 'update'])

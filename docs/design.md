@@ -31,13 +31,13 @@ Copy may only describe what is in this list. Source: `routes/web.php`, controlle
 - Edit an event: all fields, add/edit/remove stands, replace/remove images.
 - Delete an event on a confirmation page that shows how many stands and applications go with it, lists approved vendors with their email, and asks to type the event name when there are any. Vendors are not notified.
 - On the event page, see per stand: pending count, approved count, and a link to review.
-- See all applications for their events, filter by status, open one (business name, email, message, submitted date), and **approve or reject** it while it is pending.
+- See all applications for their events, filter by status, open one (business name, email, message, submitted date), and **approve or reject** it while it is pending. Approving rejects the other pending applications for that stand, and a stand has one approved vendor at most.
 - Edit profile: first name, last name, email, business name, description.
 
 ### Vendor
 - Browse upcoming events: filter by category and city, search by name or description.
 - Open an event: dates, address, city, category, organizer business name and email, featured image, venue map image, stand list. A stand with an approved vendor shows as taken.
-- Apply for a stand with a message (max 1,000 characters). One application per stand.
+- Apply for a stand with a message (max 1,000 characters). One application per stand. A taken stand can't be applied for; the apply page leads back to the event.
 - See their applications, filter by status (pending, approved, rejected).
 - While pending: edit the message or delete the application.
 - Edit profile.
@@ -244,8 +244,8 @@ Page titles are h1 Bricolage, with the primary action on the same row, right-ali
 | Event (vendor) | event name | none | Sidebar: image, dates, address, city, category, organizer, venue map image. Content: stand list. Organizers have their own page under Dashboard. |
 | Create / edit event | `Create event` / `Edit event` | `Create event` / `Save changes` | Sections: Event details, Images, Stands. Each section is one bordered block with a short description. |
 | Delete event | `Delete {name}?` | `Delete event` | See Dashboard. Secondary `Cancel`. |
-| Applications | organizer: `Applications` / vendor: `My applications` | none | Status filter, table. |
-| Application | `Application details` | vendor + pending: `Edit application`, `Delete application`. Organizer + pending: `Approve`, `Reject` | Shows the event, the stand, the message, submitted date, status chip. |
+| Applications (vendor) | `My applications` | none | Status filter, table. Organizers have their own page under Dashboard. |
+| Application (vendor) | `Application details` | pending: `Edit application`, `Delete application` | Shows the event, the stand, the message, submitted date, status chip. |
 | Apply | `Apply for stand {label}` | `Send application` | One textarea with a live `n / 1000` counter. |
 | Profile | `Profile` | `Save changes` | |
 
@@ -271,8 +271,10 @@ Uses `layouts/dashboard-layout.tsx` instead of the site header. Colors are the `
 - **Event** (`/dashboard/events/{event}`): main column plus a 320px panel on the right from xl, stacked below otherwise. Main: back link, event name with `Edit event`, setup checklist, stands table (stand, size, status `Open` or `Taken`, pending count, `Review`) with a one-line summary, description. Stands waiting for a decision come first. Panel: image, dates, address, city, category, venue map image. Past events hide `Edit event` and the checklist.
 - **Edit event** (`/dashboard/events/{event}/edit`): title `Edit event` with a `Delete event` button on the same row, then the same three sections as Create event, prefilled. `Cancel` and `Save changes` sit below, right-aligned. Saving stays on the page and shows the success message under the title; `Cancel` leads to `/dashboard/events`.
 - **Delete event** (`/dashboard/events/{event}/delete`): `Back to event`, then title `Delete {name}?`. Reached from `Delete event` on Edit event, or on the event page for past events. With approved vendors, a warning block `N approved vendors will lose their stand.` lists stand, business name and email, followed by `They won't be notified. Contact them before you delete.` With applications but none approved: `Vendors who applied won't be notified.` Always: `This also deletes N stands, N applications and the event images.` (images only if there are any) and `This can't be undone.` With approved vendors, the filled destructive `Delete event` stays disabled until the event name is typed. `Cancel` leads back to Edit event, or to the event page for past events.
+- **Applications** (`/dashboard/applications`): `Applications`, status links `All`, `Pending`, `Approved`, `Rejected` with a 2px primary underline on the current one, then a table: vendor (business name, else email), event, stand, submitted, status. The whole row opens the application. Pending first, then newest, 10 per page. `Review` on an event's stands table opens the list filtered to that stand's pending applications, shown as `Showing applications for {stand} at {event}.` with `Show all`.
+- **Application** (`/dashboard/applications/{application}`): same two columns as the event page. Main: back link, vendor name with status chip, `Applied for {stand} on {date}`, the message in larger text, and, while pending, a bordered `Decision` block. `Approve` and `Reject` swap in place for a confirmation that ends `This can't be undone.`; approving also says how many other pending applications will be rejected. A taken stand hides `Approve` and says `{stand} already has an approved vendor.` Panel: vendor business name and email, stand, event.
 - **Pagination**: `1-10 of 24 events` on the left, outline `Previous` and `Next` buttons on the right. Unavailable directions are disabled. Hidden when there is one page.
-- **Empty states**: `You haven't listed an event yet.` + `Create event`, `You have no upcoming events.`, `You have no past events.`
+- **Empty states**: `You haven't listed an event yet.` + `Create event`, `You have no upcoming events.`, `You have no past events.`, `No applications yet. They appear here when vendors apply for your stands.`, `No {status} applications.` + `Show all`, `No applications for this stand.` + `Show all`.
 
 ## 12. Motion
 - Only response motion in the app: popover/dropdown open, accordion, button press (`translate-y-px`), focus ring. 150ms, ease-out.

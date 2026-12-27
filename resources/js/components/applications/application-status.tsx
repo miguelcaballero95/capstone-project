@@ -2,22 +2,19 @@ import { Application } from '@/types/event';
 
 const statusStyles: Record<
     Application['status'],
-    { label: string; badge: string; dot: string }
+    { label: string; className: string }
 > = {
     pending: {
         label: 'Pending',
-        badge: 'bg-amber-50 text-amber-800 ring-amber-600/20',
-        dot: 'bg-amber-500',
+        className: 'bg-warning-surface text-warning',
     },
     approved: {
         label: 'Approved',
-        badge: 'bg-emerald-50 text-emerald-800 ring-emerald-600/20',
-        dot: 'bg-emerald-500',
+        className: 'bg-success-surface text-success',
     },
     rejected: {
         label: 'Rejected',
-        badge: 'bg-red-50 text-red-800 ring-red-600/20',
-        dot: 'bg-red-500',
+        className: 'bg-destructive/10 text-destructive',
     },
 };
 
@@ -28,11 +25,11 @@ export const ApplicationStatus = ({ applicationStatus }: Props) => {
     const status = statusStyles[applicationStatus];
     return (
         <span
-            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset ${status.badge}`}
+            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ${status.className}`}
         >
             <span
                 aria-hidden="true"
-                className={`size-1.5 rounded-full ${status.dot}`}
+                className="size-1.5 rounded-full bg-current"
             />
             {status.label}
         </span>

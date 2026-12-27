@@ -7,8 +7,7 @@ import { Ruler, Store, Ticket } from 'lucide-react';
 import { PropsWithChildren } from 'react';
 
 export default function ApplicationsLayout({ children }: PropsWithChildren) {
-    const { event, stand, application, auth } = usePage().props;
-    const isOrganizer = auth.user.role === 'organizer';
+    const { event, stand, application } = usePage().props;
     return (
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[380px_1fr] lg:items-start">
             <EventSidebar event={event} />
@@ -19,10 +18,7 @@ export default function ApplicationsLayout({ children }: PropsWithChildren) {
                             ? 'Application details'
                             : 'Apply for stand ' + stand.label}
                     </h1>
-                    <ApplicationVendorActions
-                        application={application}
-                        isOrganizer={isOrganizer}
-                    />
+                    <ApplicationVendorActions application={application} />
                 </header>
                 <SuccessAlert />
                 <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">

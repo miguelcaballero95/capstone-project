@@ -34,4 +34,9 @@ class Stand extends Model
     {
         return $this->hasMany(Application::class);
     }
+
+    public function isTaken(): bool
+    {
+        return $this->applications()->where('status', 'approved')->exists();
+    }
 }

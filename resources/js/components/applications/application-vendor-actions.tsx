@@ -8,14 +8,10 @@ import { Pencil, Trash } from 'lucide-react';
 import { Button, buttonVariants } from '../ui/button';
 
 type Props = {
-    isOrganizer: boolean;
     application: null | Application;
 };
-export const ApplicationVendorActions = ({
-    application,
-    isOrganizer,
-}: Props) => {
-    if (!application || isOrganizer || application.status !== 'pending') {
+export const ApplicationVendorActions = ({ application }: Props) => {
+    if (!application || application.status !== 'pending') {
         return null;
     }
 

@@ -16,38 +16,24 @@ beforeEach(function () {
 });
 
 it('loads the applications page', function () {
-    $this->actingAs($this->user);
+    $this->actingAs($this->applicant);
     visit('/applications')
         ->assertSee('Applications')
         ->assertPathIs('/applications');
 });
 
-it('redirects to login if not logged in', function () {
-    visit('/applications')
-        ->assertPathIs('/login');
-});
-
-it('shows empty message if no applications for users', function () {
-
-    $this->actingAs(User::factory()->organizer()->create());
+it('shows empty message if a vendor has no applications', function () {
+    $this->actingAs(User::factory()->vendor()->create());
 
     visit('/applications')
         ->assertSee('Applications not found, come back later or select a different filter')
-        ->assertPathIs('/applications')
         ->click('@browse-events-button')
-        ->assertPathIs('/dashboard/events');
+        ->assertPathIs('/events');
 });
 
-it('shows applications table for organizer users', function () {
-
-    $this->actingAs($this->user);
-
+it('redirects to login if not logged in', function () {
     visit('/applications')
-        ->assertSee($this->application->stand->event->name)
-        ->assertSee($this->application->stand->label)
-        ->assertSee('Pending')
-        ->assertSee(date('M j, Y', strtotime($this->application->created_at)))
-        ->assertPathIs('/applications');
+        ->assertPathIs('/login');
 });
 
 it('shows applications table for vendor users', function () {
@@ -62,27 +48,11 @@ it('shows applications table for vendor users', function () {
         ->assertPathIs('/applications');
 });
 
-it('redirects to application details when clicking event name for organizers', function () {
-    $this->actingAs($this->user);
-    visit('/applications')
-        ->assertSee($this->application->stand->event->name)
-        ->click($this->application->stand->event->name)
-        ->assertPathIs("/applications/{$this->application->id}");
-});
-
 it('redirects to application details when clicking event name for vendors', function () {
     $this->actingAs($this->applicant);
     visit('/applications')
         ->assertSee($this->application->stand->event->name)
         ->click($this->application->stand->event->name)
-        ->assertPathIs("/applications/{$this->application->id}");
-});
-
-it('redirects to application details when clicking view button for organizers', function () {
-    $this->actingAs($this->user);
-    visit('/applications')
-        ->assertSee('View')
-        ->click('View')
         ->assertPathIs("/applications/{$this->application->id}");
 });
 
@@ -94,14 +64,6 @@ it('redirects to application details when clicking view button for vendors', fun
         ->assertPathIs("/applications/{$this->application->id}");
 });
 
-it('shows rejected label for rejected applications for organizers', function () {
-    $this->actingAs($this->user);
-    $this->application->update(['status' => 'rejected']);
-    visit('/applications')
-        ->assertSee('Rejected')
-        ->assertPathIs('/applications');
-});
-
 it('shows rejected label for rejected applications for vendors', function () {
     $this->actingAs($this->applicant);
     $this->application->update(['status' => 'rejected']);
@@ -110,41 +72,11 @@ it('shows rejected label for rejected applications for vendors', function () {
         ->assertPathIs('/applications');
 });
 
-it('shows approved label for approved applications for organizers', function () {
-    $this->actingAs($this->user);
-    $this->application->update(['status' => 'approved']);
-    visit('/applications')
-        ->assertSee('Approved')
-        ->assertPathIs('/applications');
-});
-
 it('shows approved label for approved applications for vendors', function () {
     $this->actingAs($this->applicant);
     $this->application->update(['status' => 'approved']);
     visit('/applications')
         ->assertSee('Approved')
-        ->assertPathIs('/applications');
-});
-
-it('does not show applications for other organizer events for organizers', function () {
-    $otherOrganizer = User::factory()->organizer()->create();
-    $this->actingAs($otherOrganizer);
-    visit('/applications')
-        ->assertDontSee($this->application->stand->event->name)
-        ->assertDontSee($this->application->stand->label)
-        ->assertPathIs('/applications');
-});
-
-it('filters applications by approved status for organizers', function () {
-    $this->actingAs($this->user);
-    createEventTest($this->user);
-    $this->application->update(['status' => 'approved']);
-    visit('/applications')
-        ->click('#status')
-        ->click('[role="option"]:has-text("Approved")')
-        ->assertSee('Approved')
-        ->assertDontSee('Pending')
-        ->assertDontSee('Rejected')
         ->assertPathIs('/applications');
 });
 
@@ -158,19 +90,6 @@ it('filters applications by approved status for vendors', function () {
         ->assertSee('Approved')
         ->assertDontSee('Pending')
         ->assertDontSee('Rejected')
-        ->assertPathIs('/applications');
-});
-
-it('filters applications by rejected status for organizers', function () {
-    $this->actingAs($this->user);
-    createEventTest($this->user);
-    $this->application->update(['status' => 'rejected']);
-    visit('/applications')
-        ->click('#status')
-        ->click('[role="option"]:has-text("Rejected")')
-        ->assertSee('Rejected')
-        ->assertDontSee('Pending')
-        ->assertDontSee('Approved')
         ->assertPathIs('/applications');
 });
 

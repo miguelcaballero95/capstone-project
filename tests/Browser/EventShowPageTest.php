@@ -147,7 +147,8 @@ it('shows review text for organizers when a stand has applications', function ()
         ->assertSee('Review')
         ->assertPathIs("/dashboard/events/{$event->id}")
         ->click('@stand-review-link')
-        ->assertPathIs('/applications');
+        ->assertPathIs('/dashboard/applications')
+        ->assertSee('Showing applications for');
 });
 
 it('shows apply button for vendors', function () {

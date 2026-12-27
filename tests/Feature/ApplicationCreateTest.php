@@ -93,3 +93,29 @@ it('creates a new application when message is valid', function () {
         'status' => 'pending',
     ]);
 });
+
+it('sends the vendor to the event page when the stand is already taken', function () {
+    User::factory()->vendor()->create()->applications()->create([
+        'stand_id' => $this->stand->id,
+        'message' => 'Approved first.',
+        'status' => 'approved',
+    ]);
+
+    $this->actingAs($this->vendor)
+        ->get("/applications/create?stand_id={$this->stand->id}")
+        ->assertRedirect(route('events.show', $this->event));
+});
+
+it('does not create an application for a taken stand', function () {
+    User::factory()->vendor()->create()->applications()->create([
+        'stand_id' => $this->stand->id,
+        'message' => 'Approved first.',
+        'status' => 'approved',
+    ]);
+
+    $this->actingAs($this->vendor)
+        ->post('/applications', ['stand_id' => $this->stand->id, 'message' => 'Me too.'])
+        ->assertRedirect(route('events.show', $this->event));
+
+    $this->assertDatabaseMissing('applications', ['user_id' => $this->vendor->id]);
+});

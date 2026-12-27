@@ -78,11 +78,6 @@ export type Application = {
     submitted_at: string;
     stand: Stand;
     event: EventDetails;
-    applicant: {
-        id: number;
-        business_name?: string;
-        email: string;
-    };
 };
 
 export type EventPeriod = 'upcoming' | 'past';
@@ -108,4 +103,44 @@ export type DashboardEvent = {
     map_path: string | null;
     is_past: boolean;
     stands: DashboardStand[];
+};
+
+export type DashboardApplicationRow = {
+    id: number;
+    vendor_name: string;
+    event_name: string;
+    stand_label: string;
+    status: Application['status'];
+    submitted_at: string;
+};
+
+export type DashboardStandFilter = {
+    id: number;
+    label: string;
+    event_name: string;
+};
+
+export type DashboardApplication = {
+    id: number;
+    status: Application['status'];
+    message: string;
+    submitted_at: string;
+    vendor: {
+        business_name: string | null;
+        email: string;
+    };
+    stand: {
+        label: string;
+        size: string | null;
+        description: string | null;
+    };
+    event: {
+        id: number;
+        name: string;
+        dates: string;
+        location: string | null;
+        city: string;
+    };
+    other_pending_count: number;
+    is_stand_taken: boolean;
 };

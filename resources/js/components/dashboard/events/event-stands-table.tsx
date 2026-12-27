@@ -1,5 +1,5 @@
-import { index } from '@/actions/App/Http/Controllers/ApplicationController';
 import { buttonVariants } from '@/components/ui/button';
+import { index } from '@/routes/dashboard/applications';
 import { edit } from '@/routes/dashboard/events';
 import type { DashboardStand } from '@/types/event';
 import { Link } from '@inertiajs/react';
@@ -125,7 +125,12 @@ export const EventStandsTable = ({ eventId, stands, isPast }: Props) => {
                                         {!stand.is_taken &&
                                             stand.pending_count > 0 && (
                                                 <Link
-                                                    href={index()}
+                                                    href={index({
+                                                        query: {
+                                                            stand: stand.id,
+                                                            status: 'pending',
+                                                        },
+                                                    })}
                                                     data-test="stand-review-link"
                                                     className={buttonVariants({
                                                         variant: 'outline',
