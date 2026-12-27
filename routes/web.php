@@ -64,8 +64,6 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     // Events
     Route::get('/events', [EventController::class, 'index'])->name('events.index');
-    Route::get('/events/past', [EventController::class, 'past'])
-        ->name('events.past');
     Route::get('/events/{event}', [EventController::class, 'show'])
         ->name('events.show');
     // Applications

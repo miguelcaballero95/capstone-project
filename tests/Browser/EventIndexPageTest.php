@@ -5,15 +5,11 @@ use App\Models\Event;
 use App\Models\User;
 use App\OntarioCity;
 
-it('loads the event organizer index page', function () {
-
-    $user = User::factory()->organizer()->create();
-
-    $this->actingAs($user);
+it('sends organizers to the dashboard events page', function () {
+    $this->actingAs(User::factory()->organizer()->create());
 
     visit('/events')
-        ->assertSee('Create event')
-        ->assertPathIs('/events');
+        ->assertPathIs('/dashboard/events');
 });
 
 it('loads the event index page for vendors', function () {
@@ -26,23 +22,6 @@ it('loads the event index page for vendors', function () {
 it('redirects if the user is not logged in', function () {
     visit('/events')
         ->assertPathIs('/login');
-});
-
-it("must show only organizer user's events for organizers", function () {
-
-    $user1 = User::factory()->organizer()->create();
-    $event1 = createEventTest($user1);
-
-    $user2 = User::factory()->organizer()->create();
-    $event2 = createEventTest($user2);
-
-    $this->actingAs($user1);
-
-    visit('/events')
-        ->assertSee($event1->name)
-        ->assertDontSee($event2->name)
-        ->assertPathIs('/events');
-
 });
 
 it('shows all events created by many organizers for vendors', function () {
@@ -58,19 +37,6 @@ it('shows all events created by many organizers for vendors', function () {
         ->assertSee($event2->name);
 });
 
-it('does not show past events for organizers', function () {
-
-    $user = User::factory()->organizer()->create();
-    $this->actingAs($user);
-
-    $event = createEventTest($user, true);
-
-    visit('/events')
-        ->assertDontSee($event->name)
-        ->assertPathIs('/events');
-
-});
-
 it('does not show past events for vendors', function () {
 
     $user = User::factory()->organizer()->create();
@@ -82,19 +48,6 @@ it('does not show past events for vendors', function () {
         ->assertDontSee($event->name)
         ->assertPathIs('/events');
 
-});
-
-it('shows past events link if there are past events for organizers', function () {
-
-    $user = User::factory()->organizer()->create();
-    $this->actingAs($user);
-
-    createEventTest($user);
-    createEventTest($user, true);
-
-    visit('/events')
-        ->assertSee('Past events')
-        ->assertPathIs('/events');
 });
 
 it('does not show past events link if there are past events for vendors', function () {
@@ -111,99 +64,12 @@ it('does not show past events link if there are past events for vendors', functi
         ->assertPathIs('/events');
 });
 
-it('redirects to past events page when clicking past events link for organizers', function () {
-
-    $user = User::factory()->organizer()->create();
-    $this->actingAs($user);
-
-    createEventTest($user);
-    createEventTest($user, true);
-
-    visit('/events')
-        ->click('Past events')
-        ->assertPathIs('/events/past');
-});
-
-it('does not show past events link if there are no past events for organizers', function () {
-
-    $user = User::factory()->organizer()->create();
-    $this->actingAs($user);
-
-    createEventTest($user);
-
-    visit('/events')
-        ->assertDontSee('Past events')
-        ->assertPathIs('/events');
-});
-
-it('shows a message when no events are found for organizers', function () {
-
-    $user = User::factory()->organizer()->create();
-    $this->actingAs($user);
-
-    visit('/events')
-        ->assertSee('You haven\'t listed an event yet.')
-        ->assertPathIs('/events');
-});
-
 it('shows a message when no events are found for vendors', function () {
     $vendor = User::factory()->vendor()->create();
     $this->actingAs($vendor);
 
     visit('/events')
         ->assertSee('No events yet');
-});
-
-it('shows events table with an event incomplete for organizers', function () {
-
-    $user = User::factory()->organizer()->create();
-    $event = createEventTest($user);
-    $this->actingAs($user);
-
-    $city = OntarioCity::tryFrom($event->city)?->label() ?? $event->city;
-
-    $startDate = date('M j, Y', strtotime($event->start_date));
-    $endDate = date('M j, Y', strtotime($event->end_date));
-
-    visit('/events')
-        ->assertSee($event->name)
-        ->assertSee($city)
-        ->assertSee($startDate)
-        ->assertSee($endDate)
-        ->assertSee('Edit')
-        ->assertSee('Details missing')
-        ->assertPathIs('/events');
-});
-
-it('shows events table with an event complete for organizers', function () {
-
-    $user = User::factory()->organizer()->create();
-    $event = createCompleteEventTest($user);
-    $this->actingAs($user);
-
-    $city = OntarioCity::tryFrom($event->city)?->label() ?? $event->city;
-
-    $startDate = date('M j, Y', strtotime($event->start_date));
-    $endDate = date('M j, Y', strtotime($event->end_date));
-
-    visit('/events')
-        ->assertSee($event->name)
-        ->assertSee($city)
-        ->assertSee($startDate)
-        ->assertSee($endDate)
-        ->assertSee('Edit')
-        ->assertSee('All details added')
-        ->assertPathIs('/events');
-});
-
-it('redirects to create event page when clicking new event', function () {
-
-    $user = User::factory()->organizer()->create();
-    $this->actingAs($user);
-
-    visit('/events')
-        ->click('Create event')
-        ->assertPathIs('/dashboard/events/create');
 });
 
 it('does not show new event button for vendors', function () {
@@ -216,28 +82,6 @@ it('does not show new event button for vendors', function () {
         ->assertPathIs('/events');
 });
 
-it('redirects to edit event page when clicking edit event', function () {
-
-    $user = User::factory()->organizer()->create();
-    $event = createEventTest($user);
-    $this->actingAs($user);
-
-    visit('/events')
-        ->click('@event-edit-link')
-        ->assertPathIs("/dashboard/events/{$event->id}/edit");
-});
-
-it('redirects to view event page when clicking name of event', function () {
-
-    $user = User::factory()->organizer()->create();
-    $event = createEventTest($user);
-    $this->actingAs($user);
-
-    visit('/events')
-        ->click($event->name)
-        ->assertPathIs("/dashboard/events/{$event->id}");
-});
-
 it('shows the filters form for vendors', function () {
     $user = User::factory()->vendor()->create();
     $this->actingAs($user);
@@ -247,27 +91,11 @@ it('shows the filters form for vendors', function () {
         ->assertSee('Filter');
 });
 
-it('does not show the filters form for organizers', function () {
-    $user = User::factory()->organizer()->create();
-    $this->actingAs($user);
-    visit('/events')
-        ->assertDontSee('Category')
-        ->assertDontSee('Location')
-        ->assertDontSee('Filter');
-});
-
 it('shows the search form for vendors', function () {
     $user = User::factory()->vendor()->create();
     $this->actingAs($user);
     visit('/events')
         ->assertSee('Search');
-});
-
-it('does not show the search form for organizers', function () {
-    $user = User::factory()->organizer()->create();
-    $this->actingAs($user);
-    visit('/events')
-        ->assertDontSee('Search');
 });
 
 it('must filter events by category', function () {

@@ -20,7 +20,7 @@ it('redirects to events page if user is already logged in', function () {
 
 it('logs in a user with valid credentials', function () {
 
-    $user = User::factory()->create([
+    $user = User::factory()->vendor()->create([
         'password' => 'Password!1',
     ]);
 

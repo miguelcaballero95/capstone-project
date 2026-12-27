@@ -35,7 +35,7 @@ it('shows empty message if no applications for users', function () {
         ->assertSee('Applications not found, come back later or select a different filter')
         ->assertPathIs('/applications')
         ->click('@browse-events-button')
-        ->assertPathIs('/events');
+        ->assertPathIs('/dashboard/events');
 });
 
 it('shows applications table for organizer users', function () {

@@ -3,7 +3,7 @@
 use App\Models\User;
 
 it('switches the theme from the profile menu and remembers it', function () {
-    $this->actingAs(User::factory()->organizer()->create());
+    $this->actingAs(User::factory()->vendor()->create());
 
     $page = visit('/events')
         ->click('@profile-menu-trigger')

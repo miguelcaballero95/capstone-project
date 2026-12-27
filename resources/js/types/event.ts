@@ -6,12 +6,12 @@ export type EventSummary = {
     category: string;
     description?: string;
     image_path?: string;
-    is_complete: boolean;
 };
 
 export type OrganizerEventSummary = EventSummary & {
     stands_count: number;
     taken_stands_count: number;
+    is_complete: boolean;
 };
 
 export type EventDetails = EventSummary & {
