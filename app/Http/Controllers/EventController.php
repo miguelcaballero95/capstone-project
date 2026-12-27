@@ -11,7 +11,6 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
-use Inertia\Inertia;
 use Inertia\Response;
 
 class EventController extends Controller
@@ -109,31 +108,6 @@ class EventController extends Controller
         return inertia('events/show', [
             'event' => $event,
         ]);
-    }
-
-    public function delete(Event $event): Response
-    {
-        Gate::authorize('update', $event);
-
-        return inertia('events/organizer/delete', [
-            'event' => [
-                'id' => $event->id,
-                'name' => $event->name,
-                'stands' => $event->stands->count(),
-                'applications' => $event->stands->sum(fn ($stand) => $stand->applications->count()),
-            ],
-        ]);
-    }
-
-    public function destroy(Event $event): RedirectResponse
-    {
-        Gate::authorize('update', $event);
-
-        $event->delete();
-
-        Inertia::flash('success', 'Event deleted successfully.');
-
-        return redirect()->route('events.index');
     }
 
     /** @return array<string, mixed> */

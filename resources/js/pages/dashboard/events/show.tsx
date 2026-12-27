@@ -2,10 +2,11 @@ import { EventPanel } from '@/components/dashboard/events/event-panel';
 import { EventStandsTable } from '@/components/dashboard/events/event-stands-table';
 import { MissingDetails } from '@/components/dashboard/events/missing-details';
 import { buttonVariants } from '@/components/ui/button';
+import { deleteMethod } from '@/actions/App/Http/Controllers/Dashboard/DashboardEventController';
 import { edit, index } from '@/routes/dashboard/events';
 import type { DashboardEvent } from '@/types/event';
 import { Head, Link } from '@inertiajs/react';
-import { ArrowLeft, Pencil } from 'lucide-react';
+import { ArrowLeft, Pencil, Trash } from 'lucide-react';
 
 type Props = {
     event: DashboardEvent;
@@ -32,7 +33,19 @@ export default function DashboardEventShowPage({ event }: Props) {
                         <h1 className="text-3xl leading-tight font-bold md:text-[2.5rem]">
                             {event.name}
                         </h1>
-                        {!event.is_past && (
+                        {event.is_past ? (
+                            <Link
+                                href={deleteMethod(event.id)}
+                                data-test="event-delete-button"
+                                className={buttonVariants({
+                                    variant: 'destructive',
+                                    className: 'h-11 px-4 md:h-9',
+                                })}
+                            >
+                                <Trash aria-hidden="true" />
+                                Delete event
+                            </Link>
+                        ) : (
                             <Link
                                 href={edit(event.id)}
                                 data-test="event-edit-button"

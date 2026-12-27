@@ -1,8 +1,8 @@
 import {
+    deleteMethod,
     index,
     update,
 } from '@/actions/App/Http/Controllers/Dashboard/DashboardEventController';
-import { deleteMethod } from '@/actions/App/Http/Controllers/EventController';
 import { EventDetails } from '@/components/events/form/event-details';
 import { EventMedia } from '@/components/events/form/event-media';
 import { EventStands } from '@/components/events/form/event-stands';

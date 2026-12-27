@@ -6,6 +6,7 @@ use App\EventCategory;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreEventRequest;
 use App\Http\Requests\UpdateEventRequest;
+use App\Models\Application;
 use App\Models\Event;
 use App\Models\Stand;
 use App\Models\User;
@@ -228,6 +229,52 @@ class DashboardEventController extends Controller
         Inertia::flash('success', 'Event updated successfully.');
 
         return redirect()->route('dashboard.events.edit', ['event' => $event->id]);
+    }
+
+    public function delete(Event $event): Response
+    {
+        Gate::authorize('update', $event);
+
+        $applications = Application::query()
+            ->whereHas('stand', fn ($query) => $query->where('event_id', $event->getKey()))
+            ->with(['user', 'stand'])
+            ->orderBy('stand_id')
+            ->get();
+
+        return inertia('dashboard/events/delete', [
+            'event' => [
+                'id' => (int) $event->getKey(),
+                'name' => (string) $event->getAttribute('name'),
+                'is_past' => Carbon::parse((string) $event->getAttribute('end_date'))->lt(today()),
+                'has_images' => $event->getAttribute('image_path') || $event->getAttribute('map_path'),
+                'stands_count' => $event->stands()->count(),
+                'applications_count' => $applications->count(),
+                'approved' => $applications
+                    ->where('status', 'approved')
+                    ->map(fn (Application $application) => [
+                        'id' => (int) $application->getKey(),
+                        'vendor_id' => (int) $application->getAttribute('user_id'),
+                        'business_name' => $application->user?->getAttribute('business_name'),
+                        'email' => (string) $application->user?->getAttribute('email'),
+                        'stand_label' => (string) $application->stand?->getAttribute('label'),
+                    ])
+                    ->values(),
+            ],
+        ]);
+    }
+
+    public function destroy(Event $event): RedirectResponse
+    {
+        Gate::authorize('update', $event);
+
+        $event->delete();
+
+        $this->deleteReplacedImage($event->image_path, null);
+        $this->deleteReplacedImage($event->map_path, null);
+
+        Inertia::flash('success', 'Event deleted successfully.');
+
+        return redirect()->route('dashboard.events.index');
     }
 
     private function resolveImagePath(?UploadedFile $file, bool $remove, ?string $currentPath): string|null|false

@@ -53,6 +53,10 @@ Route::middleware('auth')->group(function () {
             ->name('dashboard.events.edit');
         Route::patch('/dashboard/events/{event}', [DashboardEventController::class, 'update'])
             ->name('dashboard.events.update');
+        Route::get('/dashboard/events/{event}/delete', [DashboardEventController::class, 'delete'])
+            ->name('dashboard.events.delete');
+        Route::delete('/dashboard/events/{event}', [DashboardEventController::class, 'destroy'])
+            ->name('dashboard.events.destroy');
         Route::get('/dashboard/applications', [DashboardApplicationController::class, 'index'])->name('dashboard.applications.index');
     });
     // Profile
@@ -64,10 +68,6 @@ Route::middleware('auth')->group(function () {
         ->name('events.past');
     Route::get('/events/{event}', [EventController::class, 'show'])
         ->name('events.show');
-    Route::get('/events/{event}/delete', [EventController::class, 'delete'])
-        ->name('events.delete');
-    Route::delete('/events/{event}', [EventController::class, 'destroy'])
-        ->name('events.destroy');
     // Applications
     Route::get('/applications', [ApplicationController::class, 'index'])
         ->name('applications.index');

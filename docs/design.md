@@ -29,7 +29,7 @@ Copy may only describe what is in this list. Source: `routes/web.php`, controlle
 - See upcoming events in a table. See past events on a separate page.
 - See a "Finish setting up your event" checklist listing missing details.
 - Edit an event: all fields, add/edit/remove stands, replace/remove images.
-- Delete an event on a confirmation page that shows how many stands and applications go with it.
+- Delete an event on a confirmation page that shows how many stands and applications go with it, lists approved vendors with their email, and asks to type the event name when there are any. Vendors are not notified.
 - On the event page, see per stand: pending count, approved count, and a link to review.
 - See all applications for their events, filter by status, open one (business name, email, message, submitted date), and **approve or reject** it while it is pending.
 - Edit profile: first name, last name, email, business name, description.
@@ -243,7 +243,7 @@ Page titles are h1 Bricolage, with the primary action on the same row, right-ali
 | Events (vendor) | `Upcoming events` | none | Filter bar: search, category, city. Result count under the bar. |
 | Event (vendor) | event name | none | Sidebar: image, dates, address, city, category, organizer, venue map image. Content: stand list. Organizers have their own page under Dashboard. |
 | Create / edit event | `Create event` / `Edit event` | `Create event` / `Save changes` | Sections: Event details, Images, Stands. Each section is one bordered block with a short description. |
-| Delete event | `Delete {name}?` | `Delete event` | States exactly: `This also deletes N stands and N applications.` Secondary `Cancel`. |
+| Delete event | `Delete {name}?` | `Delete event` | See Dashboard. Secondary `Cancel`. |
 | Applications | organizer: `Applications` / vendor: `My applications` | none | Status filter, table. |
 | Application | `Application details` | vendor + pending: `Edit application`, `Delete application`. Organizer + pending: `Approve`, `Reject` | Shows the event, the stand, the message, submitted date, status chip. |
 | Apply | `Apply for stand {label}` | `Send application` | One textarea with a live `n / 1000` counter. |
@@ -270,6 +270,7 @@ Uses `layouts/dashboard-layout.tsx` instead of the site header. Colors are the `
 - **Create event** (`/dashboard/events/create`): title `Create event`, then the Event details, Images and Stands sections, each a bordered block. `Cancel` and `Create event` sit below, right-aligned. Both lead back to `/dashboard/events`.
 - **Event** (`/dashboard/events/{event}`): main column plus a 320px panel on the right from xl, stacked below otherwise. Main: back link, event name with `Edit event`, setup checklist, stands table (stand, size, status `Open` or `Taken`, pending count, `Review`) with a one-line summary, description. Stands waiting for a decision come first. Panel: image, dates, address, city, category, venue map image. Past events hide `Edit event` and the checklist.
 - **Edit event** (`/dashboard/events/{event}/edit`): title `Edit event` with a `Delete event` button on the same row, then the same three sections as Create event, prefilled. `Cancel` and `Save changes` sit below, right-aligned. Saving stays on the page and shows the success message under the title; `Cancel` leads to `/dashboard/events`.
+- **Delete event** (`/dashboard/events/{event}/delete`): `Back to event`, then title `Delete {name}?`. Reached from `Delete event` on Edit event, or on the event page for past events. With approved vendors, a warning block `N approved vendors will lose their stand.` lists stand, business name and email, followed by `They won't be notified. Contact them before you delete.` With applications but none approved: `Vendors who applied won't be notified.` Always: `This also deletes N stands, N applications and the event images.` (images only if there are any) and `This can't be undone.` With approved vendors, the filled destructive `Delete event` stays disabled until the event name is typed. `Cancel` leads back to Edit event, or to the event page for past events.
 - **Pagination**: `1-10 of 24 events` on the left, outline `Previous` and `Next` buttons on the right. Unavailable directions are disabled. Hidden when there is one page.
 - **Empty states**: `You haven't listed an event yet.` + `Create event`, `You have no upcoming events.`, `You have no past events.`
 
