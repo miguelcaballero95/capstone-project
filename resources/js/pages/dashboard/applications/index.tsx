@@ -23,7 +23,7 @@ export default function DashboardApplicationIndexPage({
     stand,
 }: Props) {
     return (
-        <div className="mx-auto max-w-300 space-y-6">
+        <div className="space-y-6">
             <Head title="Applications" />
             <h1 className="text-3xl leading-tight font-bold md:text-[2.5rem]">
                 Applications
@@ -38,7 +38,7 @@ export default function DashboardApplicationIndexPage({
                     <Link
                         href={index()}
                         data-test="clear-stand-filter"
-                        className="text-primary focus-visible:outline-ring inline-flex min-h-11 items-center font-semibold underline underline-offset-4 focus-visible:outline-2 md:min-h-9"
+                        className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring md:min-h-9"
                     >
                         Show all
                     </Link>

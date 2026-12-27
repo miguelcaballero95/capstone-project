@@ -22,7 +22,7 @@ export default function DashboardApplicationShowPage({ application }: Props) {
                 <header>
                     <Link
                         href={index()}
-                        className="text-primary focus-visible:outline-ring inline-flex min-h-11 items-center gap-1.5 text-sm font-medium underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 md:min-h-9"
+                        className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:min-h-9"
                     >
                         <ArrowLeft className="size-4" aria-hidden="true" />
                         Applications
@@ -35,7 +35,7 @@ export default function DashboardApplicationShowPage({ application }: Props) {
                             applicationStatus={application.status}
                         />
                     </div>
-                    <p className="text-muted-foreground mt-1 text-sm tabular-nums">
+                    <p className="mt-1 text-sm text-muted-foreground tabular-nums">
                         Applied for {application.stand.label} on{' '}
                         {application.submitted_at}
                     </p>
