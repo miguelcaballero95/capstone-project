@@ -25,34 +25,28 @@ export const MissingDetails = ({ event }: Props) => {
             aria-labelledby="missing-details-title"
             className="bg-warning-surface rounded-lg border p-5"
         >
-            <h2
-                id="missing-details-title"
-                className="font-heading flex items-center gap-2 text-xl font-semibold"
-            >
-                <TriangleAlert
-                    className="text-warning size-5 shrink-0"
-                    strokeWidth={1.5}
-                    aria-hidden="true"
-                />
-                Finish setting up your event
-            </h2>
-            <ul className="mt-2 text-sm">
+            <div className="flex flex-wrap items-center justify-between gap-x-4">
+                <h2
+                    id="missing-details-title"
+                    className="font-heading flex items-center gap-2 text-xl font-semibold"
+                >
+                    <TriangleAlert
+                        className="text-warning size-5 shrink-0"
+                        strokeWidth={1.5}
+                        aria-hidden="true"
+                    />
+                    Finish setting up your event
+                </h2>
+                <Link
+                    href={edit(event.id)}
+                    className="text-primary focus-visible:outline-ring inline-flex min-h-11 items-center text-sm font-semibold underline-offset-4 hover:underline focus-visible:outline-2 md:min-h-9"
+                >
+                    Edit event
+                </Link>
+            </div>
+            <ul className="mt-2 space-y-2 text-sm">
                 {missing.map((label) => (
-                    <li
-                        key={label}
-                        className="flex flex-wrap items-center justify-between gap-x-4"
-                    >
-                        <span>{label} is missing</span>
-                        <Link
-                            href={edit(event.id)}
-                            className="text-primary focus-visible:outline-ring inline-flex min-h-11 items-center font-semibold underline-offset-4 hover:underline focus-visible:outline-2 md:min-h-9"
-                        >
-                            Edit event
-                            <span className="sr-only">
-                                , add {label.toLowerCase()}
-                            </span>
-                        </Link>
-                    </li>
+                    <li key={label}>{label} is missing</li>
                 ))}
             </ul>
         </section>
