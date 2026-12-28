@@ -4,8 +4,6 @@ StallSpot is a marketplace for event stands in Ontario. Organizers publish event
 
 **Live site:** [https://rich-darkgoldenrod-reindeer-95.hostingersite.com/](https://rich-darkgoldenrod-reindeer-95.hostingersite.com/)
 
-<!-- TODO: replace the placeholder images with real screenshots -->
-
 ![Home page](docs/screenshots/home.png)
 
 ## Who uses it
@@ -30,7 +28,7 @@ Guests can browse events without an account.
 
 ## Tech stack
 
-- **Backend:** PHP 8.5, Laravel 13, SQLite
+- **Backend:** PHP 8.5, Laravel 13, MySQL in production, SQLite locally.
 - **Frontend:** React 19, TypeScript, Inertia 3, Tailwind CSS 4, shadcn/ui (Base UI)
 - **Tooling:** Laravel Sail (Docker), Vite+, Wayfinder
 - **Quality:** Pest 5 (with Playwright browser tests), PHPStan (Larastan), Pint
