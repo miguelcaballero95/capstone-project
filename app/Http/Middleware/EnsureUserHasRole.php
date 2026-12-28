@@ -17,10 +17,10 @@ class EnsureUserHasRole
     {
         $user = $request->user();
 
-        if(!$user || !in_array($user->role, $roles, strict: true)) {
+        if (! $user || ! in_array($user->role, $roles, strict: true)) {
             abort(403);
         }
-        
+
         return $next($request);
     }
 }

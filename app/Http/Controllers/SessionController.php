@@ -26,7 +26,7 @@ class SessionController extends Controller
         if (Auth::attempt($validated)) {
             $request->session()->regenerate();
 
-            if(Auth::user()->role === 'organizer') {
+            if (Auth::user()->role === 'organizer') {
                 return redirect()->intended('/dashboard');
             }
 

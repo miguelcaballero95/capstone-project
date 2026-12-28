@@ -25,7 +25,7 @@ export default function DashboardEventCreatePage({
                 <h1 className="text-3xl leading-tight font-bold md:text-[2.5rem]">
                     Create event
                 </h1>
-                <p className="mt-2 text-sm text-muted-foreground">
+                <p className="text-muted-foreground mt-2 text-sm">
                     Share the details vendors need to know.
                 </p>
             </div>
