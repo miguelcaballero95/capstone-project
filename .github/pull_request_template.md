@@ -3,8 +3,3 @@
 ## How to check it
 
 Closes #
-
-## Checklist
-- [ ]
-- [ ]
-- [ ]
