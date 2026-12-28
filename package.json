@@ -42,7 +42,7 @@
         "playwright": "~1.65.2",
         "prettier": "^3.10.3",
         "prettier-plugin-tailwindcss": "^0.8.1",
-        "vite-plus": "0.3.0"
+        "vite-plus": "1.5.1"
     },
     "optionalDependencies": {
         "@laravel/multiplex": "^0.4.1",
