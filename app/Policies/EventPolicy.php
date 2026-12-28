@@ -9,7 +9,7 @@ class EventPolicy
 {
     public function view(User $user, Event $event): bool
     {
-        return $user->role === 'vendor' || $event->user_id === $user->id;
+        return $event->user_id === $user->id;
     }
 
     public function create(User $user): bool

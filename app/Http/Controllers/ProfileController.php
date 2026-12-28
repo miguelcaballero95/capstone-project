@@ -11,8 +11,12 @@ use Inertia\Response;
 
 class ProfileController extends Controller
 {
-    public function edit(): Response
+    public function edit(): Response|RedirectResponse
     {
+        if (Auth::user()->role === 'organizer') {
+            return redirect()->route('dashboard.profile.edit');
+        }
+
         return inertia('profile/edit');
     }
 
@@ -38,6 +42,6 @@ class ProfileController extends Controller
 
         Inertia::flash('success', 'Profile updated successfully.');
 
-        return redirect()->route('profile.edit');
+        return redirect()->route($user->role === 'organizer' ? 'dashboard.profile.edit' : 'profile.edit');
     }
 }

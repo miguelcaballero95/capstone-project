@@ -20,6 +20,7 @@ interface Props {
         label: string;
     }[];
     currentUrl: string;
+    isGuest: boolean;
     appearance: Appearance;
     onAppearanceChange: (appearance: Appearance) => void;
 }
@@ -27,6 +28,7 @@ interface Props {
 export const MobileMenu = ({
     paths,
     currentUrl,
+    isGuest,
     appearance,
     onAppearanceChange,
 }: Props) => {
@@ -36,7 +38,15 @@ export const MobileMenu = ({
             className="border-border bg-card absolute z-10 w-full border-b px-6 py-4"
         >
             <div className="flex flex-col">
-                {paths.map((path) => {
+                {[
+                    ...paths,
+                    ...(isGuest
+                        ? [
+                              { path: '/login', label: 'Log in' },
+                              { path: '/register', label: 'Create account' },
+                          ]
+                        : []),
+                ].map((path) => {
                     const isCurrent = currentUrl.startsWith(path.path);
 
                     return (
@@ -76,14 +86,16 @@ export const MobileMenu = ({
                         </Button>
                     ))}
                 </div>
-                <Link
-                    href="/logout"
-                    method="post"
-                    as="button"
-                    className="text-destructive focus-visible:outline-ring mt-2 flex min-h-11 cursor-pointer items-center border-l-2 border-transparent pl-4 font-medium focus-visible:outline-2 focus-visible:outline-offset-2"
-                >
-                    Log out
-                </Link>
+                {!isGuest && (
+                    <Link
+                        href="/logout"
+                        method="post"
+                        as="button"
+                        className="text-destructive focus-visible:outline-ring mt-2 flex min-h-11 cursor-pointer items-center border-l-2 border-transparent pl-4 font-medium focus-visible:outline-2 focus-visible:outline-offset-2"
+                    >
+                        Log out
+                    </Link>
+                )}
             </div>
         </nav>
     );

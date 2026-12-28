@@ -4,6 +4,7 @@ use App\EventCategory;
 use App\Http\Controllers\ApplicationController;
 use App\Http\Controllers\Dashboard\DashboardApplicationController;
 use App\Http\Controllers\Dashboard\DashboardEventController;
+use App\Http\Controllers\Dashboard\DashboardProfileController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\NewPasswordController;
 use App\Http\Controllers\PasswordResetLinkController;
@@ -19,6 +20,11 @@ Route::get('/', function () {
         'cities' => OntarioCity::getArray(),
     ]);
 })->name('home');
+
+// Events (public)
+Route::get('/events', [EventController::class, 'index'])->name('events.index');
+Route::get('/events/{event}', [EventController::class, 'show'])
+    ->name('events.show');
 
 Route::middleware('guest')->group(function () {
     // Login
@@ -62,14 +68,14 @@ Route::middleware('auth')->group(function () {
             ->name('dashboard.applications.show');
         Route::patch('/dashboard/applications/{application}/status', [DashboardApplicationController::class, 'updateStatus'])
             ->name('dashboard.applications.updateStatus');
+        Route::get('/dashboard/profile', [DashboardProfileController::class, 'edit'])->name('dashboard.profile.edit');
+        Route::patch('/dashboard/profile', [ProfileController::class, 'update'])->name('dashboard.profile.update');
     });
     // Profile
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    // Events
-    Route::get('/events', [EventController::class, 'index'])->name('events.index');
-    Route::get('/events/{event}', [EventController::class, 'show'])
-        ->name('events.show');
+    Route::patch('/profile', [ProfileController::class, 'update'])
+        ->middleware('role:vendor')
+        ->name('profile.update');
     // Applications
     Route::get('/applications', [ApplicationController::class, 'index'])
         ->name('applications.index');

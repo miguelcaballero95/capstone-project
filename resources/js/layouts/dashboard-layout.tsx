@@ -1,7 +1,7 @@
 import { useAppearance } from '@/hooks/use-appearance';
 import { index as applicationsIndex } from '@/routes/dashboard/applications';
 import { index as eventsIndex } from '@/routes/dashboard/events';
-import { edit as editProfile } from '@/routes/profile';
+import { edit as editProfile } from '@/routes/dashboard/profile';
 import { Switch } from '@base-ui/react/switch';
 import { Link, usePage } from '@inertiajs/react';
 import clsx from 'clsx';
@@ -50,7 +50,7 @@ const Logo = () => (
     <Link
         href="/dashboard"
         aria-label="StallSpot home"
-        className="inline-block rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sidebar-ring"
+        className="focus-visible:outline-sidebar-ring inline-block rounded-md focus-visible:outline-2 focus-visible:outline-offset-4"
     >
         <img
             src="/images/logo-landscape.png"
@@ -76,8 +76,8 @@ export default function DashboardLayout({ children }: PropsWithChildren) {
     const closeMenu = () => setIsMenuOpen(false);
 
     return (
-        <div className="min-h-screen bg-background text-foreground lg:flex">
-            <header className="flex h-16 items-center justify-between border-b border-sidebar-border bg-sidebar px-6 lg:hidden">
+        <div className="bg-background text-foreground min-h-screen lg:flex">
+            <header className="border-sidebar-border bg-sidebar flex h-16 items-center justify-between border-b px-6 lg:hidden">
                 <Logo />
                 <button
                     type="button"
@@ -86,7 +86,7 @@ export default function DashboardLayout({ children }: PropsWithChildren) {
                     aria-expanded={isMenuOpen}
                     aria-controls="dashboard-menu"
                     data-test="dashboard-menu-toggle"
-                    className="-mr-2 flex size-11 cursor-pointer items-center justify-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sidebar-ring"
+                    className="focus-visible:outline-sidebar-ring -mr-2 flex size-11 cursor-pointer items-center justify-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-2"
                 >
                     {isMenuOpen ? (
                         <X size={24} strokeWidth={1.5} />
@@ -99,7 +99,7 @@ export default function DashboardLayout({ children }: PropsWithChildren) {
             <aside
                 id="dashboard-menu"
                 className={clsx(
-                    'flex-col border-b border-sidebar-border bg-sidebar p-4 text-sidebar-foreground lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-64 lg:shrink-0 lg:overflow-y-auto lg:border-r lg:border-b-0',
+                    'border-sidebar-border bg-sidebar text-sidebar-foreground flex-col border-b p-4 lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-64 lg:shrink-0 lg:overflow-y-auto lg:border-r lg:border-b-0',
                     isMenuOpen ? 'flex' : 'hidden',
                 )}
             >
@@ -131,11 +131,19 @@ export default function DashboardLayout({ children }: PropsWithChildren) {
                     })}
                 </nav>
 
-                <div className="mt-4 flex flex-col gap-1 border-t border-sidebar-border pt-4 lg:mt-auto">
+                <div className="border-sidebar-border mt-4 flex flex-col gap-1 border-t pt-4 lg:mt-auto">
                     <Link
                         href={profileUrl}
                         onClick={closeMenu}
-                        className={clsx(itemClass, idleClass)}
+                        aria-current={
+                            currentPath === profileUrl ? 'page' : undefined
+                        }
+                        className={clsx(
+                            itemClass,
+                            currentPath === profileUrl
+                                ? currentClass
+                                : idleClass,
+                        )}
                     >
                         <CircleUser className="size-5" strokeWidth={1.5} />
                         Profile
@@ -149,9 +157,9 @@ export default function DashboardLayout({ children }: PropsWithChildren) {
                                 updateAppearance(checked ? 'dark' : 'light')
                             }
                             data-test="dashboard-theme-switch"
-                            className="ml-auto flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border border-input bg-muted px-0.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sidebar-ring data-checked:border-sidebar-primary data-checked:bg-sidebar-primary"
+                            className="border-input bg-muted focus-visible:outline-sidebar-ring data-checked:border-sidebar-primary data-checked:bg-sidebar-primary ml-auto flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border px-0.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
                         >
-                            <Switch.Thumb className="size-4.5 rounded-full bg-muted-foreground transition-transform data-checked:translate-x-5 data-checked:bg-sidebar-primary-foreground" />
+                            <Switch.Thumb className="bg-muted-foreground data-checked:bg-sidebar-primary-foreground size-4.5 rounded-full transition-transform data-checked:translate-x-5" />
                         </Switch.Root>
                     </label>
                     <Link
@@ -160,7 +168,7 @@ export default function DashboardLayout({ children }: PropsWithChildren) {
                         as="button"
                         className={clsx(
                             itemClass,
-                            'border-transparent text-destructive hover:bg-sidebar-accent',
+                            'text-destructive hover:bg-sidebar-accent border-transparent',
                         )}
                     >
                         <LogOut className="size-5" strokeWidth={1.5} />

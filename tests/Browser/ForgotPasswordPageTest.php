@@ -15,7 +15,7 @@ it('redirects if the user is already logged in', function () {
 
     $this->actingAs($user);
     visit('/forgot-password')
-        ->assertPathIs('/events');
+        ->assertPathIs('/');
 });
 
 it('non-existent users cannot request a password reset link', function () {

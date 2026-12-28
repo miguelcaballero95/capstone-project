@@ -21,7 +21,7 @@ it('redirects if the user is already logged in', function () {
 
     $this->actingAs($user);
     visit('/reset-password/some-token')
-        ->assertPathIs('/events');
+        ->assertPathIs('/');
 });
 
 it('shows an error when using an invalid password reset token', function () {

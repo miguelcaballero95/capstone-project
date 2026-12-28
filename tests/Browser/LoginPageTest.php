@@ -8,14 +8,14 @@ it('loads the login page', function () {
         ->assertPathIs('/login');
 });
 
-it('redirects to events page if user is already logged in', function () {
+it('redirects to the home page if user is already logged in', function () {
 
     $user = User::factory()->create();
 
     $this->actingAs($user);
 
     visit('/login')
-        ->assertPathIs('/events');
+        ->assertPathIs('/');
 });
 
 it('logs in a user with valid credentials', function () {

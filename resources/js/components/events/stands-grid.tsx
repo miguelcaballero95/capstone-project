@@ -4,9 +4,10 @@ import { buttonVariants } from '../ui/button';
 
 type Props = {
     stands: Stand[];
+    canApply: boolean;
 };
 
-export const StandsGrid = ({ stands }: Props) => {
+export const StandsGrid = ({ stands, canApply }: Props) => {
     return (
         <section className="space-y-4">
             <div className="flex items-center gap-3">
@@ -64,7 +65,7 @@ export const StandsGrid = ({ stands }: Props) => {
                                     </div>
                                 </div>
                             )}
-                            {stand.applications.approved === 0 && (
+                            {canApply && stand.applications.approved === 0 && (
                                 <div className="mt-4 flex flex-col gap-2 border-t border-slate-100 pt-4">
                                     <p className="text-sm text-slate-600">
                                         Interested in this stand? Send your

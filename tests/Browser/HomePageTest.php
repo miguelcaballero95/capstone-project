@@ -29,12 +29,12 @@ it('navigates to the register page', function () {
         ->assertPathIs('/register');
 });
 
-it('redirects to events page if user is logged in', function () {
+it('loads the home page for logged in users', function () {
 
     $user = User::factory()->create();
 
     $this->actingAs($user);
 
     visit('/')
-        ->assertPathIs('/events');
+        ->assertPathIs('/');
 });

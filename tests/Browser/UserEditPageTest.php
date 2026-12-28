@@ -5,7 +5,7 @@ use Illuminate\Support\Facades\Auth;
 
 it('loads the user edit page', function () {
 
-    $user = User::factory()->create();
+    $user = User::factory()->vendor()->create();
     $this->actingAs($user);
 
     visit('/profile')
@@ -23,7 +23,7 @@ it('redirects if the user is not logged in', function () {
 
 it('updates the user profile with all valid data', function () {
 
-    $user = User::factory()->create();
+    $user = User::factory()->vendor()->create();
     $this->actingAs($user);
 
     visit('/profile')
@@ -39,7 +39,7 @@ it('updates the user profile with all valid data', function () {
 
 it('shows validation errors when required fields are missing', function () {
 
-    $user = User::factory()->create();
+    $user = User::factory()->vendor()->create();
     $this->actingAs($user);
 
     visit('/profile')
@@ -56,8 +56,8 @@ it('shows validation errors when required fields are missing', function () {
 
 it('shows validation error when email is already taken', function () {
 
-    $user1 = User::factory()->create(['email' => 'existing@example.com']);
-    $user2 = User::factory()->create();
+    $user1 = User::factory()->vendor()->create(['email' => 'existing@example.com']);
+    $user2 = User::factory()->vendor()->create();
 
     Auth::login($user2);
 
@@ -65,4 +65,16 @@ it('shows validation error when email is already taken', function () {
         ->fill('email', $user1->email)
         ->press('Save changes')
         ->assertSee('The email has already been taken.');
+});
+
+it('saves the organizer profile from the dashboard', function () {
+    $this->actingAs(User::factory()->organizer()->create());
+
+    visit('/profile')
+        ->assertPathIs('/dashboard/profile')
+        ->fill('businessName', 'Jane Markets')
+        ->press('Save changes')
+        ->assertPathIs('/dashboard/profile')
+        ->assertSee('Profile updated successfully.')
+        ->assertNoJavaScriptErrors();
 });

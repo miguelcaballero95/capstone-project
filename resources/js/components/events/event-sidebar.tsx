@@ -45,14 +45,16 @@ export const EventSidebar = ({ event }: Props) => {
                         <dd>{event.organizer.business_name}</dd>
                     </div>
                 )}
-                <div className="flex items-center gap-2">
-                    <dt className="sr-only">Organizer email</dt>
-                    <Mail
-                        className="size-4 shrink-0 text-blue-700"
-                        aria-hidden="true"
-                    />
-                    <dd>{event.organizer.email}</dd>
-                </div>
+                {event.organizer.email && (
+                    <div className="flex items-center gap-2">
+                        <dt className="sr-only">Organizer email</dt>
+                        <Mail
+                            className="size-4 shrink-0 text-blue-700"
+                            aria-hidden="true"
+                        />
+                        <dd>{event.organizer.email}</dd>
+                    </div>
+                )}
             </section>
             <section className="space-y-3">
                 <h2 className="text-xl font-extrabold tracking-tight text-slate-950">

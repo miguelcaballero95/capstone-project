@@ -5,42 +5,41 @@ namespace App\Http\Controllers;
 use App\EventCategory;
 use App\Models\Event;
 use App\OntarioCity;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Gate;
 use Inertia\Response;
 
 class EventController extends Controller
 {
-    public function index(Request $request): Response|RedirectResponse
+    public function index(Request $request): Response
     {
-        if ($request->user()?->role === 'organizer') {
-            return redirect()->route('dashboard.events.index');
-        }
-
         return inertia('events/vendor/index', $this->vendorEvents($request));
     }
 
-    public function show(Request $request, Event $event): Response|RedirectResponse
+    public function show(Request $request, Event $event): Response
     {
-        Gate::authorize('view', $event);
+        $isGuest = $request->user() === null;
 
-        if ($request->user()?->role === 'organizer') {
-            return redirect()->route('dashboard.events.show', $event);
+        // Brings a guest back to this event after they log in or register.
+        if ($isGuest) {
+            redirect()->setIntendedUrl(route('events.show', $event));
         }
 
         $mapImage = $event->map_path ? "/storage/$event->map_path" : null;
 
-        $event = [
+        $details = [
             ...$this->mapEventSummary($event->toArray()),
             'map_path' => $mapImage,
             'location' => $event->location,
             'organizer' => [
                 'id' => $event->user_id,
                 'business_name' => $event->user->business_name,
-                'email' => $event->user->email,
             ],
-            'stands' => $event->stands->map(function ($stand) {
+        ];
+
+        // Guests get neither the organizer email nor the stands.
+        if (! $isGuest) {
+            $details['organizer']['email'] = $event->user->email;
+            $details['stands'] = $event->stands->map(function ($stand) {
                 $stand->load('applications');
 
                 return [
@@ -53,11 +52,11 @@ class EventController extends Controller
                         'pending' => $stand->applications->where('status', 'pending')->count(),
                     ],
                 ];
-            })->toArray(),
-        ];
+            })->toArray();
+        }
 
         return inertia('events/show', [
-            'event' => $event,
+            'event' => $details,
         ]);
     }
 

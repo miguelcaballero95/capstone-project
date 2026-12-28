@@ -126,14 +126,14 @@ it('shows validation errors when email is already taken', function () {
     $this->assertGuest();
 });
 
-it('redirects to events page if user is already logged in', function () {
+it('redirects to the home page if user is already logged in', function () {
 
     $user = User::factory()->create();
 
     $this->actingAs($user);
 
     visit('/register')
-        ->assertPathIs('/events');
+        ->assertPathIs('/');
 });
 
 it('redirects to login page when clicking on the login link', function () {

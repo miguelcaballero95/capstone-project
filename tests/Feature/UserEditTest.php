@@ -4,7 +4,7 @@ use App\Models\User;
 
 it('loads the user edit page', function () {
 
-    $user = User::factory()->create();
+    $user = User::factory()->vendor()->create();
     $this->actingAs($user);
 
     $this->get('/profile')
@@ -21,7 +21,7 @@ it('redirects if the user is not logged in', function () {
 
 it('updates user information with valid data', function () {
 
-    $user = User::factory()->create();
+    $user = User::factory()->vendor()->create();
     $this->actingAs($user);
 
     $this->patch('/profile', [
@@ -45,7 +45,7 @@ it('updates user information with valid data', function () {
 
 it('fails when required fields are missing', function () {
 
-    $user = User::factory()->create();
+    $user = User::factory()->vendor()->create();
     $this->actingAs($user);
 
     $this->patch('/profile', [])
@@ -60,8 +60,8 @@ it('fails when required fields are missing', function () {
 
 it('fails when email is already taken', function () {
 
-    $user1 = User::factory()->create(['email' => 'user1@example.com']);
-    $user2 = User::factory()->create(['email' => 'user2@example.com']);
+    $user1 = User::factory()->vendor()->create(['email' => 'user1@example.com']);
+    $user2 = User::factory()->vendor()->create(['email' => 'user2@example.com']);
 
     $this->actingAs($user2);
 
@@ -74,4 +74,16 @@ it('fails when email is already taken', function () {
         'email' => 'The email has already been taken.',
     ]);
 
+});
+
+it('redirects organizers to their dashboard profile', function () {
+    $this->actingAs(User::factory()->organizer()->create())
+        ->get('/profile')
+        ->assertRedirect(route('dashboard.profile.edit'));
+});
+
+it('forbids organizers from updating through the vendor route', function () {
+    $this->actingAs(User::factory()->organizer()->create())
+        ->patch('/profile', [])
+        ->assertForbidden();
 });

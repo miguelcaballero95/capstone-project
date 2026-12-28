@@ -1,8 +1,9 @@
 import { EventSidebar } from '@/components/events/event-sidebar';
+import { GuestStandsNotice } from '@/components/events/guest-stands-notice';
 import { StandsGrid } from '@/components/events/stands-grid';
 import { buttonVariants } from '@/components/ui/button';
 import type { EventDetails } from '@/types/event';
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, usePage } from '@inertiajs/react';
 import { ArrowLeft } from 'lucide-react';
 
 type Props = {
@@ -10,6 +11,10 @@ type Props = {
 };
 
 export default function EventShowPage({ event }: Props) {
+    const {
+        auth: { user },
+    } = usePage().props;
+
     return (
         <div className="mx-auto grid gap-8 lg:grid-cols-[380px_1fr] lg:items-start">
             <Head title="Event" />
@@ -37,7 +42,14 @@ export default function EventShowPage({ event }: Props) {
                         </p>
                     </section>
                 )}
-                <StandsGrid stands={event?.stands ?? []} />
+                {user ? (
+                    <StandsGrid
+                        stands={event.stands ?? []}
+                        canApply={user.role === 'vendor'}
+                    />
+                ) : (
+                    <GuestStandsNotice />
+                )}
             </div>
         </div>
     );

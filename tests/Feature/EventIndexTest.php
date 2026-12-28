@@ -1,11 +1,12 @@
 <?php
 
 use App\Models\User;
+use Inertia\Testing\AssertableInertia as Assert;
 
-it('redirects organizers to the dashboard events page', function () {
+it('loads the events page for organizers', function () {
     $this->actingAs(User::factory()->organizer()->create())
         ->get(route('events.index'))
-        ->assertRedirect(route('dashboard.events.index'));
+        ->assertOk();
 });
 
 it('loads the event vendor index page', function () {
@@ -17,7 +18,8 @@ it('loads the event vendor index page', function () {
         ->assertStatus(200);
 });
 
-it('redirects if the user is not logged in', function () {
+it('loads the events page for guests', function () {
     $this->get(route('events.index'))
-        ->assertRedirect(route('login'));
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page->component('events/vendor/index'));
 });

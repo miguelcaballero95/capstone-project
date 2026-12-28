@@ -86,7 +86,11 @@ const startIndex = (columnIndex: number): number =>
         .slice(0, columnIndex)
         .reduce((total, column) => total + column.posters.length, 0);
 
-export const Hero = () => {
+interface Props {
+    showRegister: boolean;
+}
+
+export const Hero = ({ showRegister }: Props) => {
     return (
         <section className="relative overflow-hidden">
             <div className="container py-12 md:py-16 lg:flex lg:min-h-208 lg:items-center lg:py-16">
@@ -99,18 +103,20 @@ export const Hero = () => {
                         One place for Ontario's market organizers and the
                         vendors who sell at them.
                     </p>
-                    <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-                        <Link
-                            href="/register"
-                            className={cn(
-                                buttonVariants({ size: 'lg' }),
-                                'h-11 px-5 text-base',
-                            )}
-                            data-test="hero-register-link"
-                        >
-                            Create an account
-                        </Link>
-                    </div>
+                    {showRegister && (
+                        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+                            <Link
+                                href="/register"
+                                className={cn(
+                                    buttonVariants({ size: 'lg' }),
+                                    'h-11 px-5 text-base',
+                                )}
+                                data-test="hero-register-link"
+                            >
+                                Create an account
+                            </Link>
+                        </div>
+                    )}
                 </div>
             </div>
             <div

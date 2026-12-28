@@ -47,7 +47,7 @@ it('registers a new organizer user', function () {
         'businessName' => 'Doe Enterprises',
         'email' => 'john.doe@example.com',
         'password' => 'Password123!',
-    ])->assertRedirect('/events');
+    ])->assertRedirect('/dashboard/events');
 
     $this->assertDatabaseHas('users', [
         'first_name' => 'John',

@@ -5,11 +5,14 @@ use App\Models\Event;
 use App\Models\User;
 use App\OntarioCity;
 
-it('sends organizers to the dashboard events page', function () {
+it('loads the event index page for organizers', function () {
     $this->actingAs(User::factory()->organizer()->create());
 
     visit('/events')
-        ->assertPathIs('/dashboard/events');
+        ->assertSee('Upcoming Events')
+        ->assertSee('Dashboard')
+        ->assertPathIs('/events')
+        ->assertNoJavaScriptErrors();
 });
 
 it('loads the event index page for vendors', function () {
@@ -19,9 +22,13 @@ it('loads the event index page for vendors', function () {
         ->assertSee('Upcoming Events');
 });
 
-it('redirects if the user is not logged in', function () {
+it('loads the event index page for guests', function () {
     visit('/events')
-        ->assertPathIs('/login');
+        ->assertSee('Upcoming Events')
+        ->assertSee('Log in')
+        ->assertDontSee('Applications')
+        ->assertPathIs('/events')
+        ->assertNoJavaScriptErrors();
 });
 
 it('shows all events created by many organizers for vendors', function () {

@@ -4,7 +4,7 @@ import { HowItWorks } from '@/components/home/how-it-works';
 import { Markets, type Option } from '@/components/home/markets';
 import { buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import { Link } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 
 interface Props {
     categories: Option[];
@@ -12,41 +12,73 @@ interface Props {
 }
 
 export default function HomePage({ categories, cities }: Props) {
+    const {
+        auth: { user },
+    } = usePage().props;
+
     return (
         <div className="dark bg-background text-foreground min-h-screen overflow-x-clip">
-            <header className="container flex h-16 items-center justify-between">
-                <Link href="/" aria-label="StallSpot home" className="shrink-0">
+            <header className="container flex min-h-16 flex-wrap items-center justify-between gap-y-2 py-2">
+                <Link
+                    href="/"
+                    aria-label="StallSpot home"
+                    className="flex h-12 shrink-0 items-center"
+                >
                     <img
                         src="/images/logo-landscape-white.png"
                         alt=""
-                        className="-my-8 -ml-4 h-auto w-32 min-[400px]:-ml-5 min-[400px]:w-40 md:-ml-7 md:w-52"
+                        className="-my-8 -mr-8 -ml-4 h-auto w-32 min-[400px]:mr-0 min-[400px]:-ml-5 min-[400px]:w-40 md:-ml-7 md:w-52"
                     />
                 </Link>
-                <div className="flex items-center gap-3 min-[400px]:gap-5">
+                <div className="ml-auto flex items-center gap-2.5 min-[400px]:gap-5">
                     <Link
-                        href="/login"
+                        href="/events"
                         className="hover:text-primary text-sm font-medium whitespace-nowrap underline-offset-4 hover:underline"
-                        data-test="header-login-link"
+                        data-test="header-events-link"
                     >
-                        Log in
+                        Events
                     </Link>
-                    <Link
-                        href="/register"
-                        className={cn(
-                            buttonVariants({ size: 'lg' }),
-                            'h-10 px-3 text-sm min-[400px]:px-4',
-                        )}
-                        data-test="header-register-link"
-                    >
-                        Create account
-                    </Link>
+                    {user?.role === 'organizer' && (
+                        <Link
+                            href="/dashboard"
+                            className="hover:text-primary text-sm font-medium whitespace-nowrap underline-offset-4 hover:underline"
+                            data-test="header-dashboard-link"
+                        >
+                            Dashboard
+                        </Link>
+                    )}
+                    {!user && (
+                        <>
+                            <Link
+                                href="/login"
+                                className="hover:text-primary text-sm font-medium whitespace-nowrap underline-offset-4 hover:underline"
+                                data-test="header-login-link"
+                            >
+                                Log in
+                            </Link>
+                            <Link
+                                href="/register"
+                                className={cn(
+                                    buttonVariants({ size: 'lg' }),
+                                    'h-10 px-3 text-sm min-[400px]:px-4',
+                                )}
+                                data-test="header-register-link"
+                            >
+                                Create account
+                            </Link>
+                        </>
+                    )}
                 </div>
             </header>
             <main>
-                <Hero />
+                <Hero showRegister={!user} />
                 <HowItWorks />
                 <Audiences />
-                <Markets categories={categories} cities={cities} />
+                <Markets
+                    categories={categories}
+                    cities={cities}
+                    showRegister={!user}
+                />
             </main>
             <footer className="container">
                 <div className="border-border flex flex-wrap items-center justify-between gap-4 border-t py-6">

@@ -42,12 +42,3 @@ it('forbids a vendor from viewing the dashboard event page', function () {
         ->get(route('dashboard.events.show', $event))
         ->assertForbidden();
 });
-
-it('redirects an organizer from the public event page to the dashboard', function () {
-    $organizer = User::factory()->organizer()->create();
-    $event = createEventTest($organizer);
-
-    $this->actingAs($organizer)
-        ->get(route('events.show', $event))
-        ->assertRedirect(route('dashboard.events.show', $event));
-});

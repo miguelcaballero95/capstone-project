@@ -10,6 +10,7 @@ export interface Option {
 interface Props {
     categories: Option[];
     cities: Option[];
+    showRegister: boolean;
 }
 
 const labels = (options: Option[]): string =>
@@ -18,7 +19,7 @@ const labels = (options: Option[]): string =>
         .map((option) => option.label)
         .join(', ');
 
-export const Markets = ({ categories, cities }: Props) => {
+export const Markets = ({ categories, cities, showRegister }: Props) => {
     return (
         <section className="container">
             <div className="border-border border-t py-12 md:py-16">
@@ -44,16 +45,18 @@ export const Markets = ({ categories, cities }: Props) => {
                         </p>
                     </div>
                 </div>
-                <Link
-                    href="/register"
-                    className={cn(
-                        buttonVariants({ size: 'lg' }),
-                        'mt-10 h-11 px-5 text-base',
-                    )}
-                    data-test="cta-register-link"
-                >
-                    Create an account
-                </Link>
+                {showRegister && (
+                    <Link
+                        href="/register"
+                        className={cn(
+                            buttonVariants({ size: 'lg' }),
+                            'mt-10 h-11 px-5 text-base',
+                        )}
+                        data-test="cta-register-link"
+                    >
+                        Create an account
+                    </Link>
+                )}
             </div>
         </section>
     );

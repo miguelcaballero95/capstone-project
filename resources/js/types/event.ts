@@ -18,7 +18,7 @@ export type EventDetails = EventSummary & {
     organizer: {
         id: number;
         business_name?: string;
-        email: string;
+        email?: string;
     };
     location?: string;
     map_path?: string;

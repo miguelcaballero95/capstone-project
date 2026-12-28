@@ -15,11 +15,8 @@ it('loads the home page', function () {
         );
 });
 
-it('redirects to events page if user is logged in', function () {
-    $user = User::factory()->create();
-
-    $this->actingAs($user);
-
-    $this->get('/')
-        ->assertRedirect('/events');
+it('loads the home page for logged in users', function () {
+    $this->actingAs(User::factory()->vendor()->create())
+        ->get('/')
+        ->assertOk();
 });

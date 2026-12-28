@@ -21,7 +21,7 @@ Copy may only describe what is in this list. Source: `routes/web.php`, controlle
 ### Guest
 - Create an account as organizer or vendor: first name, last name, business name, email, password (min 8, mixed case, number, symbol).
 - Log in. Request a password reset link by email. Set a new password.
-- Guests cannot browse events. The home page is the only public page.
+- Browse, filter and search upcoming events, and open an event: everything a vendor sees except the stands and the organizer email. The page asks them to log in or create an account to see stands and apply, and brings them back to the event afterwards.
 
 ### Organizer
 - Create an event: name, address, city, start and end date, category, description, featured image, venue map image (static image upload, max 2 MB each).
@@ -32,7 +32,8 @@ Copy may only describe what is in this list. Source: `routes/web.php`, controlle
 - Delete an event on a confirmation page that shows how many stands and applications go with it, lists approved vendors with their email, and asks to type the event name when there are any. Vendors are not notified.
 - On the event page, see per stand: pending count, approved count, and a link to review.
 - See all applications for their events, filter by status, open one (business name, email, message, submitted date), and **approve or reject** it while it is pending. Approving rejects the other pending applications for that stand, and a stand has one approved vendor at most.
-- Edit profile: first name, last name, email, business name, description.
+- Browse events and open any event, including stands, without applying.
+- Edit profile (in the dashboard, `/dashboard/profile`): first name, last name, email, business name, description.
 
 ### Vendor
 - Browse upcoming events: filter by category and city, search by name or description.
@@ -48,7 +49,7 @@ Copy may only describe what is in this list. Source: `routes/web.php`, controlle
 - **Application statuses**: pending, approved, rejected.
 
 ### Never claim
-Interactive or clickable floor maps, booth selection on a map, payments or fees, a free plan or any pricing, messaging between users, notifications, reviews or ratings, analytics, public event browsing, user counts ("hundreds of organizers"), "secure processing", "instant setup in 5 minutes". The venue map is **a picture the organizer uploads**; call it "venue map", never "interactive map".
+Interactive or clickable floor maps, booth selection on a map, payments or fees, a free plan or any pricing, messaging between users, notifications, reviews or ratings, analytics, user counts ("hundreds of organizers"), "secure processing", "instant setup in 5 minutes". The venue map is **a picture the organizer uploads**; call it "venue map", never "interactive map".
 
 ## 3. Principles
 
@@ -179,7 +180,7 @@ Keep shadcn (`resources/js/components/ui/*`). Do not hand-edit them for style; t
 - **Tables** (organizer events, applications): no zebra, 1px row dividers, row height 56px, header 14px/600 muted, right-align numbers. The row is a link to its record. On mobile, collapse to stacked rows.
 - **Alerts** (`SuccessAlert`): left 3px bar in the status color, text on `--success-surface`, dismissible. Flash text keeps the controller's wording.
 - **Empty states**: left-aligned, one sentence of what is missing, one action. See copy in 10.
-- **Header** (`site-header.tsx`): 64px, `--card` with bottom border. Logo left (the existing landscape logo, 40px high), links `Events`, `Applications` right-aligned beside the profile menu (16px/500) with a 2px pine underline on the current page, profile menu at the far right with a `Theme` radio group (Light, Dark, System; Sun, Moon, Monitor icons). The mobile menu has the same three options above `Log out`. Fix: header is currently not marking the current page.
+- **Header** (`site-header.tsx`): 64px, `--card` with bottom border. Logo left (the existing landscape logo, 40px high), links right-aligned beside the profile menu (16px/500): `Events`, `Applications` for vendors; `Events`, `Dashboard` for organizers, whose `Profile` item opens `/dashboard/profile`. Guests get `Events`, `Log in` and `Create account`, with no profile menu. The current page has a 2px pine underline. The profile menu is at the far right with a `Theme` radio group (Light, Dark, System; Sun, Moon, Monitor icons). The mobile menu has the same three options above `Log out`. Fix: header is currently not marking the current page.
 - **Missing-details checklist**: warning surface, list of missing items, each with an `Edit event` link. Same shape as today, token colors.
 - **Home poster** (home only): typographic event poster built in CSS, 14px radius, flat brand fill (Canopy, Tomato, Chalk, Marigold), headline in Bricolage, one data line in Hanken. See 9.
 
@@ -214,7 +215,7 @@ its stands. Vendors apply ...         └────────────┘
 4. **What's listed**: categories and cities as two plain text lists (section 2 vocabularies), under the heading `Markets across Ontario`.
 5. **Closing**: `Create an account` CTA with one line: `Choose organizer or vendor when you sign up.` Footer: logo, tagline, `© year StallSpot`.
 
-Header on home: transparent over Pine Night, `Log in` text link, `Create account` button. Keep `data-test` attributes: `header-login-link`, `header-register-link`, `hero-register-link`, `cta-register-link`.
+Header on home: transparent over Pine Night, `Events` link, then `Log in` text link and `Create account` button. Logged-in users see `Events` (plus `Dashboard` for organizers) and no `Create account` buttons anywhere on the page. It wraps to two rows on very narrow screens. Keep `data-test` attributes: `header-login-link`, `header-register-link`, `hero-register-link`, `cta-register-link`.
 
 ## 10. Auth pages (login, register, forgot, reset)
 
@@ -241,7 +242,7 @@ Page titles are h1 Bricolage, with the primary action on the same row, right-ali
 |---|---|---|---|
 | Events (organizer) | `My events` | `Create event` | Table: name, dates, city, stands, setup state. Link `Past events` shown only if any exist. |
 | Events (vendor) | `Upcoming events` | none | Filter bar: search, category, city. Result count under the bar. |
-| Event (vendor) | event name | none | Sidebar: image, dates, address, city, category, organizer, venue map image. Content: stand list. Organizers have their own page under Dashboard. |
+| Event (vendor) | event name | none | Sidebar: image, dates, address, city, category, organizer, venue map image. Content: stand list. Guests see `Log in or create an account to see the stands and apply.` with `Create account` and `Log in` in place of the list, and no organizer email. Organizers see the list without `Apply for this stand`. |
 | Create / edit event | `Create event` / `Edit event` | `Create event` / `Save changes` | Sections: Event details, Images, Stands. Each section is one bordered block with a short description. |
 | Delete event | `Delete {name}?` | `Delete event` | See Dashboard. Secondary `Cancel`. |
 | Applications (vendor) | `My applications` | none | Status filter, table. Organizers have their own page under Dashboard. |

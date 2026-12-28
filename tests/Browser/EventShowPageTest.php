@@ -29,25 +29,34 @@ it('loads the event show page as vendor', function () {
 
 });
 
-it('redirects to login if not logged in', function () {
+it('asks guests to log in or register to see the stands', function () {
 
-    $event = createEventTest(User::factory()->organizer()->create());
+    $event = createCompleteEventTest(User::factory()->organizer()->create());
 
     visit("/events/{$event->id}")
+        ->assertSee('Log in or create an account to see the stands and apply.')
+        ->assertDontSee('Apply for this stand')
+        ->assertNoJavaScriptErrors()
+        ->click('@guest-register-link')
+        ->assertPathIs('/register');
+
+    visit("/events/{$event->id}")
+        ->click('@guest-login-link')
         ->assertPathIs('/login');
 
 });
 
-it('returns 403 if organizer tries to view another organizer event', function () {
+it('lets an organizer view another organizer event without applying', function () {
 
     $organizer1 = User::factory()->organizer()->create();
     $organizer2 = User::factory()->organizer()->create();
-    $event1 = createEventTest($organizer1);
-    $event2 = createEventTest($organizer2);
+    $event = createCompleteEventTest($organizer2);
     $this->actingAs($organizer1);
-    visit("/events/{$event2->id}")
-        ->assertSee('403')
-        ->assertPathIs("/events/{$event2->id}");
+    visit("/events/{$event->id}")
+        ->assertSee('Stand 1')
+        ->assertDontSee('Apply for this stand')
+        ->assertPathIs("/events/{$event->id}")
+        ->assertNoJavaScriptErrors();
 });
 
 it('loads the event details', function () {
