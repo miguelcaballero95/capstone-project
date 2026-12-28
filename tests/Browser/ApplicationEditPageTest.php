@@ -91,8 +91,10 @@ it('updates the application message', function () {
 it('deletes the application', function () {
     $this->actingAs($this->vendor);
 
-    visit("/applications/{$this->application->id}/edit")
+    visit("/applications/{$this->application->id}")
         ->press('@delete-application-button')
+        ->assertSee("Delete this application? This can't be undone.")
+        ->press('@confirm-delete-application-button')
         ->assertPathIs('/applications')
         ->assertSee('Application deleted successfully.');
 });

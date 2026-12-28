@@ -85,6 +85,16 @@ export type Application = {
     event: EventDetails;
 };
 
+export type VendorApplicationRow = {
+    id: number;
+    event_name: string;
+    event_dates: string;
+    city: string;
+    stand_label: string;
+    status: Application['status'];
+    submitted_at: string;
+};
+
 export type EventPeriod = 'upcoming' | 'past';
 
 export type DashboardStand = {

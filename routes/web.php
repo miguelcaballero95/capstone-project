@@ -76,18 +76,20 @@ Route::middleware('auth')->group(function () {
         ->middleware('role:vendor')
         ->name('profile.update');
     // Applications
-    Route::get('/applications', [ApplicationController::class, 'index'])
-        ->name('applications.index');
-    Route::get('/applications/create', [ApplicationController::class, 'create'])
-        ->name('applications.create');
-    Route::get('/applications/{application}', [ApplicationController::class, 'show'])
-        ->name('applications.show');
-    Route::post('/applications', [ApplicationController::class, 'store'])
-        ->name('applications.store');
-    Route::get('/applications/{application}/edit', [ApplicationController::class, 'edit'])
-        ->name('applications.edit');
-    Route::patch('/applications/{application}', [ApplicationController::class, 'update'])
-        ->name('applications.update');
-    Route::delete('/applications/{application}', [ApplicationController::class, 'destroy'])
-        ->name('applications.destroy');
+    Route::middleware('role:vendor')->group(function () {
+        Route::get('/applications', [ApplicationController::class, 'index'])
+            ->name('applications.index');
+        Route::get('/applications/create', [ApplicationController::class, 'create'])
+            ->name('applications.create');
+        Route::get('/applications/{application}', [ApplicationController::class, 'show'])
+            ->name('applications.show');
+        Route::post('/applications', [ApplicationController::class, 'store'])
+            ->name('applications.store');
+        Route::get('/applications/{application}/edit', [ApplicationController::class, 'edit'])
+            ->name('applications.edit');
+        Route::patch('/applications/{application}', [ApplicationController::class, 'update'])
+            ->name('applications.update');
+        Route::delete('/applications/{application}', [ApplicationController::class, 'destroy'])
+            ->name('applications.destroy');
+    });
 });

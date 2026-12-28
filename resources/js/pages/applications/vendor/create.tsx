@@ -1,53 +1,40 @@
-import { store } from '@/actions/App/Http/Controllers/ApplicationController';
+import { ApplicationHeader } from '@/components/applications/application-header';
+import { MessageField } from '@/components/applications/message-field';
+import { StandSummary } from '@/components/applications/stand-summary';
 import { Button } from '@/components/ui/button';
-import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
-import { EventDetails, Stand } from '@/types/event';
+import { store } from '@/routes/applications';
+import { show } from '@/routes/events';
+import type { EventDetails, Stand } from '@/types/event';
 import { Form, Head } from '@inertiajs/react';
-import { Send } from 'lucide-react';
 
 type Props = {
     stand: Stand;
     event: EventDetails;
 };
 
-export default function CreateApplicationPage({ stand }: Props) {
+export default function CreateApplicationPage({ stand, event }: Props) {
+    const title = `Apply for stand ${stand.label}`;
+
     return (
         <>
-            <Head title="Create Application" />
-            <h2 className="text-xl font-extrabold tracking-tight text-slate-950">
-                Your application
-            </h2>
-            <p className="mt-1 text-sm text-slate-600">
-                Tell the organizer why this stand is a good fit for you.
-            </p>
-            <Form action={store()} method="post" className="mt-5 space-y-5">
+            <Head title={title} />
+            <ApplicationHeader
+                title={title}
+                backHref={show(event.id)}
+                backLabel="Back to event"
+            />
+            <StandSummary event={event} stand={stand} />
+            <Form action={store()} className="space-y-4">
                 {({ errors, processing }) => (
                     <>
                         <input type="hidden" name="stand_id" value={stand.id} />
-                        <div className="space-y-2">
-                            <Label htmlFor="message">Message of interest</Label>
-                            <Textarea
-                                id="message"
-                                name="message"
-                                rows={6}
-                                placeholder="Introduce yourself, what you'll showcase, and what you need from the stand."
-                                aria-invalid={!!errors.message}
-                                className="min-h-40 bg-white"
-                            />
-                            {errors.message && (
-                                <p className="text-destructive text-sm font-medium">
-                                    {errors.message}
-                                </p>
-                            )}
-                        </div>
+                        <MessageField error={errors.message} />
                         <Button
                             type="submit"
                             disabled={processing}
                             data-test="submit-application-button"
-                            className="btn-primary flex items-center justify-center gap-2 sm:w-auto sm:px-6"
+                            className="h-11 px-4 md:h-9"
                         >
-                            <Send className="size-4" aria-hidden="true" />
                             Send application
                         </Button>
                     </>

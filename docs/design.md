@@ -245,8 +245,8 @@ Page titles are h1 Bricolage, with the primary action on the same row, right-ali
 | Event (public) | event name | none | Sidebar: image, dates, address, city, category, organizer, venue map image. Content: stand list. Guests see `Log in or create an account to see the stands and apply.` with `Create account` and `Log in` in place of the list, and no organizer email. Organizers see the list without `Apply for this stand`. |
 | Create / edit event | `Create event` / `Edit event` | `Create event` / `Save changes` | Sections: Event details, Images, Stands. Each section is one bordered block with a short description. |
 | Delete event | `Delete {name}?` | `Delete event` | See Dashboard. Secondary `Cancel`. |
-| Applications (vendor) | `My applications` | none | Status filter, table. Organizers have their own page under Dashboard. |
-| Application (vendor) | `Application details` | pending: `Edit application`, `Delete application` | Shows the event, the stand, the message, submitted date, status chip. |
+| Applications (vendor) | `My applications` | none | Vendors only. Status links as on the dashboard, table (event, stand, submitted, status), newest first, 10 per page. |
+| Application (vendor) | `Application details` | pending: `Edit application`, `Delete application` | Status chip with one sentence on the outcome, submitted date, stand, message. Event sidebar. `Delete application` swaps in place for a confirmation. |
 | Apply | `Apply for stand {label}` | `Send application` | One textarea with a live `n / 1000` counter. |
 | Profile | `Profile` | `Save changes` | |
 

@@ -1,72 +1,18 @@
-import { ApplicationStatus } from '@/components/applications/application-status';
-import { ApplicationVendorActions } from '@/components/applications/application-vendor-actions';
 import { EventSidebar } from '@/components/events/event-sidebar';
-import { SuccessAlert } from '@/components/shared/alerts/success';
 import { usePage } from '@inertiajs/react';
-import { Ruler, Store, Ticket } from 'lucide-react';
 import { PropsWithChildren } from 'react';
 
 export default function ApplicationsLayout({ children }: PropsWithChildren) {
-    const { event, stand, application } = usePage().props;
-    return (
-        <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[380px_1fr] lg:items-start">
-            <EventSidebar event={event} />
-            <div className="space-y-6">
-                <header className="flex flex-wrap items-start justify-between gap-4">
-                    <h1 className="text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
-                        {application
-                            ? 'Application details'
-                            : 'Apply for stand ' + stand.label}
-                    </h1>
-                    <ApplicationVendorActions application={application} />
-                </header>
-                <SuccessAlert />
-                <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-                    <p className="mb-4 flex items-center gap-1.5 border-b border-slate-100 pb-3 text-sm font-semibold text-slate-600">
-                        <Ticket
-                            className="size-4 shrink-0 text-blue-700"
-                            aria-hidden="true"
-                        />
-                        {event.name}
-                    </p>
-                    <div className="flex items-start gap-3">
-                        <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
-                            <Store className="size-5" aria-hidden="true" />
-                        </div>
-                        <div className="min-w-0 flex-1">
-                            <div className="flex items-start justify-between gap-3">
-                                <h2 className="text-xl font-extrabold tracking-tight text-slate-950">
-                                    {stand.label}
-                                </h2>
-                                {stand.size && (
-                                    <span className="flex shrink-0 items-center gap-1 rounded-full bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-700">
-                                        <Ruler
-                                            className="size-3"
-                                            aria-hidden="true"
-                                        />
-                                        {stand.size}
-                                    </span>
-                                )}
-                            </div>
-                            {stand.description && (
-                                <p className="mt-2 max-w-prose text-sm leading-6 text-slate-600">
-                                    {stand.description}
-                                </p>
-                            )}
-                        </div>
-                    </div>
-                </section>
+    const { event } = usePage().props;
 
-                <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-                    {application && (
-                        <p className="mb-4">
-                            <ApplicationStatus
-                                applicationStatus={application.status}
-                            />
-                        </p>
-                    )}
-                    {children}
-                </section>
+    // The page content comes first in the DOM so small screens show it before the event.
+    return (
+        <div className="grid gap-8 lg:grid-cols-[360px_minmax(0,1fr)] lg:items-start">
+            <div className="space-y-6 lg:col-start-2 lg:row-start-1">
+                {children}
+            </div>
+            <div className="lg:col-start-1 lg:row-start-1">
+                <EventSidebar event={event} />
             </div>
         </div>
     );

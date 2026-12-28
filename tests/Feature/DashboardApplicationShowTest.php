@@ -55,8 +55,8 @@ it('forbids vendors', function () {
         ->assertForbidden();
 });
 
-it('redirects an organizer from the vendor page to the dashboard', function () {
+it('forbids organizers on the vendor page', function () {
     $this->actingAs($this->organizer)
         ->get(route('applications.show', $this->application))
-        ->assertRedirect(route('dashboard.applications.show', $this->application));
+        ->assertForbidden();
 });

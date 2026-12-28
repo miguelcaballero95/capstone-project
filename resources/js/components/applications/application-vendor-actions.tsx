@@ -1,45 +1,69 @@
-import {
-    destroy,
-    edit,
-} from '@/actions/App/Http/Controllers/ApplicationController';
-import { Application } from '@/types/event';
+import { Button, buttonVariants } from '@/components/ui/button';
+import { destroy, edit } from '@/routes/applications';
 import { Form, Link } from '@inertiajs/react';
-import { Pencil, Trash } from 'lucide-react';
-import { Button, buttonVariants } from '../ui/button';
+import { useState } from 'react';
 
 type Props = {
-    application: null | Application;
+    applicationId: number;
 };
-export const ApplicationVendorActions = ({ application }: Props) => {
-    if (!application || application.status !== 'pending') {
-        return null;
+
+const buttonClass = 'h-11 px-4 md:h-9';
+
+export const ApplicationVendorActions = ({ applicationId }: Props) => {
+    const [isConfirming, setIsConfirming] = useState(false);
+
+    if (isConfirming) {
+        return (
+            <div className="bg-card space-y-4 rounded-lg border p-5">
+                <p>Delete this application? This can&apos;t be undone.</p>
+                <Form
+                    {...destroy.form(applicationId)}
+                    className="flex flex-wrap gap-3"
+                >
+                    {({ processing }) => (
+                        <>
+                            <Button
+                                type="submit"
+                                variant="destructive"
+                                disabled={processing}
+                                className={buttonClass}
+                                data-test="confirm-delete-application-button"
+                            >
+                                Delete application
+                            </Button>
+                            <Button
+                                type="button"
+                                variant="outline"
+                                className={buttonClass}
+                                onClick={() => setIsConfirming(false)}
+                            >
+                                Cancel
+                            </Button>
+                        </>
+                    )}
+                </Form>
+            </div>
+        );
     }
 
     return (
-        <div className="flex shrink-0 flex-wrap items-center gap-2">
+        <div className="flex flex-wrap gap-3">
             <Link
-                href={edit(application.id)}
-                type="button"
+                href={edit(applicationId)}
                 data-test="edit-application-button"
-                className={buttonVariants({
-                    variant: 'secondary',
-                    size: 'lg',
-                })}
+                className={buttonVariants({ className: buttonClass })}
             >
-                <Pencil aria-hidden="true" />
                 Edit application
             </Link>
-            <Form {...destroy.form(application.id)}>
-                <Button
-                    type="submit"
-                    variant="destructive"
-                    size="lg"
-                    data-test="delete-application-button"
-                >
-                    <Trash aria-hidden="true" />
-                    Delete application
-                </Button>
-            </Form>
+            <Button
+                type="button"
+                variant="outline"
+                className={`${buttonClass} border-destructive text-destructive hover:text-destructive`}
+                data-test="delete-application-button"
+                onClick={() => setIsConfirming(true)}
+            >
+                Delete application
+            </Button>
         </div>
     );
 };

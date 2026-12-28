@@ -1,11 +1,10 @@
-import { index } from '@/routes/dashboard/applications';
 import type { Application } from '@/types/event';
-import { Link } from '@inertiajs/react';
+import { Link, type InertiaLinkProps } from '@inertiajs/react';
 import clsx from 'clsx';
 
 type Props = {
     status: Application['status'] | null;
-    standId?: number;
+    hrefFor: (status: Application['status'] | null) => InertiaLinkProps['href'];
 };
 
 const options = [
@@ -15,7 +14,7 @@ const options = [
     { value: 'rejected', label: 'Rejected' },
 ] as const;
 
-export const StatusFilter = ({ status, standId }: Props) => {
+export const StatusFilter = ({ status, hrefFor }: Props) => {
     return (
         <nav aria-label="Filter by status" className="flex border-b">
             {options.map((option) => {
@@ -24,9 +23,7 @@ export const StatusFilter = ({ status, standId }: Props) => {
                 return (
                     <Link
                         key={option.label}
-                        href={index({
-                            query: { status: option.value, stand: standId },
-                        })}
+                        href={hrefFor(option.value)}
                         aria-current={isCurrent ? 'page' : undefined}
                         data-test={`status-filter-${option.value ?? 'all'}`}
                         className={clsx(

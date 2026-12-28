@@ -1,6 +1,6 @@
 import { ApplicationsTable } from '@/components/dashboard/applications/applications-table';
 import { EmptyApplications } from '@/components/dashboard/applications/empty-applications';
-import { StatusFilter } from '@/components/dashboard/applications/status-filter';
+import { StatusFilter } from '@/components/shared/status-filter';
 import { Pagination } from '@/components/shared/pagination';
 import { index } from '@/routes/dashboard/applications';
 import type {
@@ -28,7 +28,12 @@ export default function DashboardApplicationIndexPage({
             <h1 className="text-3xl leading-tight font-bold md:text-[2.5rem]">
                 Applications
             </h1>
-            <StatusFilter status={status} standId={stand?.id} />
+            <StatusFilter
+                status={status}
+                hrefFor={(value) =>
+                    index({ query: { status: value, stand: stand?.id } })
+                }
+            />
             {stand && (
                 <div className="flex flex-wrap items-center gap-x-2 text-sm">
                     <p>
@@ -38,7 +43,7 @@ export default function DashboardApplicationIndexPage({
                     <Link
                         href={index()}
                         data-test="clear-stand-filter"
-                        className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring md:min-h-9"
+                        className="text-primary focus-visible:outline-ring inline-flex min-h-11 items-center font-semibold underline underline-offset-4 focus-visible:outline-2 md:min-h-9"
                     >
                         Show all
                     </Link>

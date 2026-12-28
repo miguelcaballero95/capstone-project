@@ -16,18 +16,31 @@ use Inertia\Response;
 
 class ApplicationController extends Controller
 {
+    private const PER_PAGE = 10;
+
+    private const STATUSES = ['pending', 'approved', 'rejected'];
+
     /**
      * Display a listing of the resource.
      */
-    public function index(Request $request): Response|RedirectResponse
+    public function index(Request $request): Response
     {
-        if (Auth::user()->role === 'organizer') {
-            return redirect()->route('dashboard.applications.index');
-        }
+        $status = $request->query('status');
+        $status = in_array($status, self::STATUSES, true) ? $status : null;
+
+        $applications = Application::query()
+            ->where('user_id', Auth::id())
+            ->when($status, fn ($query) => $query->where('status', $status))
+            ->with('stand.event')
+            ->latest()
+            ->orderByDesc('id')
+            ->paginate(self::PER_PAGE)
+            ->withQueryString()
+            ->through(fn (Application $application) => $this->row($application));
 
         return inertia('applications/index', [
-            'applications' => $this->getVendorApplications($request),
-            'selectedStatus' => $request->query('status', null),
+            'applications' => $applications,
+            'status' => $status,
         ]);
     }
 
@@ -126,13 +139,9 @@ class ApplicationController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Application $application): Response|RedirectResponse
+    public function show(Application $application): Response
     {
         Gate::authorize('view', $application);
-
-        if (Auth::user()->role === 'organizer') {
-            return redirect()->route('dashboard.applications.show', $application);
-        }
 
         $stand = $application->stand;
         $event = $stand->event;
@@ -271,50 +280,26 @@ class ApplicationController extends Controller
     }
 
     /**
-     * @return list<array<string, mixed>>
-     */
-    private function getVendorApplications(Request $request): array
-    {
-        $status = $request->query('status');
-        $status = in_array($status, ['pending', 'approved', 'rejected']) ? $status : null;
-
-        $applications = Auth::user()
-            ->applications()
-            ->when($status, fn ($query) => $query->where('status', $status))
-            ->get();
-        $response = [];
-
-        foreach ($applications as $application) {
-            $response[] = $this->formattedApplication($application);
-        }
-
-        return $response;
-    }
-
-    /**
-     * Summary of formattedApplication
+     * Only what the table shows is sent to the frontend.
      *
-     * @return array<string, mixed>
+     * @return array{id: int, event_name: string, event_dates: string, city: string, stand_label: string, status: string, submitted_at: string|null}
      */
-    private function formattedApplication(Application $application): array
+    private function row(Application $application): array
     {
+        $event = $application->stand->event;
+        $city = (string) $event->getAttribute('city');
+
+        $startDate = date('M j, Y', (int) strtotime((string) $event->getAttribute('start_date')));
+        $endDate = date('M j, Y', (int) strtotime((string) $event->getAttribute('end_date')));
+
         return [
-            'id' => $application->id,
-            'stand_id' => $application->stand_id,
-            'user_id' => $application->user_id,
-            'message' => $application->message,
-            'status' => $application->status,
-            'submitted_at' => $application->created_at->format('M j, Y'),
-            'stand' => [
-                'id' => $application->stand->id,
-                'label' => $application->stand->label,
-                'size' => $application->stand->size,
-                'description' => $application->stand->description,
-            ],
-            'event' => [
-                'id' => $application->stand->event->id,
-                'name' => $application->stand->event->name,
-            ],
+            'id' => (int) $application->getKey(),
+            'event_name' => (string) $event->getAttribute('name'),
+            'event_dates' => $startDate === $endDate ? $startDate : "$startDate - $endDate",
+            'city' => OntarioCity::tryFrom($city)?->label() ?? $city,
+            'stand_label' => (string) $application->stand->getAttribute('label'),
+            'status' => (string) $application->getAttribute('status'),
+            'submitted_at' => $application->created_at?->format('M j, Y'),
         ];
     }
 }

@@ -26,7 +26,7 @@ it('shows empty message if a vendor has no applications', function () {
     $this->actingAs(User::factory()->vendor()->create());
 
     visit('/applications')
-        ->assertSee('Applications not found, come back later or select a different filter')
+        ->assertSee("You haven't applied for a stand yet.")
         ->click('@browse-events-button')
         ->assertPathIs('/events');
 });
@@ -48,19 +48,10 @@ it('shows applications table for vendor users', function () {
         ->assertPathIs('/applications');
 });
 
-it('redirects to application details when clicking event name for vendors', function () {
+it('opens the application from its row', function () {
     $this->actingAs($this->applicant);
     visit('/applications')
-        ->assertSee($this->application->stand->event->name)
-        ->click($this->application->stand->event->name)
-        ->assertPathIs("/applications/{$this->application->id}");
-});
-
-it('redirects to application details when clicking view button for vendors', function () {
-    $this->actingAs($this->applicant);
-    visit('/applications')
-        ->assertSee('View')
-        ->click('View')
+        ->click('@application-link')
         ->assertPathIs("/applications/{$this->application->id}");
 });
 
@@ -80,28 +71,14 @@ it('shows approved label for approved applications for vendors', function () {
         ->assertPathIs('/applications');
 });
 
-it('filters applications by approved status for vendors', function () {
+it('filters applications by status for vendors', function (string $status) {
     $this->actingAs($this->applicant);
-    createEventTest($this->user);
-    $this->application->update(['status' => 'approved']);
-    visit('/applications')
-        ->click('#status')
-        ->click('[role="option"]:has-text("Approved")')
-        ->assertSee('Approved')
-        ->assertDontSee('Pending')
-        ->assertDontSee('Rejected')
-        ->assertPathIs('/applications');
-});
 
-it('filters applications by rejected status for vendors', function () {
-    $this->actingAs($this->applicant);
-    createEventTest($this->user);
-    $this->application->update(['status' => 'rejected']);
     visit('/applications')
-        ->click('#status')
-        ->click('[role="option"]:has-text("Rejected")')
-        ->assertSee('Rejected')
-        ->assertDontSee('Pending')
-        ->assertDontSee('Approved')
-        ->assertPathIs('/applications');
-});
+        ->click("@status-filter-{$status}")
+        ->assertSee("No {$status} applications.")
+        ->assertDontSee($this->application->stand->event->name)
+        ->click('@show-all-button')
+        ->assertSee($this->application->stand->event->name)
+        ->assertNoJavaScriptErrors();
+})->with(['approved', 'rejected']);
