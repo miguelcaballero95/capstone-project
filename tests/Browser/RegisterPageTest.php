@@ -29,7 +29,7 @@ it('registers a new organizer user', function () {
         ->fill('email', 'john.doe@example.com')
         ->fill('password', 'Password123!')
         ->press('Create account')
-        ->assertPathIs('/dashboard/events');
+        ->assertPathIs('/dashboard');
 });
 
 it('shows validation errors when required fields are missing', function () {

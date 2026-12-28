@@ -144,3 +144,21 @@ export type DashboardApplication = {
     other_pending_count: number;
     is_stand_taken: boolean;
 };
+
+export type DashboardOverviewEvent = {
+    id: number;
+    name: string;
+    dates: string;
+    city: string;
+    taken: number;
+    pending: number;
+    open: number;
+};
+
+export type DashboardWaitingApplication = {
+    id: number;
+    vendor_name: string;
+    stand_label: string;
+    event_name: string;
+    submitted_at: string;
+};

@@ -40,7 +40,7 @@ class RegisterUserController extends Controller
         Auth::login($user);
 
         if ($user->role === 'organizer') {
-            return redirect()->route('dashboard.events.index');
+            return redirect()->route('dashboard.index');
         }
 
         return redirect()->intended('/events');

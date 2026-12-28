@@ -3,6 +3,7 @@
 use App\EventCategory;
 use App\Http\Controllers\ApplicationController;
 use App\Http\Controllers\Dashboard\DashboardApplicationController;
+use App\Http\Controllers\Dashboard\DashboardController;
 use App\Http\Controllers\Dashboard\DashboardEventController;
 use App\Http\Controllers\Dashboard\DashboardProfileController;
 use App\Http\Controllers\EventController;
@@ -45,9 +46,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [SessionController::class, 'destroy']);
 
     Route::middleware('role:organizer')->group(function () {
-        Route::get('/dashboard', function () {
-            return inertia('dashboard/index');
-        });
+        Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard.index');
         Route::get('/dashboard/events', [DashboardEventController::class, 'index'])->name('dashboard.events.index');
         Route::get('/dashboard/events/create', [DashboardEventController::class, 'create'])
             ->name('dashboard.events.create');
