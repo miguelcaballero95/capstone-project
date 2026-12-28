@@ -48,3 +48,19 @@ it('returns a guest to the event after registering as a vendor', function () {
         'password' => 'Password123!',
     ])->assertRedirect(route('events.show', $this->event));
 });
+
+it('sends a vendor only their own application for a stand', function () {
+    $vendor = User::factory()->vendor()->create();
+    $otherVendor = User::factory()->vendor()->create();
+    [$first, $second] = $this->event->stands()->orderBy('id')->get();
+
+    $application = $vendor->applications()->create(['stand_id' => $first->id, 'message' => 'Mine']);
+    $otherVendor->applications()->create(['stand_id' => $second->id, 'message' => 'Theirs']);
+
+    $this->actingAs($vendor)
+        ->get(route('events.show', $this->event))
+        ->assertInertia(fn (Assert $page) => $page
+            ->where('event.stands.0.application.id', $application->id)
+            ->where('event.stands.0.application.status', 'pending')
+            ->where('event.stands.1.application', null));
+});

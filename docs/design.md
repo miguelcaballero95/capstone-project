@@ -158,7 +158,7 @@ Home H1 scales down: 2.5rem on mobile, 3.5rem on md, 4rem on lg, 4.5rem on xl (`
 - Section rhythm on home: 96px between sections desktop, 64px mobile.
 - Everything is **left-aligned**. Text columns never exceed 68ch.
 - Detail pages (event, application): 360px sidebar + fluid content from lg, stacked below. Keeps the current `EventSidebar` structure.
-- Lists of records (events for organizers, applications) are tables. Browsing events for vendors is a responsive card grid, 1 / 2 / 3 columns.
+- Lists of records (events for organizers, applications) are tables. The public events list is a card grid, 1 column below md and 3 from md, 9 per page. No 2-column step, since it would leave one card alone.
 - Breakpoints: Tailwind defaults. Design mobile first; every page must work at 360px.
 
 ## 7. Shape, borders, elevation
@@ -175,8 +175,8 @@ Keep shadcn (`resources/js/components/ui/*`). Do not hand-edit them for style; t
 - **Button**: default = primary (tomato on dark pages, pine on light), 44px high on forms, 36px in tables. Secondary = `--secondary` fill. Destructive = outline in `--destructive`, filled only in the final confirm step. Label is a verb: `Create account`, `Log in`, `Send reset link`, `Create event`, `Save changes`, `Apply for this stand`, `Approve`, `Reject`, `Delete event`. **No trailing arrows.** Replaces the `.btn-primary` class in `app.css`, which should be removed.
 - **Input, Textarea, Select, Calendar**: 8px radius (`rounded-md`), `--input` border, label above, helper text 14px muted, error text 14px `--destructive` with an icon. Focus: 2px `--ring` outline with 2px offset.
 - **Status chip** (`application-status.tsx`): pill, 12px/500, dot + text. Pending = warning tokens, Approved = success tokens, Rejected = destructive tokens. Text is always shown.
-- **Stand card**: title (h3) with size on the right in muted text with `tabular-nums`, description, then one state row. Organizers see stands as a table instead (see Dashboard). States: *Open* (`Apply for this stand`), *Taken* (approved vendor exists; label `Taken`, muted card, no apply button). No icons inside chips beyond the status dot.
-- **Event card** (vendor browse): 16:10 image (placeholder = flat `--muted` with the event's category in text, not an icon), name (h3), dates + city on one line with a comma, category as plain muted text, no hover lift. The whole card is one link.
+- **Stand card**: title (h3) with size on the right in muted text with `tabular-nums`, description, then one state row. Organizers see stands as a table instead (see Dashboard). States: *Open* (`Apply for this stand`), *Taken* (approved vendor exists; label `Taken`, muted card, no apply button), *Applied* (the viewing vendor's status chip and `View application`, replacing the other states). Organizers see `Open` in place of the button. No icons inside chips beyond the status dot.
+- **Event card** (public list): 16:10 image (placeholder = flat `--muted` with the event's category in text, not an icon), name (h3), dates + city on one line with a comma, category as plain muted text (only when there is an image), no hover lift. The whole card is one link.
 - **Tables** (organizer events, applications): no zebra, 1px row dividers, row height 56px, header 14px/600 muted, right-align numbers. The row is a link to its record. On mobile, collapse to stacked rows.
 - **Alerts** (`SuccessAlert`): left 3px bar in the status color, text on `--success-surface`, dismissible. Flash text keeps the controller's wording.
 - **Empty states**: left-aligned, one sentence of what is missing, one action. See copy in 10.
@@ -241,8 +241,8 @@ Page titles are h1 Bricolage, with the primary action on the same row, right-ali
 | Page | Title | Primary action | Notes |
 |---|---|---|---|
 | Events (organizer) | `My events` | `Create event` | Table: name, dates, city, stands, setup state. Link `Past events` shown only if any exist. |
-| Events (vendor) | `Upcoming events` | none | Filter bar: search, category, city. Result count under the bar. |
-| Event (vendor) | event name | none | Sidebar: image, dates, address, city, category, organizer, venue map image. Content: stand list. Guests see `Log in or create an account to see the stands and apply.` with `Create account` and `Log in` in place of the list, and no organizer email. Organizers see the list without `Apply for this stand`. |
+| Events (public) | `Upcoming events` | none | One filter form: search, category, city, with `Search` and `Clear filters`. Result count under it, pagination under the grid. |
+| Event (public) | event name | none | Sidebar: image, dates, address, city, category, organizer, venue map image. Content: stand list. Guests see `Log in or create an account to see the stands and apply.` with `Create account` and `Log in` in place of the list, and no organizer email. Organizers see the list without `Apply for this stand`. |
 | Create / edit event | `Create event` / `Edit event` | `Create event` / `Save changes` | Sections: Event details, Images, Stands. Each section is one bordered block with a short description. |
 | Delete event | `Delete {name}?` | `Delete event` | See Dashboard. Secondary `Cancel`. |
 | Applications (vendor) | `My applications` | none | Status filter, table. Organizers have their own page under Dashboard. |
@@ -252,8 +252,8 @@ Page titles are h1 Bricolage, with the primary action on the same row, right-ali
 
 ### Empty states (left-aligned, one action)
 - Organizer, no events: `You haven't listed an event yet.` + `Create event`.
-- Vendor, no matches: `No upcoming events match these filters.` + `Clear filters`.
-- Event, no stands: `This event has no stands yet.` Organizer sees `Add stands`; vendor sees nothing more.
+- Public events, no matches: `No upcoming events match these filters.` + `Clear filters`. Nothing listed at all: `There are no upcoming events right now.`
+- Event, no stands: `This event has no stands yet.` Organizer sees `Add stands`; others see nothing more.
 - Applications, none (vendor): `You haven't applied for a stand yet.` + `Browse events`.
 - Applications, none (organizer): `No applications yet. They appear here when vendors apply for your stands.`
 - Applications, none for filter: `No {status} applications.` + `Show all`.

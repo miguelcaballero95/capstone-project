@@ -44,7 +44,7 @@ sail composer ci:check            # what CI runs: npm check + tsc + (pint + phps
 
 **Inertia monolith, no separate API.** Controllers return `inertia('path/name', props)`; page components live in `resources/js/pages/<path>/<name>.tsx`. Routes are all in `routes/web.php` (guest group, auth group).
 
-**Roles drive everything.** `users.role` is `'organizer'` or `'vendor'` (plain string, no enum). Same route often renders different pages by role, e.g. `EventController@index` renders `events/organizer/index` or `events/vendor/index`. Pages are split into `organizer/` and `vendor/` subfolders accordingly.
+**Roles drive everything.** `users.role` is `'organizer'` or `'vendor'` (plain string, no enum). The public `events/index` and `events/show` pages are shared by guests, vendors and organizers; organizer management pages live under `dashboard/`, and vendor-only application pages under `applications/vendor/`.
 
 **Domain model:** `User` → hasMany `Event` (organizer) → hasMany `Stand` → hasMany `Application` (also belongsTo vendor `User`). Application `status` is a string; `pending` is the only editable/deletable state. `App\EventCategory` and `App\OntarioCity` are backed enums (live in `app/`, not `app/Enums`).
 

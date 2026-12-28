@@ -67,6 +67,11 @@ export type Stand = {
         approved: number;
         pending: number;
     };
+    /** The signed-in vendor's own application for this stand. */
+    application?: {
+        id: number;
+        status: Application['status'];
+    } | null;
 };
 
 export type Application = {

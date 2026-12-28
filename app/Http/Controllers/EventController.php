@@ -4,15 +4,19 @@ namespace App\Http\Controllers;
 
 use App\EventCategory;
 use App\Models\Event;
+use App\Models\Stand;
+use App\Models\User;
 use App\OntarioCity;
 use Illuminate\Http\Request;
 use Inertia\Response;
 
 class EventController extends Controller
 {
+    private const PER_PAGE = 9;
+
     public function index(Request $request): Response
     {
-        return inertia('events/vendor/index', $this->vendorEvents($request));
+        return inertia('events/index', $this->upcomingEvents($request));
     }
 
     public function show(Request $request, Event $event): Response
@@ -39,20 +43,34 @@ class EventController extends Controller
         // Guests get neither the organizer email nor the stands.
         if (! $isGuest) {
             $details['organizer']['email'] = $event->user->email;
-            $details['stands'] = $event->stands->map(function ($stand) {
-                $stand->load('applications');
+            /** @var User $user */
+            $user = $request->user();
 
-                return [
-                    'id' => $stand->id,
-                    'label' => $stand->label,
-                    'size' => $stand->size,
-                    'description' => $stand->description,
-                    'applications' => [
-                        'approved' => $stand->applications->where('status', 'approved')->count(),
-                        'pending' => $stand->applications->where('status', 'pending')->count(),
-                    ],
-                ];
-            })->toArray();
+            $details['stands'] = $event->stands()
+                ->with('applications')
+                ->orderBy('id')
+                ->get()
+                ->map(function (Stand $stand) use ($user) {
+                    // Only the viewer's own application is sent, never another vendor's.
+                    $application = $user->role === 'vendor'
+                        ? $stand->applications->firstWhere('user_id', $user->id)
+                        : null;
+
+                    return [
+                        'id' => $stand->id,
+                        'label' => $stand->label,
+                        'size' => $stand->size,
+                        'description' => $stand->description,
+                        'applications' => [
+                            'approved' => $stand->applications->where('status', 'approved')->count(),
+                            'pending' => $stand->applications->where('status', 'pending')->count(),
+                        ],
+                        'application' => $application
+                            ? ['id' => $application->id, 'status' => $application->status]
+                            : null,
+                    ];
+                })
+                ->toArray();
         }
 
         return inertia('events/show', [
@@ -61,14 +79,15 @@ class EventController extends Controller
     }
 
     /** @return array<string, mixed> */
-    private function vendorEvents(Request $request): array
+    private function upcomingEvents(Request $request): array
     {
         // Getting filters and search params from the request
         $category = $request->query('category');
         $city = $request->query('city');
         $search = $request->query('search');
 
-        $events = Event::where('end_date', '>=', now())
+        $events = Event::query()
+            ->whereDate('end_date', '>=', today())
             ->when($category, function ($query) use ($category) {
                 $query->where('category', $category);
             })
@@ -81,12 +100,11 @@ class EventController extends Controller
                         ->orWhere('description', 'like', "%$search%");
                 });
             })
-            ->orderBy('start_date', 'asc')
-            ->get()->toArray();
-
-        $events = array_map(function ($event) {
-            return $this->mapEventSummary($event);
-        }, $events);
+            ->orderBy('start_date')
+            ->orderBy('id')
+            ->paginate(self::PER_PAGE)
+            ->withQueryString()
+            ->through(fn (Event $event) => $this->mapEventSummary($event->toArray()));
 
         return [
             'events' => $events,

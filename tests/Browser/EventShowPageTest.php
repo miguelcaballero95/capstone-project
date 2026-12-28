@@ -168,7 +168,6 @@ it('shows apply button for vendors', function () {
     $this->actingAs($vendor);
 
     visit("/events/{$event->id}")
-        ->assertSee('Interested in this stand?')
         ->assertSee('Apply for this stand')
         ->assertPathIs("/events/{$event->id}");
 });
@@ -180,7 +179,6 @@ it('does not show apply button for organizers', function () {
     $this->actingAs($organizer);
 
     visit("/dashboard/events/{$event->id}")
-        ->assertDontSee('Interested in this stand?')
         ->assertDontSee('Apply for this stand')
         ->assertPathIs("/dashboard/events/{$event->id}");
 });
@@ -219,4 +217,32 @@ it('hides edit button for organizers when the event is past', function () {
     visit("/dashboard/events/{$event->id}")
         ->assertDontSee('Edit event')
         ->assertPathIs("/dashboard/events/{$event->id}");
+});
+
+it('shows the application status on a stand the vendor applied for', function () {
+    $vendor = User::factory()->vendor()->create();
+    $event = createCompleteEventTest(User::factory()->organizer()->create());
+    $vendor->applications()->create(['stand_id' => $event->stands()->first()->id, 'message' => 'Hello']);
+
+    $this->actingAs($vendor);
+
+    visit("/events/{$event->id}")
+        ->assertSee('Pending')
+        ->click('@stand-application-link')
+        ->assertPathBeginsWith('/applications/');
+});
+
+it('marks a stand with an approved vendor as taken', function () {
+    $event = createCompleteEventTest(User::factory()->organizer()->create());
+    User::factory()->vendor()->create()->applications()->create([
+        'stand_id' => $event->stands()->first()->id,
+        'message' => 'Hello',
+        'status' => 'approved',
+    ]);
+
+    $this->actingAs(User::factory()->vendor()->create());
+
+    visit("/events/{$event->id}")
+        ->assertSee('Taken')
+        ->assertNoJavaScriptErrors();
 });

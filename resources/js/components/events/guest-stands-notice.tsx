@@ -14,14 +14,16 @@ export const GuestStandsNotice = () => {
             <div className="flex flex-wrap items-center gap-4">
                 <Link
                     href="/register"
-                    className={buttonVariants({ size: 'lg' })}
+                    className={buttonVariants({
+                        className: 'h-11 px-4 md:h-9',
+                    })}
                     data-test="guest-register-link"
                 >
                     Create account
                 </Link>
                 <Link
                     href="/login"
-                    className="text-primary text-sm font-medium underline-offset-4 hover:underline"
+                    className="text-primary inline-flex min-h-11 items-center text-sm font-medium underline-offset-4 hover:underline md:min-h-9"
                     data-test="guest-login-link"
                 >
                     Log in

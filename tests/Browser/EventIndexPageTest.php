@@ -9,7 +9,7 @@ it('loads the event index page for organizers', function () {
     $this->actingAs(User::factory()->organizer()->create());
 
     visit('/events')
-        ->assertSee('Upcoming Events')
+        ->assertSee('Upcoming events')
         ->assertSee('Dashboard')
         ->assertPathIs('/events')
         ->assertNoJavaScriptErrors();
@@ -19,12 +19,12 @@ it('loads the event index page for vendors', function () {
     $user = User::factory()->vendor()->create();
     $this->actingAs($user);
     visit('/events')
-        ->assertSee('Upcoming Events');
+        ->assertSee('Upcoming events');
 });
 
 it('loads the event index page for guests', function () {
     visit('/events')
-        ->assertSee('Upcoming Events')
+        ->assertSee('Upcoming events')
         ->assertSee('Log in')
         ->assertDontSee('Applications')
         ->assertPathIs('/events')
@@ -76,7 +76,7 @@ it('shows a message when no events are found for vendors', function () {
     $this->actingAs($vendor);
 
     visit('/events')
-        ->assertSee('No events yet');
+        ->assertSee('There are no upcoming events right now.');
 });
 
 it('does not show new event button for vendors', function () {
@@ -94,8 +94,8 @@ it('shows the filters form for vendors', function () {
     $this->actingAs($user);
     visit('/events')
         ->assertSee('Category')
-        ->assertSee('Location')
-        ->assertSee('Filter');
+        ->assertSee('City')
+        ->assertSee('All categories');
 });
 
 it('shows the search form for vendors', function () {
@@ -124,7 +124,7 @@ it('must filter events by category', function () {
     visit('/events')
         ->click('#category')
         ->click('[role="option"]:has-text("Arts & Crafts")')
-        ->click('Filter')
+        ->click('@events-search-button')
         ->assertPathIs('/events')
         ->assertSee($event1->name)
         ->assertDontSee($event2->name);
@@ -149,7 +149,7 @@ it('must filter events by city', function () {
     visit('/events')
         ->click('#city')
         ->click('[role="option"]:has-text("Hamilton")')
-        ->click('Filter')
+        ->click('@events-search-button')
         ->assertPathIs('/events')
         ->assertSee($event2->name)
         ->assertDontSee($event1->name);
@@ -178,7 +178,7 @@ it('must filter events by category and city', function () {
         ->click('[role="option"]:has-text("Arts & Crafts")')
         ->click('#city')
         ->click('[role="option"]:has-text("Hamilton")')
-        ->click('Filter')
+        ->click('@events-search-button')
         ->assertPathIs('/events')
         ->assertSee($event2->name)
         ->assertDontSee($event1->name);
@@ -196,7 +196,28 @@ it('must filter events by search', function () {
 
     visit('/events')
         ->fill('search', $event1->name)
-        ->click('Search')
+        ->click('@events-search-button')
         ->assertSee($event1->name)
         ->assertDontSee($event2->name);
+});
+
+it('pages through the events', function () {
+    Event::factory()->count(10)->create();
+
+    visit('/events')
+        ->assertSee('1-9 of 10 events')
+        ->click('Next')
+        ->assertSee('10-10 of 10 events')
+        ->assertNoJavaScriptErrors();
+});
+
+it('removes a filter by choosing all categories', function () {
+    $event = Event::factory()->create(['category' => EventCategory::ARTS_CRAFTS->value]);
+
+    visit('/events?category='.EventCategory::OTHER->value)
+        ->assertSee('No upcoming events match these filters.')
+        ->click('#category')
+        ->click('[role="option"]:has-text("All categories")')
+        ->click('@events-search-button')
+        ->assertSee($event->name);
 });

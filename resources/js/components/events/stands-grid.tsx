@@ -1,86 +1,103 @@
-import { Stand } from '@/types/event';
-import { CircleCheck, Ruler, Store } from 'lucide-react';
-import { buttonVariants } from '../ui/button';
+import { ApplicationStatus } from '@/components/applications/application-status';
+import { buttonVariants } from '@/components/ui/button';
+import { create, show } from '@/routes/applications';
+import type { Stand } from '@/types/event';
+import { Link } from '@inertiajs/react';
+import clsx from 'clsx';
 
 type Props = {
     stands: Stand[];
     canApply: boolean;
 };
 
+const StandState = ({
+    stand,
+    canApply,
+}: {
+    stand: Stand;
+    canApply: boolean;
+}) => {
+    const isTaken = stand.applications.approved > 0;
+
+    if (stand.application) {
+        return (
+            <div className="flex flex-wrap items-center justify-between gap-3">
+                <p className="flex items-center gap-2 text-sm">
+                    Your application
+                    <ApplicationStatus
+                        applicationStatus={stand.application.status}
+                    />
+                </p>
+                <Link
+                    href={show(stand.application.id)}
+                    data-test="stand-application-link"
+                    className="text-primary focus-visible:outline-ring inline-flex min-h-11 items-center text-sm font-semibold underline-offset-4 hover:underline focus-visible:outline-2 md:min-h-9"
+                >
+                    View application
+                </Link>
+            </div>
+        );
+    }
+
+    if (isTaken) {
+        return <p className="text-sm font-semibold">Taken</p>;
+    }
+
+    if (!canApply) {
+        return <p className="text-success text-sm font-semibold">Open</p>;
+    }
+
+    return (
+        <Link
+            href={create({ query: { stand_id: stand.id } })}
+            className={buttonVariants({ className: 'h-11 w-full md:h-9' })}
+        >
+            Apply for this stand
+        </Link>
+    );
+};
+
 export const StandsGrid = ({ stands, canApply }: Props) => {
     return (
-        <section className="space-y-4">
-            <div className="flex items-center gap-3">
-                <div className="flex size-9 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
-                    <Store className="size-5" aria-hidden="true" />
-                </div>
-                <h2 className="text-xl font-extrabold tracking-tight text-slate-950">
-                    Stands ({stands.length})
-                </h2>
-            </div>
+        <section aria-labelledby="stands-title" className="space-y-4">
+            <h2 id="stands-title" className="text-xl font-semibold">
+                Stands
+            </h2>
             {stands.length === 0 ? (
-                <p className="text-sm text-slate-600">
-                    No stands have been added to this event yet.
+                <p className="text-muted-foreground">
+                    This event has no stands yet.
                 </p>
             ) : (
                 <ul className="grid gap-4 sm:grid-cols-2">
                     {stands.map((stand) => (
                         <li
                             key={stand.id}
-                            className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+                            data-test="stand-card"
+                            className={clsx(
+                                'flex flex-col gap-3 rounded-lg border p-5',
+                                stand.applications.approved > 0
+                                    ? 'bg-muted'
+                                    : 'bg-card',
+                            )}
                         >
                             <div className="flex items-start justify-between gap-3">
-                                <h3 className="font-bold text-slate-950">
+                                <h3 className="min-w-0 text-xl font-semibold wrap-break-word">
                                     {stand.label}
                                 </h3>
                                 {stand.size && (
-                                    <span className="flex shrink-0 items-center gap-1 rounded-full bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-700">
-                                        <Ruler
-                                            className="size-3"
-                                            aria-hidden="true"
-                                        />
+                                    <span className="text-muted-foreground shrink-0 text-sm tabular-nums">
                                         {stand.size}
                                     </span>
                                 )}
                             </div>
                             {stand.description && (
-                                <p className="mt-2 text-sm leading-6 text-slate-600">
+                                <p className="text-muted-foreground text-sm">
                                     {stand.description}
                                 </p>
                             )}
-                            {stand.applications.approved > 0 && (
-                                <div className="mt-4 flex items-start gap-3 rounded-xl bg-emerald-50 p-3 ring-1 ring-emerald-200 ring-inset">
-                                    <CircleCheck
-                                        className="mt-0.5 size-5 shrink-0 text-emerald-700"
-                                        aria-hidden="true"
-                                    />
-                                    <div>
-                                        <p className="text-sm font-bold text-emerald-900">
-                                            Stand occupied
-                                        </p>
-                                        <p className="text-sm text-emerald-800">
-                                            This stand has been taken and is no
-                                            longer available.
-                                        </p>
-                                    </div>
-                                </div>
-                            )}
-                            {canApply && stand.applications.approved === 0 && (
-                                <div className="mt-4 flex flex-col gap-2 border-t border-slate-100 pt-4">
-                                    <p className="text-sm text-slate-600">
-                                        Interested in this stand? Send your
-                                        application.
-                                    </p>
-                                    <a
-                                        href={`/applications/create?stand_id=${stand.id}`}
-                                        className={buttonVariants({
-                                            size: 'sm',
-                                        })}
-                                    >
-                                        Apply for this stand
-                                    </a>
-                                </div>
-                            )}
+                            <div className="mt-auto pt-1">
+                                <StandState stand={stand} canApply={canApply} />
+                            </div>
                         </li>
                     ))}
                 </ul>
