@@ -2,12 +2,18 @@ name: practice
 
 on:
   workflow_dispatch:
+  pull_request:
+    branches:
+      - master
+    paths:
+      - 'docs/**'
+      - 'README.md'
 
 permissions:
   contents: read
 
 jobs:
-  hello:
+  practice:
     runs-on: ubuntu-latest
     steps:
       - name: List files
