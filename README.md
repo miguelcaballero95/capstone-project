@@ -28,7 +28,7 @@ Guests can browse events without an account.
 
 ## Tech stack
 
-- **Backend:** PHP 8.5, Laravel 13, MySQL in production, SQLite locally.
+- **Backend:** PHP 8.5, Laravel 13, MySQL in production, SQLite locally
 - **Frontend:** React 19, TypeScript, Inertia 3, Tailwind CSS 4, shadcn/ui (Base UI)
 - **Tooling:** Laravel Sail (Docker), Vite+, Wayfinder
 - **Quality:** Pest 5 (with Playwright browser tests), PHPStan (Larastan), Pint
