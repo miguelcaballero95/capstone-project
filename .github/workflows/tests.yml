@@ -107,5 +107,5 @@ jobs:
           DB_PORT: 3306
           DB_DATABASE: testing
           DB_USERNAME: root
-          DB_PASSWORD: passwords
+          DB_PASSWORD: password
         run: php artisan test
