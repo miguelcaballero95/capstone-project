@@ -1,9 +1,7 @@
 name: deploy
 
 on:
-  push:
-    branches:
-      - main
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -13,7 +11,19 @@ jobs:
     runs-on: ubuntu-latest
     environment: production
     steps:
-      - name: Prepare SSH
-        env:
+       - name: Prepare SSH
+         env:
+          KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+         run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/id_production
+          printf '%s\n' "$HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/id_production
+       - name: Check server
+         env:
+          SSH_HOST: ${{secrets.SSH_HOST}}
+          SSH_USER: ${{secrets.SSH_USER}}
+          SSH_PORT: ${{vars.SSH_PORT}}
           DEPLOY_PATH: ${{vars.DEPLOY_PATH}}
-        run: cd $DEPLOY_PATH && php artisan --version
+         run: ssh -i ~/.ssh/id_production -p $SSH_PORT "$SSH_USER@$SSH_HOST" "cd $DEPLOY_PATH && php artisan --version"
