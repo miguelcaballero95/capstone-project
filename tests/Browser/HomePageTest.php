@@ -4,7 +4,7 @@ use App\Models\User;
 
 it('loads the home page', function () {
     visit('/')
-        ->assertSee('StallSpot')
+        ->assertSee('Failure')
         ->assertSee('Create an account')
         ->assertPathIs('/');
 });
