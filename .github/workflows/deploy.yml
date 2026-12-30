@@ -7,7 +7,54 @@ permissions:
   contents: read
 
 jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2
+        with:
+          php-version: '8.4'
+          tools: composer:v2
+          coverage: none
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          cache: npm
+          
+      - name: Cache composer packages
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/composer/files
+          key: composer-${{hashFiles('composer.lock')}}
+          restore-keys: composer-
+
+      - name: Install php packages
+        run: composer install --no-dev --optimize-autoloader
+
+      - name: Install npm packages
+        run: npm ci
+      
+      - name: Build assets
+        run: npm run build
+
+      - name: Pack the app
+        run: tar -czf release.tar.gz app artisan bootstrap composer.json composer.lock config database public resources routes vendor
+
+      - name: Create artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release
+          path: release.tar.gz
+          retention-days: 7
   deploy:
+    needs: build
     runs-on: ubuntu-latest
     environment: production
     steps:
