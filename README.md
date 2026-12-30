@@ -47,8 +47,8 @@ PHP, Composer and Node are not needed on your machine. On Windows, run these com
 1. Clone the repository and create your environment file:
 
     ```bash
-    git clone https://github.com/miguelcaballero95/capstone-project.git
-    cd capstone-project
+    git clone https://github.com/miguelcaballero95/stallspot.git
+    cd stallspot
     cp .env.example .env
     ```
 
