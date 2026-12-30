@@ -18,7 +18,7 @@ class ApplicationController extends Controller
 {
     private const PER_PAGE = 10;
 
-        private const STATUSES = ['pending', 'approved', 'rejected'];
+    private const STATUSES = ['pending', 'approved', 'rejected'];
 
     /**
      * Display a listing of the resource.
