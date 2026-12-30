@@ -1,0 +1,19 @@
+name: deploy
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Prepare SSH
+        env:
+          DEPLOY_PATH: ${{vars.DEPLOY_PATH}}
+        run: cd $DEPLOY_PATH && php artisan --version
