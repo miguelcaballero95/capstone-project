@@ -4,7 +4,7 @@ import ApplicationsLayout from './layouts/applications-layout';
 import AuthLayout from './layouts/auth-layout';
 import DashboardLayout from './layouts/dashboard-layout';
 
-const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
+const appName = import.meta.env.VITE_APP_NAME || 'StallSpot';
 
 void createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),
