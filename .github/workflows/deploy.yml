@@ -90,4 +90,4 @@ jobs:
           rsync -rlz --checksum --delete --dry-run --itemize-changes \
           --exclude=/.env --exclude=/storage --exclude=/public/storage \
           -e "ssh -i $HOME/.ssh/id_production -p $SSH_PORT" \
-          release/ "$SSH_USER@SSH_HOST:${DEPLOY_PATH:?}/"
+          release/ "$SSH_USER@$SSH_HOST:${DEPLOY_PATH:?}/"
