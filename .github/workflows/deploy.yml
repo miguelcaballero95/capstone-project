@@ -57,6 +57,11 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     environment: production
+    env:
+      SSH_HOST: ${{secrets.SSH_HOST}}
+      SSH_USER: ${{secrets.SSH_USER}}
+      SSH_PORT: ${{vars.SSH_PORT}}
+      DEPLOY_PATH: ${{vars.DEPLOY_PATH}}
     steps:
       - name: Download artifact
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -74,20 +79,23 @@ jobs:
           printf '%s\n' "$HOSTS" > ~/.ssh/known_hosts
           chmod 600 ~/.ssh/id_production
       - name: Check server
-        env:
-          SSH_HOST: ${{secrets.SSH_HOST}}
-          SSH_USER: ${{secrets.SSH_USER}}
-          SSH_PORT: ${{vars.SSH_PORT}}
-          DEPLOY_PATH: ${{vars.DEPLOY_PATH}}
         run: ssh -i ~/.ssh/id_production -p $SSH_PORT "$SSH_USER@$SSH_HOST" "cd $DEPLOY_PATH && php artisan --version"
       - name: Preview changes
-        env:
-          SSH_HOST: ${{secrets.SSH_HOST}}
-          SSH_USER: ${{secrets.SSH_USER}}
-          SSH_PORT: ${{vars.SSH_PORT}}
-          DEPLOY_PATH: ${{vars.DEPLOY_PATH}}
         run: | 
           rsync -rlz --checksum --delete --dry-run --itemize-changes \
           --exclude=/.env --exclude=/storage --exclude=/public/storage \
           -e "ssh -i $HOME/.ssh/id_production -p $SSH_PORT" \
           release/ "$SSH_USER@$SSH_HOST:${DEPLOY_PATH:?}/"
+      - name: Enable maintenance mode
+        run: ssh -i ~/.ssh/id_production -p $SSH_PORT "$SSH_USER@$SSH_HOST" "cd $DEPLOY_PATH && php artisan down"
+      - name: Send files
+        run: |
+          rsync -rlz --checksum --delete --itemize-changes \
+          --exclude=/.env --exclude=/storage --exclude=/public/storage \
+          -e "ssh -i $HOME/.ssh/id_production -p $SSH_PORT" \
+          release/ "$SSH_USER@$SSH_HOST:${DEPLOY_PATH:?}/"
+      - name: Finish deployment
+        run: |
+          ssh -i ~/.ssh/id_production -p $SSH_PORT \
+          "$SSH_USER@$SSH_HOST" \
+          "cd $DEPLOY_PATH && php artisan migrate --force && php artisan optimize && php artisan up"
