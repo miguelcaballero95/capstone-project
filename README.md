@@ -148,3 +148,74 @@ vendor/bin/sail composer types:check  # PHPStan
 vendor/bin/sail npm run check:fix     # lint and format the frontend
 vendor/bin/sail npm run types:check   # TypeScript
 ```
+
+## CI/CD
+
+GitHub Actions checks every pull request, deploys `main` to production and publishes releases.
+
+```text
+PR ──► tests.yml: quality + tests (in parallel)
+
+merge to main ──► deploy.yml
+    checks (tests.yml again) ──► build ──► deploy
+                                           down → rsync → migrate → up → health check
+
+rollback (manual)
+    revert PR ──► merge ──► same path as above
+```
+
+| Workflow                                       | Runs on                          | What it does                        |
+| ---------------------------------------------- | -------------------------------- | ----------------------------------- |
+| [`tests.yml`](.github/workflows/tests.yml)     | Pull requests, and before deploy | Lint, type checks and tests         |
+| [`deploy.yml`](.github/workflows/deploy.yml)   | Push to `main`, or manually      | Checks, builds and deploys the app  |
+| [`release.yml`](.github/workflows/release.yml) | Tags like `v1.2.3`               | Creates a GitHub release with notes |
+
+### Checks
+
+`tests.yml` has two jobs that run in parallel:
+
+- **quality:** frontend lint and format, TypeScript, Pint and PHPStan.
+- **tests:** all Pest suites, including browser tests. They run against MariaDB, as used in production, instead of the local SQLite. If a run fails, browser screenshots are kept for 7 days.
+
+A new push to a pull request cancels the run in progress.
+
+### Deployment
+
+`deploy.yml` runs three jobs in order, and stops if one fails:
+
+1. **checks:** runs `tests.yml`.
+2. **build:** installs production dependencies, builds the frontend and packs the app into an artifact.
+3. **deploy:** sends the artifact to the server over SSH:
+    - Checks the connection and previews the file changes.
+    - Enables maintenance mode and syncs the files with `rsync`. The server's `.env` and `storage` are kept, and other files that are not in the release are deleted.
+    - Runs migrations, rebuilds the caches and disables maintenance mode.
+    - Checks that `/up` and `/events` respond.
+
+Only one deployment runs at a time. If a step fails while maintenance mode is on, the site stays down until you fix the problem and deploy again, or run `php artisan up` on the server.
+
+The deploy job uses the `production` environment and needs these settings in GitHub:
+
+| Type      | Names                                                        |
+| --------- | ------------------------------------------------------------ |
+| Secrets   | `SSH_HOST`, `SSH_USER`, `SSH_PRIVATE_KEY`, `SSH_KNOWN_HOSTS` |
+| Variables | `SSH_PORT`, `DEPLOY_PATH`, `SITE_URL`                        |
+
+### Rollback
+
+There is no automatic rollback. Revert the bad commit in a new pull request and merge it, which deploys the previous code. Reverting does not undo migrations that already ran, so if the release changed the database, fix that with a new migration or by hand.
+
+### Releases
+
+Push a version tag to create a release with generated notes:
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+A tag does not run the checks or deploy anything, so tag a commit on `main` that has already deployed successfully.
+
+### Shared setup and updates
+
+- [`.github/actions/setup`](.github/actions/setup/action.yml) installs PHP 8.4 and Node 22 and restores the npm and Composer caches. The test and build jobs use it.
+- [Dependabot](.github/dependabot.yml) checks the GitHub Actions versions weekly and groups the updates into one pull request. It waits 5 days before proposing a new version. Composer and npm packages are not covered.
