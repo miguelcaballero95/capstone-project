@@ -153,11 +153,22 @@ vendor/bin/sail npm run types:check   # TypeScript
 
 GitHub Actions checks every pull request, deploys `main` to production and publishes releases.
 
-| Workflow                                       | Runs on                          | What it does                          |
-| ---------------------------------------------- | -------------------------------- | ------------------------------------- |
-| [`tests.yml`](.github/workflows/tests.yml)     | Pull requests, and before deploy | Lint, type checks and tests           |
-| [`deploy.yml`](.github/workflows/deploy.yml)   | Push to `main`, or manually      | Checks, builds and deploys the app    |
-| [`release.yml`](.github/workflows/release.yml) | Tags like `v1.2.3`               | Creates a GitHub release with notes   |
+```text
+PR ──► tests.yml: quality + tests (in parallel)
+
+merge to main ──► deploy.yml
+    checks (tests.yml again) ──► build ──► deploy
+                                           down → rsync → migrate → up → health check
+
+rollback (manual)
+    revert PR ──► merge ──► same path as above
+```
+
+| Workflow                                       | Runs on                          | What it does                        |
+| ---------------------------------------------- | -------------------------------- | ----------------------------------- |
+| [`tests.yml`](.github/workflows/tests.yml)     | Pull requests, and before deploy | Lint, type checks and tests         |
+| [`deploy.yml`](.github/workflows/deploy.yml)   | Push to `main`, or manually      | Checks, builds and deploys the app  |
+| [`release.yml`](.github/workflows/release.yml) | Tags like `v1.2.3`               | Creates a GitHub release with notes |
 
 ### Checks
 
@@ -184,10 +195,14 @@ Only one deployment runs at a time. If a step fails while maintenance mode is on
 
 The deploy job uses the `production` environment and needs these settings in GitHub:
 
-| Type      | Names                                                          |
-| --------- | -------------------------------------------------------------- |
-| Secrets   | `SSH_HOST`, `SSH_USER`, `SSH_PRIVATE_KEY`, `SSH_KNOWN_HOSTS`   |
-| Variables | `SSH_PORT`, `DEPLOY_PATH`, `SITE_URL`                          |
+| Type      | Names                                                        |
+| --------- | ------------------------------------------------------------ |
+| Secrets   | `SSH_HOST`, `SSH_USER`, `SSH_PRIVATE_KEY`, `SSH_KNOWN_HOSTS` |
+| Variables | `SSH_PORT`, `DEPLOY_PATH`, `SITE_URL`                        |
+
+### Rollback
+
+There is no automatic rollback. Revert the bad commit in a new pull request and merge it, which deploys the previous code. Reverting does not undo migrations that already ran, so if the release changed the database, fix that with a new migration or by hand.
 
 ### Releases
 
